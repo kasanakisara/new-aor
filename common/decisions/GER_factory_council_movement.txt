@@ -1,4 +1,4 @@
-# 《工厂委员会法》42 天大规模社会运动决议组（9 项玩家决议 + 5 项反革命自动破坏任务）
+# 《工厂委员会法》42 天群众运动决议组（9 项玩家决议 + 5 项反革命自动破坏任务）
 GER_factory_council_movement_category = {
 
 	# 1. 赶走工厂里的暴君！
@@ -6,7 +6,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		visible = { has_country_flag = GER_fc_movement_active }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cost = 15
 		days_re_enable = 7
 		fire_only_once = no
@@ -29,7 +29,7 @@ GER_factory_council_movement_category = {
 			has_country_flag = GER_fc_movement_active
 			NOT = { has_country_flag = GER_fc_mov_bebel_used }
 		}
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cost = 25
 		fire_only_once = no
 		ai_will_do = { factor = 0 }
@@ -49,7 +49,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		visible = { has_country_flag = GER_fc_movement_active }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cost = 15
 		days_re_enable = 7
 		fire_only_once = no
@@ -69,7 +69,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		visible = { has_country_flag = GER_fc_movement_active }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cost = 20
 		days_re_enable = 10
 		fire_only_once = no
@@ -89,7 +89,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		visible = { has_country_flag = GER_fc_movement_active }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cost = 15
 		days_re_enable = 10
 		fire_only_once = no
@@ -113,10 +113,7 @@ GER_factory_council_movement_category = {
 			has_country_flag = GER_fc_movement_active
 			check_variable = { GER_fc_mov_strike_tier = 0 }
 		}
-		available = {
-			has_country_flag = GER_fc_movement_active
-			check_variable = { GER_fc_mov_strike_tier = 0 }
-		}
+		available = { always = yes }
 		cost = GER_fc_strike_1_cost
 		fire_only_once = no
 		ai_will_do = { factor = 0 }
@@ -139,10 +136,7 @@ GER_factory_council_movement_category = {
 			has_country_flag = GER_fc_movement_active
 			check_variable = { GER_fc_mov_strike_tier = 1 }
 		}
-		available = {
-			has_country_flag = GER_fc_movement_active
-			check_variable = { GER_fc_mov_strike_tier = 1 }
-		}
+		available = { always = yes }
 		cost = GER_fc_strike_2_cost
 		fire_only_once = no
 		ai_will_do = { factor = 0 }
@@ -151,7 +145,6 @@ GER_factory_council_movement_category = {
 				remove_idea = GER_fc_strike_tier_1
 				add_idea = GER_fc_strike_tier_2
 			}
-			custom_effect_tooltip = GER_fc_mov_strike_2_tt
 			hidden_effect = {
 				set_variable = { GER_fc_mov_strike_tier = 2 }
 				set_temp_variable = { yh_fc_rad = 5 }
@@ -169,10 +162,7 @@ GER_factory_council_movement_category = {
 			has_country_flag = GER_fc_movement_active
 			check_variable = { GER_fc_mov_strike_tier = 2 }
 		}
-		available = {
-			has_country_flag = GER_fc_movement_active
-			check_variable = { GER_fc_mov_strike_tier = 2 }
-		}
+		available = { always = yes }
 		cost = GER_fc_strike_3_cost
 		fire_only_once = no
 		ai_will_do = { factor = 0 }
@@ -181,7 +171,6 @@ GER_factory_council_movement_category = {
 				remove_idea = GER_fc_strike_tier_2
 				add_idea = GER_fc_strike_tier_3
 			}
-			custom_effect_tooltip = GER_fc_mov_strike_3_tt
 			hidden_effect = {
 				set_variable = { GER_fc_mov_strike_tier = 3 }
 				set_temp_variable = { yh_fc_rad = 10 }
@@ -199,18 +188,22 @@ GER_factory_council_movement_category = {
 			has_country_flag = GER_fc_movement_active
 			check_variable = { GER_fc_mov_strike_tier > 0 }
 		}
-		available = {
-			has_country_flag = GER_fc_movement_active
-			check_variable = { GER_fc_mov_strike_tier > 0 }
-		}
+		available = { always = yes }
 		cost = 10
 		fire_only_once = no
 		ai_will_do = { factor = 0 }
 		complete_effect = {
-			remove_ideas = {
-				GER_fc_strike_tier_1
-				GER_fc_strike_tier_2
-				GER_fc_strike_tier_3
+			if = {
+				limit = { has_idea = GER_fc_strike_tier_1 }
+				remove_ideas = GER_fc_strike_tier_1
+			}
+			else_if = {
+				limit = { has_idea = GER_fc_strike_tier_2 }
+				remove_ideas = GER_fc_strike_tier_2
+			}
+			else_if = {
+				limit = { has_idea = GER_fc_strike_tier_3 }
+				remove_ideas = GER_fc_strike_tier_3
 			}
 			hidden_effect = {
 				set_variable = { GER_fc_mov_strike_tier = 0 }
@@ -224,7 +217,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		activation = { always = no }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cancel_trigger = { NOT = { has_country_flag = GER_fc_movement_active } }
 		selectable_mission = yes
 		is_good = no
@@ -251,7 +244,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		activation = { always = no }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cancel_trigger = { NOT = { has_country_flag = GER_fc_movement_active } }
 		selectable_mission = yes
 		is_good = no
@@ -278,7 +271,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		activation = { always = no }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cancel_trigger = { NOT = { has_country_flag = GER_fc_movement_active } }
 		selectable_mission = yes
 		is_good = no
@@ -305,7 +298,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		activation = { always = no }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cancel_trigger = { NOT = { has_country_flag = GER_fc_movement_active } }
 		selectable_mission = yes
 		is_good = no
@@ -332,7 +325,7 @@ GER_factory_council_movement_category = {
 		icon = generic_political_actions
 		allowed = { tag = GER }
 		activation = { always = no }
-		available = { has_country_flag = GER_fc_movement_active }
+		available = { always = yes }
 		cancel_trigger = { NOT = { has_country_flag = GER_fc_movement_active } }
 		selectable_mission = yes
 		is_good = no
