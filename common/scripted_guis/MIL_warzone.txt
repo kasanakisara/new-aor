@@ -1,0 +1,552 @@
+# 由 tools/GER_field_army/gen_field_army.py 生成，不要手改。
+scripted_gui = {
+    MIL_warzone_button = {
+        context_type = player_context
+        window_name = "MIL_warzone_entry_bg"
+        ai_enabled = { always = no }
+        visible = { has_country_flag = MIL_initialized }
+        effects = {
+            MIL_warzone_button_click = {
+                if = {
+                    limit = { has_country_flag = MIL_open }
+                    clr_country_flag = MIL_open
+                }
+                else = {
+                    set_country_flag = MIL_open
+                    clr_country_flag = MIL_overview_open
+                    MIL_mp_sync = yes
+                }
+            }
+        }
+    }
+
+    # 中央军区 · 东部与南部
+    MIL_warzone_GER = {
+        context_type = player_context
+        window_name = "MIL_warzone_window_GER"
+        ai_enabled = { always = no }
+        visible = {
+            tag = GER
+            has_country_flag = MIL_initialized
+            has_country_flag = MIL_open
+        }
+        triggers = {
+            MIL_btn_convert_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_mp > 11349.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_convert_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_mp > 7049.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_build_click_enabled = {
+                check_variable = { MIL_construction_fixed = 0 }
+                check_variable = { MIL_level < 4 }
+                check_variable = { MIL_mp > 9999.99 }
+                has_political_power > 24.99
+            }
+            MIL_btn_disband_reg_click_enabled = {
+                check_variable = { MIL_active_reg > 0 }
+            }
+            MIL_btn_disband_worker_click_enabled = {
+                check_variable = { MIL_active_worker > 0 }
+            }
+            MIL_btn_consolidate_click_enabled = {
+                check_variable = { MIL_used > 0 }
+            }
+            MIL_btn_64_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 64
+            }
+            MIL_btn_64_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 64
+            }
+            MIL_btn_62_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 62
+            }
+            MIL_btn_62_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 62
+            }
+            MIL_btn_66_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 66
+            }
+            MIL_btn_66_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 66
+            }
+            MIL_btn_5_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 5
+            }
+            MIL_btn_5_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 5
+            }
+            MIL_btn_65_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 65
+            }
+            MIL_btn_65_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 65
+            }
+            MIL_btn_53_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 53
+            }
+            MIL_btn_53_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 53
+            }
+        }
+        effects = {
+            MIL_btn_convert_reg_click = { MIL_convert_reg = yes }
+            MIL_btn_convert_worker_click = { MIL_convert_worker = yes }
+            MIL_btn_build_click = { MIL_build = yes }
+            MIL_btn_disband_reg_click = { MIL_disband_reg = yes }
+            MIL_btn_disband_worker_click = { MIL_disband_worker = yes }
+            MIL_btn_consolidate_click = { MIL_consolidate = yes }
+            MIL_btn_64_reg_click = { MIL_deploy_64_reg = yes }
+            MIL_btn_64_worker_click = { MIL_deploy_64_worker = yes }
+            MIL_btn_62_reg_click = { MIL_deploy_62_reg = yes }
+            MIL_btn_62_worker_click = { MIL_deploy_62_worker = yes }
+            MIL_btn_66_reg_click = { MIL_deploy_66_reg = yes }
+            MIL_btn_66_worker_click = { MIL_deploy_66_worker = yes }
+            MIL_btn_5_reg_click = { MIL_deploy_5_reg = yes }
+            MIL_btn_5_worker_click = { MIL_deploy_5_worker = yes }
+            MIL_btn_65_reg_click = { MIL_deploy_65_reg = yes }
+            MIL_btn_65_worker_click = { MIL_deploy_65_worker = yes }
+            MIL_btn_53_reg_click = { MIL_deploy_53_reg = yes }
+            MIL_btn_53_worker_click = { MIL_deploy_53_worker = yes }
+        }
+    }
+
+    # 北部军区
+    MIL_warzone_HAN = {
+        context_type = player_context
+        window_name = "MIL_warzone_window_HAN"
+        ai_enabled = { always = no }
+        visible = {
+            tag = HAN
+            has_country_flag = MIL_initialized
+            has_country_flag = MIL_open
+        }
+        triggers = {
+            MIL_btn_convert_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_mp > 11349.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_convert_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_mp > 7049.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_build_click_enabled = {
+                check_variable = { MIL_construction_fixed = 0 }
+                check_variable = { MIL_level < 4 }
+                check_variable = { MIL_mp > 9999.99 }
+                has_political_power > 24.99
+            }
+            MIL_btn_disband_reg_click_enabled = {
+                check_variable = { MIL_active_reg > 0 }
+            }
+            MIL_btn_disband_worker_click_enabled = {
+                check_variable = { MIL_active_worker > 0 }
+            }
+            MIL_btn_consolidate_click_enabled = {
+                check_variable = { MIL_used > 0 }
+            }
+            MIL_btn_59_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 59
+            }
+            MIL_btn_59_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 59
+            }
+            MIL_btn_838_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 838
+            }
+            MIL_btn_838_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 838
+            }
+            MIL_btn_61_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 61
+            }
+            MIL_btn_61_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 61
+            }
+            MIL_btn_56_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 56
+            }
+            MIL_btn_56_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 56
+            }
+            MIL_btn_58_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 58
+            }
+            MIL_btn_58_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 58
+            }
+        }
+        effects = {
+            MIL_btn_convert_reg_click = { MIL_convert_reg = yes }
+            MIL_btn_convert_worker_click = { MIL_convert_worker = yes }
+            MIL_btn_build_click = { MIL_build = yes }
+            MIL_btn_disband_reg_click = { MIL_disband_reg = yes }
+            MIL_btn_disband_worker_click = { MIL_disband_worker = yes }
+            MIL_btn_consolidate_click = { MIL_consolidate = yes }
+            MIL_btn_59_reg_click = { MIL_deploy_59_reg = yes }
+            MIL_btn_59_worker_click = { MIL_deploy_59_worker = yes }
+            MIL_btn_838_reg_click = { MIL_deploy_838_reg = yes }
+            MIL_btn_838_worker_click = { MIL_deploy_838_worker = yes }
+            MIL_btn_61_reg_click = { MIL_deploy_61_reg = yes }
+            MIL_btn_61_worker_click = { MIL_deploy_61_worker = yes }
+            MIL_btn_56_reg_click = { MIL_deploy_56_reg = yes }
+            MIL_btn_56_worker_click = { MIL_deploy_56_worker = yes }
+            MIL_btn_58_reg_click = { MIL_deploy_58_reg = yes }
+            MIL_btn_58_worker_click = { MIL_deploy_58_worker = yes }
+        }
+    }
+
+    # 西部军区（含鲁尔）
+    MIL_warzone_RHI = {
+        context_type = player_context
+        window_name = "MIL_warzone_window_RHI"
+        ai_enabled = { always = no }
+        visible = {
+            tag = RHI
+            has_country_flag = MIL_initialized
+            has_country_flag = MIL_open
+        }
+        triggers = {
+            MIL_btn_convert_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_mp > 11349.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_convert_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_mp > 7049.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_build_click_enabled = {
+                check_variable = { MIL_construction_fixed = 0 }
+                check_variable = { MIL_level < 4 }
+                check_variable = { MIL_mp > 9999.99 }
+                has_political_power > 24.99
+            }
+            MIL_btn_disband_reg_click_enabled = {
+                check_variable = { MIL_active_reg > 0 }
+            }
+            MIL_btn_disband_worker_click_enabled = {
+                check_variable = { MIL_active_worker > 0 }
+            }
+            MIL_btn_consolidate_click_enabled = {
+                check_variable = { MIL_used > 0 }
+            }
+            MIL_btn_57_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 57
+            }
+            MIL_btn_57_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 57
+            }
+            MIL_btn_854_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 854
+            }
+            MIL_btn_854_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 854
+            }
+            MIL_btn_1115_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 1115
+            }
+            MIL_btn_1115_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 1115
+            }
+            MIL_btn_1101_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 1101
+            }
+            MIL_btn_1101_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 1101
+            }
+        }
+        effects = {
+            MIL_btn_convert_reg_click = { MIL_convert_reg = yes }
+            MIL_btn_convert_worker_click = { MIL_convert_worker = yes }
+            MIL_btn_build_click = { MIL_build = yes }
+            MIL_btn_disband_reg_click = { MIL_disband_reg = yes }
+            MIL_btn_disband_worker_click = { MIL_disband_worker = yes }
+            MIL_btn_consolidate_click = { MIL_consolidate = yes }
+            MIL_btn_57_reg_click = { MIL_deploy_57_reg = yes }
+            MIL_btn_57_worker_click = { MIL_deploy_57_worker = yes }
+            MIL_btn_854_reg_click = { MIL_deploy_854_reg = yes }
+            MIL_btn_854_worker_click = { MIL_deploy_854_worker = yes }
+            MIL_btn_1115_reg_click = { MIL_deploy_1115_reg = yes }
+            MIL_btn_1115_worker_click = { MIL_deploy_1115_worker = yes }
+            MIL_btn_1101_reg_click = { MIL_deploy_1101_reg = yes }
+            MIL_btn_1101_worker_click = { MIL_deploy_1101_worker = yes }
+        }
+    }
+
+    # 西南军区
+    MIL_warzone_WUR = {
+        context_type = player_context
+        window_name = "MIL_warzone_window_WUR"
+        ai_enabled = { always = no }
+        visible = {
+            tag = WUR
+            has_country_flag = MIL_initialized
+            has_country_flag = MIL_open
+        }
+        triggers = {
+            MIL_btn_convert_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_mp > 11349.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_convert_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_mp > 7049.99 }
+                check_variable = { MIL_army_total < MIL_army_cap }
+            }
+            MIL_btn_build_click_enabled = {
+                check_variable = { MIL_construction_fixed = 0 }
+                check_variable = { MIL_level < 4 }
+                check_variable = { MIL_mp > 9999.99 }
+                has_political_power > 24.99
+            }
+            MIL_btn_disband_reg_click_enabled = {
+                check_variable = { MIL_active_reg > 0 }
+            }
+            MIL_btn_disband_worker_click_enabled = {
+                check_variable = { MIL_active_worker > 0 }
+            }
+            MIL_btn_consolidate_click_enabled = {
+                check_variable = { MIL_used > 0 }
+            }
+            MIL_btn_52_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 52
+            }
+            MIL_btn_52_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 52
+            }
+            MIL_btn_837_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 837
+            }
+            MIL_btn_837_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 837
+            }
+            MIL_btn_841_reg_click_enabled = {
+                has_template = "野战军·正规师"
+                check_variable = { MIL_regular > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 841
+            }
+            MIL_btn_841_worker_click_enabled = {
+                has_template = "野战军·工人旅"
+                check_variable = { MIL_worker > 0 }
+                check_variable = { MIL_used < 8 }
+                controls_state = 841
+            }
+        }
+        effects = {
+            MIL_btn_convert_reg_click = { MIL_convert_reg = yes }
+            MIL_btn_convert_worker_click = { MIL_convert_worker = yes }
+            MIL_btn_build_click = { MIL_build = yes }
+            MIL_btn_disband_reg_click = { MIL_disband_reg = yes }
+            MIL_btn_disband_worker_click = { MIL_disband_worker = yes }
+            MIL_btn_consolidate_click = { MIL_consolidate = yes }
+            MIL_btn_52_reg_click = { MIL_deploy_52_reg = yes }
+            MIL_btn_52_worker_click = { MIL_deploy_52_worker = yes }
+            MIL_btn_837_reg_click = { MIL_deploy_837_reg = yes }
+            MIL_btn_837_worker_click = { MIL_deploy_837_worker = yes }
+            MIL_btn_841_reg_click = { MIL_deploy_841_reg = yes }
+            MIL_btn_841_worker_click = { MIL_deploy_841_worker = yes }
+        }
+    }
+
+    # 其他军区总览：入口 + 窗口（只给中央 GER 看）
+    MIL_overview_button = {
+        context_type = player_context
+        window_name = "MIL_overview_entry_bg"
+        ai_enabled = { always = no }
+        visible = { tag = GER has_country_flag = MIL_initialized }
+        effects = {
+            MIL_overview_button_click = {
+                if = {
+                    limit = { has_country_flag = MIL_overview_open }
+                    clr_country_flag = MIL_overview_open
+                }
+                else = {
+                    set_country_flag = MIL_overview_open
+                    clr_country_flag = MIL_open
+                }
+            }
+        }
+    }
+
+    MIL_overview_gui = {
+        context_type = player_context
+        window_name = "MIL_overview_window"
+        ai_enabled = { always = no }
+        visible = {
+            tag = GER
+            has_country_flag = MIL_initialized
+            has_country_flag = MIL_overview_open
+        }
+        triggers = {
+            MIL_ov_mp_HAN_click_enabled = {
+                country_exists = HAN
+                HAN = { has_country_flag = MIL_initialized check_variable = { MIL_mp < MIL_mp_cap } }
+                check_variable = { MIL_mp > 9999.99 }
+            }
+            MIL_ov_reg_HAN_click_enabled = {
+                country_exists = HAN
+                HAN = { has_country_flag = MIL_initialized check_variable = { MIL_army_total < MIL_army_cap } }
+                check_variable = { MIL_regular > 0 }
+            }
+            MIL_ov_worker_HAN_click_enabled = {
+                country_exists = HAN
+                HAN = { has_country_flag = MIL_initialized check_variable = { MIL_army_total < MIL_army_cap } }
+                check_variable = { MIL_worker > 0 }
+            }
+            MIL_ov_mp_RHI_click_enabled = {
+                country_exists = RHI
+                RHI = { has_country_flag = MIL_initialized check_variable = { MIL_mp < MIL_mp_cap } }
+                check_variable = { MIL_mp > 9999.99 }
+            }
+            MIL_ov_reg_RHI_click_enabled = {
+                country_exists = RHI
+                RHI = { has_country_flag = MIL_initialized check_variable = { MIL_army_total < MIL_army_cap } }
+                check_variable = { MIL_regular > 0 }
+            }
+            MIL_ov_worker_RHI_click_enabled = {
+                country_exists = RHI
+                RHI = { has_country_flag = MIL_initialized check_variable = { MIL_army_total < MIL_army_cap } }
+                check_variable = { MIL_worker > 0 }
+            }
+            MIL_ov_mp_WUR_click_enabled = {
+                country_exists = WUR
+                WUR = { has_country_flag = MIL_initialized check_variable = { MIL_mp < MIL_mp_cap } }
+                check_variable = { MIL_mp > 9999.99 }
+            }
+            MIL_ov_reg_WUR_click_enabled = {
+                country_exists = WUR
+                WUR = { has_country_flag = MIL_initialized check_variable = { MIL_army_total < MIL_army_cap } }
+                check_variable = { MIL_regular > 0 }
+            }
+            MIL_ov_worker_WUR_click_enabled = {
+                country_exists = WUR
+                WUR = { has_country_flag = MIL_initialized check_variable = { MIL_army_total < MIL_army_cap } }
+                check_variable = { MIL_worker > 0 }
+            }
+        }
+        effects = {
+            MIL_ov_mp_HAN_click = { MIL_support_mp_HAN = yes }
+            MIL_ov_reg_HAN_click = { MIL_support_reg_HAN = yes }
+            MIL_ov_worker_HAN_click = { MIL_support_worker_HAN = yes }
+            MIL_ov_mp_RHI_click = { MIL_support_mp_RHI = yes }
+            MIL_ov_reg_RHI_click = { MIL_support_reg_RHI = yes }
+            MIL_ov_worker_RHI_click = { MIL_support_worker_RHI = yes }
+            MIL_ov_mp_WUR_click = { MIL_support_mp_WUR = yes }
+            MIL_ov_reg_WUR_click = { MIL_support_reg_WUR = yes }
+            MIL_ov_worker_WUR_click = { MIL_support_worker_WUR = yes }
+        }
+    }
+
+}

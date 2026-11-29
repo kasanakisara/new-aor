@@ -1,0 +1,1509 @@
+# 由 tools/GER_field_army/gen_field_army.py 生成，不要手改。
+guiTypes = {
+    containerWindowType = {
+        name = "MIL_warzone_entry_bg"
+        position = { x = 0 y = -512 }
+        Orientation = LOWER_RIGHT
+        Origo = LOWER_RIGHT
+        size = { width = 148 height = 34 }
+        buttonType = {
+            name = "MIL_warzone_button"
+            quadTextureSprite = "GFX_button_148x34"
+            position = { x = 0 y = 0 }
+            buttonText = "MIL_entry_text"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "MIL_entry_tt"
+            clicksound = click_default
+        }
+    }
+
+    containerWindowType = {
+        name = "MIL_overview_entry_bg"
+        position = { x = 0 y = -556 }
+        Orientation = LOWER_RIGHT
+        Origo = LOWER_RIGHT
+        size = { width = 148 height = 34 }
+        buttonType = {
+            name = "MIL_overview_button"
+            quadTextureSprite = "GFX_button_148x34"
+            position = { x = 0 y = 0 }
+            buttonText = "MIL_overview_entry_text"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "MIL_overview_entry_tt"
+            clicksound = click_default
+        }
+    }
+
+    # 中央军区 · 东部与南部
+    containerWindowType = {
+        name = "MIL_warzone_window_GER"
+        position = { x = 440 y = 46 }
+        size = { width = 760 height = 600 }
+        moveable = yes
+        background = { name = "window_bg" quadTextureSprite = "GFX_tiled_plain_bg" position = { x = 0 y = 0 } size = { width = 760 height = 600 } }
+        background = { name = "window_lined" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 1 y = 1 } size = { width = 758 height = 598 } }
+        background = { name = "title_bg" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 12 } size = { width = 728 height = 40 } }
+        background = { name = "panel_bg_left" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 60 } size = { width = 360 height = 524 } }
+        background = { name = "panel_bg_right" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 384 y = 60 } size = { width = 360 height = 524 } }
+        instantTextboxType = {
+            name = "MIL_title"
+            position = { x = 30 y = 22 }
+            font = "hoi_18mbs"
+            text = "MIL_title_GER"
+            maxWidth = 380
+            maxHeight = 26
+            format = left
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "MIL_subtitle"
+            position = { x = 396 y = 22 }
+            font = "hoi_16mbs"
+            text = "MIL_subtitle"
+            maxWidth = 334
+            maxHeight = 26
+            format = right
+            alwaystransparent = yes
+        }
+        containerWindowType = {
+            name = "MIL_panel_left"
+            position = { x = 16 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_value_level"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_value_level"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_mp"
+                position = { x = 16 y = 40 }
+                font = "hoi_18mbs"
+                text = "MIL_value_mp"
+                maxWidth = 330
+                maxHeight = 30
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_monthly"
+                position = { x = 16 y = 76 }
+                font = "hoi_16mbs"
+                text = "MIL_value_monthly"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_army"
+                position = { x = 16 y = 104 }
+                font = "hoi_16mbs"
+                text = "MIL_value_army"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_store"
+                position = { x = 16 y = 132 }
+                font = "hoi_16mbs"
+                text = "MIL_value_store"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_deployed"
+                position = { x = 16 y = 160 }
+                font = "hoi_16mbs"
+                text = "MIL_value_deployed"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_convert_reg"
+                position = { x = 16 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_convert_worker"
+                position = { x = 176 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_build"
+                position = { x = 16 y = 238 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_build"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_build_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_reg"
+                position = { x = 16 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_worker"
+                position = { x = 176 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_consolidate"
+                position = { x = 16 y = 322 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_consolidate"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_consolidate_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_left"
+                position = { x = 16 y = 366 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_left"
+                maxWidth = 332
+                maxHeight = 150
+                format = left
+                alwaystransparent = yes
+            }
+        }
+        containerWindowType = {
+            name = "MIL_panel_right"
+            position = { x = 384 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_label_deploy"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_label_deploy"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_state_64"
+                position = { x = 16 y = 55 }
+                font = "hoi_16mbs"
+                text = "MIL_state_64"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_64_reg"
+                position = { x = 126 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_64_worker"
+                position = { x = 226 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_62"
+                position = { x = 16 y = 95 }
+                font = "hoi_16mbs"
+                text = "MIL_state_62"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_62_reg"
+                position = { x = 126 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_62_worker"
+                position = { x = 226 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_66"
+                position = { x = 16 y = 135 }
+                font = "hoi_16mbs"
+                text = "MIL_state_66"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_66_reg"
+                position = { x = 126 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_66_worker"
+                position = { x = 226 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_5"
+                position = { x = 16 y = 175 }
+                font = "hoi_16mbs"
+                text = "MIL_state_5"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_5_reg"
+                position = { x = 126 y = 168 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_5_worker"
+                position = { x = 226 y = 168 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_65"
+                position = { x = 16 y = 215 }
+                font = "hoi_16mbs"
+                text = "MIL_state_65"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_65_reg"
+                position = { x = 126 y = 208 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_65_worker"
+                position = { x = 226 y = 208 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_53"
+                position = { x = 16 y = 255 }
+                font = "hoi_16mbs"
+                text = "MIL_state_53"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_53_reg"
+                position = { x = 126 y = 248 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_53_worker"
+                position = { x = 226 y = 248 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_right"
+                position = { x = 16 y = 300 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_right"
+                maxWidth = 332
+                maxHeight = 200
+                format = left
+                alwaystransparent = yes
+            }
+        }
+    }
+
+    # 北部军区
+    containerWindowType = {
+        name = "MIL_warzone_window_HAN"
+        position = { x = 440 y = 46 }
+        size = { width = 760 height = 600 }
+        moveable = yes
+        background = { name = "window_bg" quadTextureSprite = "GFX_tiled_plain_bg" position = { x = 0 y = 0 } size = { width = 760 height = 600 } }
+        background = { name = "window_lined" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 1 y = 1 } size = { width = 758 height = 598 } }
+        background = { name = "title_bg" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 12 } size = { width = 728 height = 40 } }
+        background = { name = "panel_bg_left" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 60 } size = { width = 360 height = 524 } }
+        background = { name = "panel_bg_right" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 384 y = 60 } size = { width = 360 height = 524 } }
+        instantTextboxType = {
+            name = "MIL_title"
+            position = { x = 30 y = 22 }
+            font = "hoi_18mbs"
+            text = "MIL_title_HAN"
+            maxWidth = 380
+            maxHeight = 26
+            format = left
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "MIL_subtitle"
+            position = { x = 396 y = 22 }
+            font = "hoi_16mbs"
+            text = "MIL_subtitle"
+            maxWidth = 334
+            maxHeight = 26
+            format = right
+            alwaystransparent = yes
+        }
+        containerWindowType = {
+            name = "MIL_panel_left"
+            position = { x = 16 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_value_level"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_value_level"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_mp"
+                position = { x = 16 y = 40 }
+                font = "hoi_18mbs"
+                text = "MIL_value_mp"
+                maxWidth = 330
+                maxHeight = 30
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_monthly"
+                position = { x = 16 y = 76 }
+                font = "hoi_16mbs"
+                text = "MIL_value_monthly"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_army"
+                position = { x = 16 y = 104 }
+                font = "hoi_16mbs"
+                text = "MIL_value_army"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_store"
+                position = { x = 16 y = 132 }
+                font = "hoi_16mbs"
+                text = "MIL_value_store"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_deployed"
+                position = { x = 16 y = 160 }
+                font = "hoi_16mbs"
+                text = "MIL_value_deployed"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_convert_reg"
+                position = { x = 16 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_convert_worker"
+                position = { x = 176 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_build"
+                position = { x = 16 y = 238 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_build"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_build_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_reg"
+                position = { x = 16 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_worker"
+                position = { x = 176 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_consolidate"
+                position = { x = 16 y = 322 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_consolidate"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_consolidate_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_left"
+                position = { x = 16 y = 366 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_left"
+                maxWidth = 332
+                maxHeight = 150
+                format = left
+                alwaystransparent = yes
+            }
+        }
+        containerWindowType = {
+            name = "MIL_panel_right"
+            position = { x = 384 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_label_deploy"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_label_deploy"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_state_59"
+                position = { x = 16 y = 55 }
+                font = "hoi_16mbs"
+                text = "MIL_state_59"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_59_reg"
+                position = { x = 126 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_59_worker"
+                position = { x = 226 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_838"
+                position = { x = 16 y = 95 }
+                font = "hoi_16mbs"
+                text = "MIL_state_838"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_838_reg"
+                position = { x = 126 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_838_worker"
+                position = { x = 226 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_61"
+                position = { x = 16 y = 135 }
+                font = "hoi_16mbs"
+                text = "MIL_state_61"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_61_reg"
+                position = { x = 126 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_61_worker"
+                position = { x = 226 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_56"
+                position = { x = 16 y = 175 }
+                font = "hoi_16mbs"
+                text = "MIL_state_56"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_56_reg"
+                position = { x = 126 y = 168 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_56_worker"
+                position = { x = 226 y = 168 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_58"
+                position = { x = 16 y = 215 }
+                font = "hoi_16mbs"
+                text = "MIL_state_58"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_58_reg"
+                position = { x = 126 y = 208 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_58_worker"
+                position = { x = 226 y = 208 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_right"
+                position = { x = 16 y = 300 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_right"
+                maxWidth = 332
+                maxHeight = 200
+                format = left
+                alwaystransparent = yes
+            }
+        }
+    }
+
+    # 西部军区（含鲁尔）
+    containerWindowType = {
+        name = "MIL_warzone_window_RHI"
+        position = { x = 440 y = 46 }
+        size = { width = 760 height = 600 }
+        moveable = yes
+        background = { name = "window_bg" quadTextureSprite = "GFX_tiled_plain_bg" position = { x = 0 y = 0 } size = { width = 760 height = 600 } }
+        background = { name = "window_lined" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 1 y = 1 } size = { width = 758 height = 598 } }
+        background = { name = "title_bg" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 12 } size = { width = 728 height = 40 } }
+        background = { name = "panel_bg_left" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 60 } size = { width = 360 height = 524 } }
+        background = { name = "panel_bg_right" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 384 y = 60 } size = { width = 360 height = 524 } }
+        instantTextboxType = {
+            name = "MIL_title"
+            position = { x = 30 y = 22 }
+            font = "hoi_18mbs"
+            text = "MIL_title_RHI"
+            maxWidth = 380
+            maxHeight = 26
+            format = left
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "MIL_subtitle"
+            position = { x = 396 y = 22 }
+            font = "hoi_16mbs"
+            text = "MIL_subtitle"
+            maxWidth = 334
+            maxHeight = 26
+            format = right
+            alwaystransparent = yes
+        }
+        containerWindowType = {
+            name = "MIL_panel_left"
+            position = { x = 16 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_value_level"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_value_level"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_mp"
+                position = { x = 16 y = 40 }
+                font = "hoi_18mbs"
+                text = "MIL_value_mp"
+                maxWidth = 330
+                maxHeight = 30
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_monthly"
+                position = { x = 16 y = 76 }
+                font = "hoi_16mbs"
+                text = "MIL_value_monthly"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_army"
+                position = { x = 16 y = 104 }
+                font = "hoi_16mbs"
+                text = "MIL_value_army"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_store"
+                position = { x = 16 y = 132 }
+                font = "hoi_16mbs"
+                text = "MIL_value_store"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_deployed"
+                position = { x = 16 y = 160 }
+                font = "hoi_16mbs"
+                text = "MIL_value_deployed"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_convert_reg"
+                position = { x = 16 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_convert_worker"
+                position = { x = 176 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_build"
+                position = { x = 16 y = 238 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_build"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_build_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_reg"
+                position = { x = 16 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_worker"
+                position = { x = 176 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_consolidate"
+                position = { x = 16 y = 322 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_consolidate"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_consolidate_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_left"
+                position = { x = 16 y = 366 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_left"
+                maxWidth = 332
+                maxHeight = 150
+                format = left
+                alwaystransparent = yes
+            }
+        }
+        containerWindowType = {
+            name = "MIL_panel_right"
+            position = { x = 384 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_label_deploy"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_label_deploy"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_state_57"
+                position = { x = 16 y = 55 }
+                font = "hoi_16mbs"
+                text = "MIL_state_57"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_57_reg"
+                position = { x = 126 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_57_worker"
+                position = { x = 226 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_854"
+                position = { x = 16 y = 95 }
+                font = "hoi_16mbs"
+                text = "MIL_state_854"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_854_reg"
+                position = { x = 126 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_854_worker"
+                position = { x = 226 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_1115"
+                position = { x = 16 y = 135 }
+                font = "hoi_16mbs"
+                text = "MIL_state_1115"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_1115_reg"
+                position = { x = 126 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_1115_worker"
+                position = { x = 226 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_1101"
+                position = { x = 16 y = 175 }
+                font = "hoi_16mbs"
+                text = "MIL_state_1101"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_1101_reg"
+                position = { x = 126 y = 168 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_1101_worker"
+                position = { x = 226 y = 168 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_right"
+                position = { x = 16 y = 300 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_right"
+                maxWidth = 332
+                maxHeight = 200
+                format = left
+                alwaystransparent = yes
+            }
+        }
+    }
+
+    # 西南军区
+    containerWindowType = {
+        name = "MIL_warzone_window_WUR"
+        position = { x = 440 y = 46 }
+        size = { width = 760 height = 600 }
+        moveable = yes
+        background = { name = "window_bg" quadTextureSprite = "GFX_tiled_plain_bg" position = { x = 0 y = 0 } size = { width = 760 height = 600 } }
+        background = { name = "window_lined" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 1 y = 1 } size = { width = 758 height = 598 } }
+        background = { name = "title_bg" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 12 } size = { width = 728 height = 40 } }
+        background = { name = "panel_bg_left" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 60 } size = { width = 360 height = 524 } }
+        background = { name = "panel_bg_right" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 384 y = 60 } size = { width = 360 height = 524 } }
+        instantTextboxType = {
+            name = "MIL_title"
+            position = { x = 30 y = 22 }
+            font = "hoi_18mbs"
+            text = "MIL_title_WUR"
+            maxWidth = 380
+            maxHeight = 26
+            format = left
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "MIL_subtitle"
+            position = { x = 396 y = 22 }
+            font = "hoi_16mbs"
+            text = "MIL_subtitle"
+            maxWidth = 334
+            maxHeight = 26
+            format = right
+            alwaystransparent = yes
+        }
+        containerWindowType = {
+            name = "MIL_panel_left"
+            position = { x = 16 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_value_level"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_value_level"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_mp"
+                position = { x = 16 y = 40 }
+                font = "hoi_18mbs"
+                text = "MIL_value_mp"
+                maxWidth = 330
+                maxHeight = 30
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_monthly"
+                position = { x = 16 y = 76 }
+                font = "hoi_16mbs"
+                text = "MIL_value_monthly"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_army"
+                position = { x = 16 y = 104 }
+                font = "hoi_16mbs"
+                text = "MIL_value_army"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_store"
+                position = { x = 16 y = 132 }
+                font = "hoi_16mbs"
+                text = "MIL_value_store"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_value_deployed"
+                position = { x = 16 y = 160 }
+                font = "hoi_16mbs"
+                text = "MIL_value_deployed"
+                maxWidth = 330
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_convert_reg"
+                position = { x = 16 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_convert_worker"
+                position = { x = 176 y = 196 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_convert_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_convert_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_build"
+                position = { x = 16 y = 238 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_build"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_build_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_reg"
+                position = { x = 16 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_disband_worker"
+                position = { x = 176 y = 280 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_disband_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_disband_worker_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_consolidate"
+                position = { x = 16 y = 322 }
+                quadTextureSprite = "GFX_button_148x34"
+                buttonText = "MIL_btn_consolidate"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_consolidate_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_left"
+                position = { x = 16 y = 366 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_left"
+                maxWidth = 332
+                maxHeight = 150
+                format = left
+                alwaystransparent = yes
+            }
+        }
+        containerWindowType = {
+            name = "MIL_panel_right"
+            position = { x = 384 y = 60 }
+            size = { width = 360 height = 524 }
+            alwaystransparent = yes
+            instantTextboxType = {
+                name = "MIL_label_deploy"
+                position = { x = 16 y = 10 }
+                font = "hoi_18mbs"
+                text = "MIL_label_deploy"
+                maxWidth = 330
+                maxHeight = 26
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_state_52"
+                position = { x = 16 y = 55 }
+                font = "hoi_16mbs"
+                text = "MIL_state_52"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_52_reg"
+                position = { x = 126 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_52_worker"
+                position = { x = 226 y = 48 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_837"
+                position = { x = 16 y = 95 }
+                font = "hoi_16mbs"
+                text = "MIL_state_837"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_837_reg"
+                position = { x = 126 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_837_worker"
+                position = { x = 226 y = 88 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_state_841"
+                position = { x = 16 y = 135 }
+                font = "hoi_16mbs"
+                text = "MIL_state_841"
+                maxWidth = 104
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_btn_841_reg"
+                position = { x = 126 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_btn_841_worker"
+                position = { x = 226 y = 128 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_btn_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_btn_deploy_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_hint_right"
+                position = { x = 16 y = 300 }
+                font = "hoi_16mbs"
+                text = "MIL_hint_right"
+                maxWidth = 332
+                maxHeight = 200
+                format = left
+                alwaystransparent = yes
+            }
+        }
+    }
+
+    # 其他军区总览（中央军区玩家用：查看/支援 HAN/RHI/WUR）
+    containerWindowType = {
+        name = "MIL_overview_window"
+        position = { x = 440 y = 120 }
+        size = { width = 760 height = 300 }
+        moveable = yes
+        background = { name = "window_bg" quadTextureSprite = "GFX_tiled_plain_bg" position = { x = 0 y = 0 } size = { width = 760 height = 300 } }
+        background = { name = "window_lined" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 1 y = 1 } size = { width = 758 height = 298 } }
+        background = { name = "title_bg" quadTextureSprite = "GFX_GER_region_game_frame" position = { x = 16 y = 12 } size = { width = 728 height = 40 } }
+        instantTextboxType = {
+            name = "MIL_overview_title"
+            position = { x = 30 y = 22 }
+            font = "hoi_18mbs"
+            text = "MIL_overview_title"
+            maxWidth = 380
+            maxHeight = 26
+            format = left
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "MIL_overview_subtitle"
+            position = { x = 396 y = 22 }
+            font = "hoi_16mbs"
+            text = "MIL_overview_subtitle"
+            maxWidth = 334
+            maxHeight = 26
+            format = right
+            alwaystransparent = yes
+        }
+            instantTextboxType = {
+                name = "MIL_overview_name_HAN"
+                position = { x = 20 y = 77 }
+                font = "hoi_18mbs"
+                text = "MIL_overview_name_HAN"
+                maxWidth = 100
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_overview_stats1_HAN"
+                position = { x = 120 y = 72 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_stats1_HAN"
+                maxWidth = 320
+                maxHeight = 20
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_overview_stats2_HAN"
+                position = { x = 120 y = 92 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_stats2_HAN"
+                maxWidth = 320
+                maxHeight = 20
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_ov_mp_HAN"
+                position = { x = 450 y = 78 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_mp"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_mp_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_ov_reg_HAN"
+                position = { x = 544 y = 78 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_ov_worker_HAN"
+                position = { x = 638 y = 78 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_worker_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_overview_name_RHI"
+                position = { x = 20 y = 141 }
+                font = "hoi_18mbs"
+                text = "MIL_overview_name_RHI"
+                maxWidth = 100
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_overview_stats1_RHI"
+                position = { x = 120 y = 136 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_stats1_RHI"
+                maxWidth = 320
+                maxHeight = 20
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_overview_stats2_RHI"
+                position = { x = 120 y = 156 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_stats2_RHI"
+                maxWidth = 320
+                maxHeight = 20
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_ov_mp_RHI"
+                position = { x = 450 y = 142 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_mp"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_mp_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_ov_reg_RHI"
+                position = { x = 544 y = 142 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_ov_worker_RHI"
+                position = { x = 638 y = 142 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_worker_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_overview_name_WUR"
+                position = { x = 20 y = 205 }
+                font = "hoi_18mbs"
+                text = "MIL_overview_name_WUR"
+                maxWidth = 100
+                maxHeight = 24
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_overview_stats1_WUR"
+                position = { x = 120 y = 200 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_stats1_WUR"
+                maxWidth = 320
+                maxHeight = 20
+                format = left
+                alwaystransparent = yes
+            }
+            instantTextboxType = {
+                name = "MIL_overview_stats2_WUR"
+                position = { x = 120 y = 220 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_stats2_WUR"
+                maxWidth = 320
+                maxHeight = 20
+                format = left
+                alwaystransparent = yes
+            }
+            buttonType = {
+                name = "MIL_ov_mp_WUR"
+                position = { x = 450 y = 206 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_mp"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_mp_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_ov_reg_WUR"
+                position = { x = 544 y = 206 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_reg"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_reg_tt"
+                clicksound = click_default
+            }
+            buttonType = {
+                name = "MIL_ov_worker_WUR"
+                position = { x = 638 y = 206 }
+                quadTextureSprite = "GFX_button_94x31"
+                buttonText = "MIL_ov_worker"
+                buttonFont = "hoi_16mbs"
+                pdx_tooltip = "MIL_ov_worker_tt"
+                clicksound = click_default
+            }
+            instantTextboxType = {
+                name = "MIL_overview_hint"
+                position = { x = 20 y = 250 }
+                font = "hoi_16mbs"
+                text = "MIL_overview_hint"
+                maxWidth = 720
+                maxHeight = 34
+                format = left
+                alwaystransparent = yes
+            }
+    }
+
+}
