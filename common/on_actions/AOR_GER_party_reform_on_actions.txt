@@ -24,6 +24,11 @@ on_actions = {
 				}
 				country_event = { id = AOR_GER_bochum_congress.2 }
 			}
+			# 国策「稳定西南 / 守望莱茵」：反革命封锁倒计时
+			if = {
+				limit = { check_variable = { GER_prf_counter_lock > 0 } }
+				subtract_from_variable = { GER_prf_counter_lock = 1 }
+			}
 			# 每 14 天结算一次改革点数
 			if = {
 				limit = { has_country_flag = GER_party_reform_active }

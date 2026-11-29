@@ -30,6 +30,7 @@ add_namespace = AOR_GER_factory_council
 add_namespace = AOR_GER_socialization_law
 add_namespace = AOR_GER_tarot_liebknecht
 add_namespace = AOR_GER_bochum_congress
+add_namespace = AOR_GER_after_victory
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 第二届苏维埃代表大会
@@ -2037,6 +2038,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_defense_law.19.a
+		set_country_flag = AOR_GER_post_victory_visible
 		add_political_power = 20
 		subtract_from_variable = { GER_yihui_inertia = 10 }
 		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
@@ -2048,8 +2050,8 @@ country_event = {
 			set_country_flag = GER_dl_workers_army
 			if = { limit = { has_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } } remove_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } }
 			clr_country_flag = GER_dl_crisis_open
-clr_country_flag = GER_dl_can_act
-clr_country_flag = GER_dl_can_officers
+			clr_country_flag = GER_dl_can_act
+			clr_country_flag = GER_dl_can_officers
 			clr_country_flag = GER_dl_can_amend
 		}
 	}
@@ -2064,6 +2066,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_defense_law.20.a
+		set_country_flag = AOR_GER_post_victory_visible
 		hidden_effect = {
 			if = { limit = { has_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } } remove_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } }
 			clr_country_flag = GER_dl_crisis_open
@@ -2083,6 +2086,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_defense_law.21.a
+		set_country_flag = AOR_GER_post_victory_visible
 		subtract_from_variable = { GER_yihui_inertia = 5 }
 		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 		hidden_effect = {
@@ -2104,6 +2108,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_defense_law.22.a
+		set_country_flag = AOR_GER_post_victory_visible
 		custom_effect_tooltip = AOR_GER_defense_law.22.tt
 		hidden_effect = {
 			set_temp_variable = { GER_region_delta = -20 }
@@ -3297,4 +3302,84 @@ country_event = {
 	option = {
 		name = AOR_GER_bochum_congress.18.a
 	}
+}
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 胜利之后的问题（AOR_GER_after_victory）
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 本期只留标题、按钮与效果，正文待补。
+
+country_event = {
+	id = AOR_GER_after_victory.1
+	title = AOR_GER_after_victory.1.t
+	desc = AOR_GER_after_victory.1.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		add_to_variable = { GER_av_reparations_export = -0.05 }
+		add_to_variable = { GER_av_reparations_trade = -0.15 }
+	}
+	option = { name = AOR_GER_after_victory.1.a }
+}
+
+country_event = {
+	id = AOR_GER_after_victory.2
+	title = AOR_GER_after_victory.2.t
+	desc = AOR_GER_after_victory.2.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		add_to_variable = { GER_av_dipl_consumer = -0.05 }
+		add_to_variable = { GER_av_dipl_max_eff = 0.05 }
+	}
+	option = { name = AOR_GER_after_victory.2.a }
+}
+
+country_event = {
+	id = AOR_GER_after_victory.3
+	title = AOR_GER_after_victory.3.t
+	desc = AOR_GER_after_victory.3.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		add_to_variable = { GER_av_dipl_pp_gain = 0.03 }
+		add_to_variable = { GER_av_dipl_factory = -0.05 }
+	}
+	option = { name = AOR_GER_after_victory.3.a }
+}
+
+country_event = {
+	id = AOR_GER_after_victory.4
+	title = AOR_GER_after_victory.4.t
+	desc = AOR_GER_after_victory.4.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		# TODO: 国中之国追加效果（适役人口+5%、堑壕上限-10%）
+	}
+	option = { name = AOR_GER_after_victory.4.a }
+}
+
+country_event = {
+	id = AOR_GER_after_victory.5
+	title = AOR_GER_after_victory.5.t
+	desc = AOR_GER_after_victory.5.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		add_to_variable = { GER_region_R06_support = 3 }
+		add_to_variable = { GER_region_R06_control = 5 }
+	}
+	option = { name = AOR_GER_after_victory.5.a }
+}
+
+country_event = {
+	id = AOR_GER_after_victory.6
+	title = AOR_GER_after_victory.6.t
+	desc = AOR_GER_after_victory.6.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		add_political_power = 15
+	}
+	option = { name = AOR_GER_after_victory.6.a }
 }

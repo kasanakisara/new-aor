@@ -242,6 +242,8 @@ GER_soc_auto_start_worker_one = {
 }
 
 GER_soc_auto_start_counter_one = {
+	if = {
+		limit = { check_variable = { GER_prf_counter_lock < 1 } }
     random_list = {
         seed = random
         100 = {
@@ -405,6 +407,7 @@ GER_soc_auto_start_counter_one = {
             activate_mission = GER_soc_auto_counter_domestic_capital
         }
     }
+	}
 }
 
 GER_soc_auto_daily_tick = {

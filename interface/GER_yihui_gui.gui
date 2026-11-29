@@ -58,8 +58,9 @@ guiTypes = {
 		Orientation = center
 		Origo = center
 		size = { width = 970 height = 695 }
-		# 不能拖动：已通过法案侧栏是另一个窗口，按屏幕中心对齐贴在右边，拖动会分开
-		moveable = no
+		# 可拖动；侧栏用 parent_window_name 挂在本窗口上，会跟着一起移动，所以要关掉裁切
+		moveable = yes
+		clipping = no
 		background = { name = "GER_yihui_bg" quadTextureSprite = "GFX_tiled_plain_bg" }
 		background = { name = "GER_yihui_lined_overlay_bg" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 0 y = 0 } }
 
@@ -183,8 +184,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_laws_gui"
-		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下，否则会盖住弹窗
-		parent_window_token = top_bar
+		# 挂到主窗口上：跟着主窗口一起被拖动，绘制顺序也跟着主窗口（在新闻/事件弹窗之下）
+		parent_window_name = GER_yihui_gui
 		# 主窗口 970x695 居中；侧栏贴在它右边 2px 处，打开时直接出现（无动画）
 		position = { x = 621 y = 22 }
 		Orientation = center

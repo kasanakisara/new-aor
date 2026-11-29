@@ -8,7 +8,9 @@ guiTypes = {
 		Orientation = center
 		Origo = center
 		size = { width = 610 height = 619 }
-		moveable = no
+		# 可拖动；侧栏用 parent_window_name 挂在本窗口上，会跟着一起移动，所以要关掉裁切
+		moveable = yes
+		clipping = no
 		background = { name = "GER_yihui_bill_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
 		instantTextboxType = { name = "GER_yihui_bill_title" position = { x = 0 y = 12 } font = "hoi_24header" text = "GER_yihui_bill_title" maxWidth = 610 maxHeight = 28 format = centre pdx_tooltip = "GER_yihui_bill_tt" }
 		containerWindowType = { name = "GER_yihui_bill_pic_frame" position = { x = 21 y = 399 } size = { width = 568 height = 208 } background = { name = "GER_yihui_bill_pic_frame_bg" quadTextureSprite = "GFX_GER_region_game_frame" } }
@@ -58,9 +60,10 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_bill_side_gui"
-		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下，否则会盖住弹窗
-		parent_window_token = top_bar
-		position = { x = 305 y = 22 }
+		# 挂到主窗口上：跟着主窗口一起被拖动，绘制顺序也跟着主窗口（在新闻/事件弹窗之下）
+		# 坐标改成相对主窗口中心：原来的屏幕中心偏移 (305,22) = 主窗口中心偏移 (-164,22) + (469,0)
+		parent_window_name = GER_yihui_bill_gui
+		position = { x = 469 y = 0 }
 		Orientation = center
 		Origo = center
 		size = { width = 328 height = 619 }
