@@ -58,9 +58,9 @@ guiTypes = {
 		Orientation = center
 		Origo = center
 		size = { width = 970 height = 695 }
-		# 可拖动；侧栏用 parent_window_name 挂在本窗口上，会跟着一起移动，所以要关掉裁切
-		moveable = yes
-		clipping = no
+		# 不可拖动：议会由 4 个独立窗口拼成，法案页靠"同基准覆盖"实现翻页，
+		# 一旦本窗口被拖走，法案页仍停在原位，两层就会露在一起（实测）
+		moveable = no
 		background = { name = "GER_yihui_bg" quadTextureSprite = "GFX_tiled_plain_bg" }
 		background = { name = "GER_yihui_lined_overlay_bg" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 0 y = 0 } }
 
@@ -184,13 +184,15 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_laws_gui"
-		# 挂到主窗口上：跟着主窗口一起被拖动，绘制顺序也跟着主窗口（在新闻/事件弹窗之下）
-		parent_window_name = GER_yihui_gui
+		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下。
+		# 注意：不能用 parent_window_name 挂主窗口——引擎对 scripted GUI 窗口不认这个父窗口，坐标会失效
+		parent_window_token = top_bar
 		# 主窗口 970x695 居中；侧栏贴在它右边 2px 处，打开时直接出现（无动画）
 		position = { x = 621 y = 22 }
 		Orientation = center
 		Origo = center
 		size = { width = 268 height = 620 }
+		# 同主窗口，锁死位置（否则主窗口关闭时侧栏不会跟着走，会单独留在屏幕上）
 		moveable = no
 		# 透明底只用来接住鼠标；真正的底板（底色 + 金线）是下面的静态图，必须在文字前面（画在下层）
 		background = { name = "GER_yihui_laws_bg" quadTextureSprite = "GFX_tiled_window_transparent" }
