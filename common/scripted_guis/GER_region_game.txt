@@ -263,9 +263,23 @@ scripted_gui = {
                 check_variable = { GER_region_sel_cr_days > 0 }
                 OR = {
                     AND = { check_variable = { GER_region_sel_frame = 2 } has_political_power > 14.99 }
-                    AND = { check_variable = { GER_region_sel_frame = 2 } GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } has_political_power > 9.99 }
+                    AND = {
+                        check_variable = { GER_region_sel_frame = 2 }
+                        OR = {
+                            AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+                            AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+                        }
+                        has_political_power > 9.99
+                    }
                     AND = { NOT = { check_variable = { GER_region_sel_frame = 2 } } has_political_power > 9.99 }
-                    AND = { NOT = { check_variable = { GER_region_sel_frame = 2 } } GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } has_political_power > 6.99 }
+                    AND = {
+                        NOT = { check_variable = { GER_region_sel_frame = 2 } }
+                        OR = {
+                            AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+                            AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+                        }
+                        has_political_power > 6.99
+                    }
                 }
             }
             GER_region_cr_marker_R01_visible = { check_variable = { GER_region_R01_cr_days > 0 } }

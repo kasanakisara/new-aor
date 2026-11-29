@@ -503,20 +503,157 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-	immediate = {
-		hidden_effect = {
-			set_country_flag = AOR_GER_versailles_backbone_visible
-			set_country_flag = AOR_GER_versailles_everything_lost
-			# 条约已签署：石勒苏益格线（on_actions）的分地判定依赖此旗标
-			set_country_flag = AOR_GER_versailles_signed
-			set_global_flag = AOR_GER_versailles_signed
-			mark_focus_tree_layout_dirty = yes
-			complete_national_focus = GER_1919_versailles_backbone_breaks
-		}
-	}
-
 	option = {
 		name = AOR_GER_versailles.4.a
+		custom_effect_tooltip = AOR_GER_versailles.4.tt
+		custom_effect_tooltip = generic_skip_one_line_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character = GER_03_04_Ulrich_von_Brockdorff_Rantzau
+					GER_03_04_Ulrich_von_Brockdorff_Rantzau = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = GER_03_04_Ulrich_von_Brockdorff_Rantzau
+			}
+		}
+		retire_character = GER_03_04_Ulrich_von_Brockdorff_Rantzau
+		effect_tooltip = {
+			add_trait = {
+				character = GER_09_04_Hermann_Mueller
+				slot = political_advisor
+				trait = AOR_GER_foreign_minister
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		effect_tooltip = {
+			remove_trait = {
+				character = GER_03_03_Philipp_Scheidemann
+				slot = political_advisor
+				trait = AOR_GER_vice_chancellor
+			}
+			add_trait = {
+				character = GER_03_07b_Matthias_Erzberger
+				slot = political_advisor
+				trait = AOR_GER_vice_chancellor
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		effect_tooltip = {
+			remove_trait = {
+				character = GER_03_08_Hugo_Preuss
+				slot = political_advisor
+				trait = AOR_GER_interior_minister
+			}
+			add_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AOR_GER_interior_minister
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		effect_tooltip = {
+			remove_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AOR_GER_minister_without_portfolio
+			}
+			remove_trait = {
+				character = GER_03_07b_Matthias_Erzberger
+				slot = political_advisor
+				trait = AOR_GER_minister_without_portfolio
+			}
+			add_trait = {
+				character = GER_10_01_Karl_Joseph_Wirth
+				slot = political_advisor
+				trait = AOR_GER_minister_without_portfolio
+			}
+		}
+		hidden_effect = {
+			# 爱德华·大卫保留在 03_07，重建特质顺序使「内政部长」(sprite=21)位于首位
+			remove_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AOR_GER_minister_without_portfolio
+			}
+			remove_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AORCabinetEduardDavidLabelspdright
+			}
+			remove_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AORCabinetEduardDavidLabelparliamentarian
+			}
+			add_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AOR_GER_interior_minister
+			}
+			add_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AORCabinetEduardDavidLabelspdright
+			}
+			add_trait = {
+				character = GER_03_07_Eduard_David
+				slot = political_advisor
+				trait = AORCabinetEduardDavidLabelparliamentarian
+			}
+			# 兼容旧存档：若新排序槽位角色尚未招募则补招募
+			if = { limit = { NOT = { has_character = GER_03_03_Matthias_Erzberger } } recruit_character = GER_03_03_Matthias_Erzberger }
+			if = { limit = { NOT = { has_character = GER_03_04_Hermann_Mueller } } recruit_character = GER_03_04_Hermann_Mueller }
+			if = { limit = { NOT = { has_character = GER_03_09_Karl_Joseph_Wirth } } recruit_character = GER_03_09_Karl_Joseph_Wirth }
+			if = { limit = { NOT = { has_character = GER_09_06_Philipp_Scheidemann } } recruit_character = GER_09_06_Philipp_Scheidemann }
+			if = { limit = { NOT = { has_character = GER_11_02_Hugo_Preuss } } recruit_character = GER_11_02_Hugo_Preuss }
+			# 切换显隐旗标：新部长升至 03 区（部长特质居首位），卸任部长降至 09/11 区
+			set_country_flag = AOR_GER_versailles_cabinet_reshuffled
+			# 若玩家此前已雇佣旧版本顾问，无缝免费迁移到新排序槽位
+			if = {
+				limit = { GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+				deactivate_advisor = GER_03_03_Philipp_Scheidemann
+				activate_advisor = GER_09_06_Philipp_Scheidemann
+			}
+			if = {
+				limit = { GER_03_08_Hugo_Preuss = { is_hired_as_advisor = yes } }
+				deactivate_advisor = GER_03_08_Hugo_Preuss
+				activate_advisor = GER_11_02_Hugo_Preuss
+			}
+			if = {
+				limit = { GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+				deactivate_advisor = GER_09_04_Hermann_Mueller
+				activate_advisor = GER_03_04_Hermann_Mueller
+			}
+			if = {
+				limit = { GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+				deactivate_advisor = GER_10_01_Karl_Joseph_Wirth
+				activate_advisor = GER_03_09_Karl_Joseph_Wirth
+			}
+			if = {
+				limit = { GER_03_07b_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+				deactivate_advisor = GER_03_07b_Matthias_Erzberger
+				activate_advisor = GER_03_03_Matthias_Erzberger
+			}
+		}
+	}
+}
+
+# 1920.1.18 隐藏事件：凡尔赛条约正式签署，刷新并完成「脊梁断裂」国策，触发欧洲新闻
+country_event = {
+	id = AOR_GER_versailles.5
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_country_flag = AOR_GER_versailles_backbone_visible
+		set_country_flag = AOR_GER_versailles_everything_lost
+		# 条约已签署：石勒苏益格线（on_actions）的分地判定依赖此旗标
+		set_country_flag = AOR_GER_versailles_signed
+		set_global_flag = AOR_GER_versailles_signed
+		mark_focus_tree_layout_dirty = yes
+		complete_national_focus = GER_1919_versailles_backbone_breaks
+		country_event = { id = AOR_news_router.236 }
 	}
 }
 
@@ -911,6 +1048,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_bavaria_crisis.1.a
+		custom_effect_tooltip = AOR_GER_bavaria_crisis.1.tt
 	}
 }
 
@@ -969,6 +1107,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_bavaria_crisis.4.a
+		custom_effect_tooltip = AOR_GER_bavaria_crisis.4.tt
 	}
 }
 
@@ -1307,8 +1446,8 @@ country_event = {
 
 	option = {
 		name = AOR_GER_bavaria_crisis.21.a
-		custom_effect_tooltip = AOR_GER_bavaria_crisis.21.tt
 		add_political_power = -100
+		custom_effect_tooltip = AOR_GER_bavaria_crisis.21.tt
 		hidden_effect = {
 			GER_region_bavaria_turn_core = yes
 			GER_region_bavaria_apply_result = yes # 地图还没全开时先记着，全开时补做

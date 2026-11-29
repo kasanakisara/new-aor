@@ -662,7 +662,12 @@ AOR_tarot_card_22_use = { # XXI 世界 / 赫尔曼·米勒（无限次，限时�
     if = { limit = { country_exists = ITA } ITA = { add_opinion_modifier = { target = ROOT modifier = GER_tarot_entente_recognition } } }
     set_temp_variable = { tarot_delta = 4 }
     if = {
-        limit = { GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+        limit = {
+            OR = {
+                AND = { has_character = GER_09_04_Hermann_Mueller GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+                AND = { has_character = GER_03_04_Hermann_Mueller GER_03_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+            }
+        }
         add_to_temp_variable = { tarot_delta = 2 }
     }
     AOR_tarot_add_yihui_cohesion = yes

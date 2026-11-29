@@ -461,7 +461,12 @@ GER_region_cr_daily_tick = {
 # 点倒计时条：花政治点数阻止选中地区的行动（摇摆区 15，其他 10；维尔特在任减免 30%：摇摆区 10，其他 7），该地区 7 日内不再成为目标
 GER_region_cr_stop_selected = {
     if = {
-        limit = { GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+        limit = {
+            OR = {
+                AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+                AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+            }
+        }
         if = { limit = { check_variable = { GER_region_sel_frame = 2 } } add_political_power = -10 }
         else = { add_political_power = -7 }
     }
@@ -519,7 +524,12 @@ GER_region_cr_sync_selected = {
     set_variable = { GER_region_sel_cr_cost = 10 }
     if = { limit = { check_variable = { GER_region_sel_frame = 2 } } set_variable = { GER_region_sel_cr_cost = 15 } }
     if = {
-        limit = { GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+        limit = {
+            OR = {
+                AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+                AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+            }
+        }
         set_variable = { GER_region_sel_cr_cost = 7 }
         if = { limit = { check_variable = { GER_region_sel_frame = 2 } } set_variable = { GER_region_sel_cr_cost = 10 } }
     }
