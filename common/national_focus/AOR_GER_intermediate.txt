@@ -620,7 +620,7 @@ focus_tree = {
 	focus = {
 		id = GER_now_what #胜利后的问题
 		allow_branch = { AOR_GER_post_victory_visible = yes }
-		x = 8
+		x = 27
 		y = 0
 		cost = 1
 		select_effect = {
@@ -634,6 +634,10 @@ focus_tree = {
 			add_dynamic_modifier = { modifier = GER_post_victory_chaos }
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_01
+			add_stability = 0.05
+			add_political_power = 50
+			country_event = { id = AOR_GER_after_victory.4 }
 			add_political_power = -25
 			add_stability = -0.05
 			# TODO: 解锁"过渡期混乱"政务/地区行动
@@ -654,6 +658,8 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_now_what }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_03
+			GER_prf_apply_discontent_debuff = yes
 			add_political_power = -10
 			# 削弱：摸清乡村权力结构 → PP 混乱缓解
 			add_to_variable = { GER_pp_chaos = 0.10 }
@@ -677,6 +683,9 @@ focus_tree = {
 			NOT = { has_country_flag = GER_northern_uprising_worst_outcome }
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_20
+			GER_prf_lock_counters_45 = yes
+			add_political_power = -10
 			add_political_power = -15
 			add_stability = -0.03
 			# 削弱：清洗换班 → 稳定混乱回血
@@ -695,6 +704,8 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_yao_zao_fan_a }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_05
+			add_political_power = 15
 			add_political_power = -10
 			# 削弱：监控削弱极右扰动 → 顾问成本下降
 			add_to_variable = { GER_advisor_cost_chaos = -0.10 }
@@ -714,6 +725,12 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_watch_far_right }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_04
+			add_political_power = 20
+			subtract_from_variable = { GER_socialization_counterrevolution = 36 }
+			GER_prf_boost_lowest_control_region = yes
+			GER_socialization_refresh_bars = yes
+			GER_prf_extend_counter_2 = yes
 			add_political_power = -10
 			add_stability = -0.05
 			# 削弱：暗中削弱旧司法体系 → PP 混乱进一步缓解
@@ -732,6 +749,8 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_country_problems }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_06
+			GER_prf_discontent_agri_aid = yes
 			add_political_power = -10
 			add_stability = 0.05
 			# 经济系统已取消：原 GER_consumer_goods_econ 削弱效果移除
@@ -749,6 +768,9 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_agricultural_subsidy }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_21
+			GER_prf_lock_counters_70 = yes
+			add_political_power = -15
 			add_political_power = -5
 			add_stability = 0.03
 			# 经济系统已取消：原 GER_stab_econ 削弱效果移除
@@ -766,6 +788,8 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_support_agri_workers }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_08
+			GER_prf_discontent_rescue = yes
 			add_political_power = -10
 			add_stability = 0.08
 			# 削弱：人心回收 → 稳定混乱大幅回血
@@ -781,112 +805,105 @@ focus_tree = {
 	# 分支二：外交与经济贸易（固定 7 位）
 	# =====================================================
 	focus = {
-		id = GER_trade_with_soviet_russia #与苏俄的经济条约
+		id = GER_trade_with_soviet_russia #本手，妙手，俗手
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_now_what
 		x = 0
 		y = 1
-		cost = 2
+		cost = 7
 		prerequisite = { focus = GER_now_what }
 		completion_reward = {
-			add_political_power = -10
-			# 经济系统已取消：原 GER_consumer_goods_econ 削弱效果移除
-			# TODO: 给苏俄触发，回应后授予国家精神
-			# TODO: 预留对接未来外交线
+			custom_effect_tooltip = GER_av_tt_02
+			add_political_power = 15
+			GER_prf_grant_diplomacy_versatile = yes
 		}
 	}
 
 	focus = {
-		id = GER_traders_are_welcomed #来财 来财
+		id = GER_traders_are_welcomed #本手
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = -2
 		y = 1
-		cost = 2
+		cost = 14
 		prerequisite = { focus = GER_trade_with_soviet_russia }
 		completion_reward = {
-			add_political_power = 25
-			# 经济系统已取消：原 GER_line_change_production_econ 削弱效果移除
-			# TODO: 与其他国家的贸易协定（等待后续外交细则）
-			# >>> 归入「政务系统」<<<
-			# TODO: 政务 - "开放贸易"（不走地区行动）
+			custom_effect_tooltip = GER_av_tt_10
+			country_event = { id = AOR_GER_after_victory.1 }
 		}
 	}
 
 	focus = {
-		id = GER_handle_uk_fra #和英法打交道
+		id = GER_handle_uk_fra #妙手
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 0
 		y = 1
-		cost = 2
+		cost = 21
 		prerequisite = { focus = GER_trade_with_soviet_russia }
 		completion_reward = {
-			# 经济系统已取消：原 GER_war_support_econ 削弱效果移除
-			# 法国人改吃政治点：用 PP 替代经济回血
-			add_political_power = 30
-			# TODO: 触发英法外交事件
-			# TODO: 预留对接凡尔赛-协约外交线
+			custom_effect_tooltip = GER_av_tt_11
+			country_event = { id = AOR_GER_after_victory.2 }
 		}
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_1 #外交预留位 一
+		id = GER_diplomacy_placeholder_1 #俗手
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 2
 		y = 1
-		cost = 1
+		cost = 14
 		prerequisite = { focus = GER_trade_with_soviet_russia }
 		completion_reward = {
-			# 经济系统已取消：用 PP 替代原 GER_war_support_econ
-			add_political_power = 15
-			# TODO: 外交空位 1 - 等待后续设计填充
+			custom_effect_tooltip = GER_av_tt_12
+			country_event = { id = AOR_GER_after_victory.3 }
 		}
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_2 #外交预留位 二
+		id = GER_diplomacy_placeholder_2 #表面功夫
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = -2
 		y = 2
-		cost = 1
+		cost = 7
 		prerequisite = { focus = GER_traders_are_welcomed }
 		completion_reward = {
-			# 经济系统已取消：用 PP 替代原 GER_factory_efficiency_econ
+			custom_effect_tooltip = GER_av_tt_13
+			add_stability = 0.03
 			add_political_power = 15
-			# TODO: 外交空位 2 - 等待后续设计填充
+			GER_prf_add_reparations_relief = yes
+			GER_prf_raise_two_lowest_infra = yes
 		}
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_3 #外交预留位 三
+		id = GER_diplomacy_placeholder_3 #两面红旗
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 0
 		y = 2
-		cost = 1
+		cost = 14
 		prerequisite = { focus = GER_handle_uk_fra }
 		completion_reward = {
-			# 经济系统已取消：用 PP 替代原 GER_line_change_production_econ
-			add_political_power = 15
-			# TODO: 外交空位 3 - 等待后续设计填充
+			custom_effect_tooltip = GER_av_tt_14
+			GER_prf_raise_two_lowest_infra = yes
 		}
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_4 #外交预留位 四
+		id = GER_diplomacy_placeholder_4 #破冰之旅
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 2
 		y = 2
-		cost = 1
+		cost = 7
 		prerequisite = { focus = GER_diplomacy_placeholder_1 }
 		completion_reward = {
-			# 经济系统已取消：用 PP 替代原 GER_consumer_goods_econ
-			add_political_power = 15
-			# TODO: 外交空位 4 - 等待后续设计填充
+			custom_effect_tooltip = GER_av_tt_15
+			add_stability = 0.05
+			add_political_power = 100
 		}
 	}
 
@@ -902,6 +919,9 @@ focus_tree = {
 		cost = 3
 		prerequisite = { focus = GER_now_what }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_16
+			add_political_power = 50
+			country_event = { id = AOR_GER_after_victory.5 }
 			add_political_power = -25
 			add_stability = -0.05
 			# 削弱：拆解普鲁士行政架构 → 组织度回血；同时削弱一部分顾问壁垒
@@ -926,6 +946,11 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_qu_pulushi }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_17
+			GER_prf_bremen_mecklenburg = yes
+			add_to_variable = { GER_socialization_points_pool = 15 }
+			subtract_from_variable = { GER_socialization_counterrevolution = 6 }
+			GER_socialization_refresh_bars = yes
 			add_political_power = -10
 			# 经济系统已取消：原 GER_factory_efficiency_econ 削弱效果移除
 			# 调整：不再解锁"滨海自由市调整"地区行动
@@ -946,6 +971,9 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_qu_pulushi }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_18
+			set_country_flag = GER_prf_ruhr_mission_active
+			activate_mission = GER_prf_ruhr_mission
 			add_political_power = -15
 			# 经济系统已取消：原 GER_factory_efficiency_econ 削弱效果移除
 			# TODO: 解锁"鲁尔区协调管理局"地区行动
@@ -962,6 +990,10 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_qu_pulushi }
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_19
+			GER_prf_bavaria_buff = yes
+			add_stability = 0.05
+			add_political_power = 50
 			add_political_power = -10
 			# 现实判断：保皇派和地方议会我们动不了，只能做"适当让步"换取
 			# 反革命不满度的小幅下降——而不是真去重组它们。
@@ -986,6 +1018,7 @@ focus_tree = {
 			focus = GER_ruhr_coordination
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_07
 			add_political_power = -20
 			add_stability = 0.03
 			# 经济系统已取消：原 GER_line_change_production_econ / GER_factory_efficiency_econ 移除
@@ -1010,6 +1043,13 @@ focus_tree = {
 			focus = GER_bavaria_reorganization
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_09
+			add_to_variable = { GER_socialization_points_pool = 20 }
+			GER_socialization_refresh_bars = yes
+			subtract_from_variable = { GER_socialization_counterrevolution = 18 }
+			GER_soc_auto_extend_counter_3 = yes
+			country_event = { id = AOR_GER_after_victory.6 }
+			GER_prf_worker_cooldown_1 = yes
 			add_political_power = -15
 			add_stability = 0.05
 			# 削弱：社会保障兜底 → 稳定混乱回血
@@ -1039,6 +1079,9 @@ focus_tree = {
 			# TODO: 改为添加临时国家精神 GER_combining_trusts，每日 -X PP
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_22
+			set_country_flag = GER_prf_trust_mission_active
+			activate_mission = GER_prf_trust_mission
 			add_political_power = -10
 			# 经济系统已取消：原 GER_factory_efficiency_econ / GER_line_change_production_econ 移除
 			# 代价：右翼集中导致政治氛围进一步紧张 → PP 混乱加重
@@ -1060,7 +1103,7 @@ focus_tree = {
 		relative_position_id = GER_now_what
 		x = 0
 		y = 5
-		cost = 2
+		cost = 5
 		prerequisite = { focus = GER_obstruct_judiciary }
 		prerequisite = { focus = GER_rescue_and_compensate }
 		prerequisite = { focus = GER_combine_the_companies }
@@ -1069,6 +1112,7 @@ focus_tree = {
 			focus = GER_diplomacy_placeholder_4
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_av_tt_23
 			add_political_power = -10
 			# 阶段结算占位：
 			# - 若各变量已削弱到接近 0，可由后续国策树/事件 remove_dynamic_modifier 彻底摘除
@@ -1080,4 +1124,670 @@ focus_tree = {
 			load_focus_tree = GER_civil_war
 		}
 	}
+
+	# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+	# 党改革与波鸿代表大会（20 节点 · 3 组互斥 · 手动上限 16 项 · 满配 49 点）
+	# model：cost = 0 点数直兑；available 校验改革点数；select_effect 扣点并记账
+	# 效果全部在 1920.9.4 结算时并入独立党改革动态民族精神，故 completion_reward 只触发事件
+	# 分歧一：集中制 / 联邦制　分歧二：革命的核心 / 运动台柱　分歧三：小心维持 / 不能畏畏缩缩
+	# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+	# 1. 波鸿代表大会（自动完成 · 0 点）
+	focus = {
+		id = GER_Bochum_General_Assembly
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		x = 20
+		y = 6
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F01
+		}
+	}
+
+	# 2. 完善党的中央机构（3 点）
+	focus = {
+		id = GER_Improve_the_Partys_central_organizations
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 0
+		y = 1
+		prerequisite = { focus = GER_Bochum_General_Assembly }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_3
+				check_variable = {
+					var = GER_party_reform_points
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 3 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F02
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F02
+		}
+	}
+
+	# 3. 鼓励基层参与（3 点）
+	focus = {
+		id = GER_Encourage_grassroots_participation
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -4
+		y = 1
+		prerequisite = { focus = GER_Bochum_General_Assembly }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_3
+				check_variable = {
+					var = GER_party_reform_points
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 3 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F03
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F03
+			country_event = { id = AOR_GER_bochum_congress.9 }
+		}
+	}
+
+	# 4. 强调纪律（2 点）
+	focus = {
+		id = GER_Emphasize_discipline
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 0
+		y = 3
+		prerequisite = { focus = GER_Improve_the_Partys_central_organizations }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F04
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F04
+			country_event = { id = AOR_GER_bochum_congress.10 }
+		}
+	}
+
+	# 5. 采用集中制（分歧一·高 · 4 点）
+	focus = {
+		id = GER_adopt_a_centralized_system
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -1
+		y = 2
+		prerequisite = { focus = GER_Improve_the_Partys_central_organizations }
+		mutually_exclusive = { focus = GER_adopt_a_federal_system }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_4
+				check_variable = {
+					var = GER_party_reform_points
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 4 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F05
+			set_country_flag = GER_party_reform_grp1_central
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F05
+		}
+	}
+
+	# 6. 采用联邦制（分歧一·低 · 2 点）
+	focus = {
+		id = GER_adopt_a_federal_system
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 1
+		y = 2
+		prerequisite = { focus = GER_Improve_the_Partys_central_organizations }
+		mutually_exclusive = { focus = GER_adopt_a_centralized_system }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F06
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F06
+		}
+	}
+
+	# 7. 主动策略【关键国策】（5 点）
+	focus = {
+		id = GER_Proactive_strategy
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 4
+		y = 1
+		prerequisite = { focus = GER_Bochum_General_Assembly }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_5
+				check_variable = {
+					var = GER_party_reform_points
+					value = 5
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 5 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F07
+			set_country_flag = GER_party_reform_key_proactive
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F07
+			country_event = { id = AOR_GER_bochum_congress.11 }
+		}
+	}
+
+	# 8. 共同作为社会主义运动的台柱（分歧二·低 · 2 点）
+	focus = {
+		id = GER_Together_as_the_pillars_of_the_socialist_movement
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 1
+		y = 4
+		prerequisite = { focus = GER_Emphasize_discipline }
+		mutually_exclusive = { focus = GER_The_Party_is_the_core_of_the_revolution }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F08
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F08
+		}
+	}
+
+	# 9. 党是革命的核心【分歧二·高 · 4 点】
+	focus = {
+		id = GER_The_Party_is_the_core_of_the_revolution
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -1
+		y = 4
+		prerequisite = { focus = GER_Emphasize_discipline }
+		mutually_exclusive = { focus = GER_Together_as_the_pillars_of_the_socialist_movement }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_4
+				check_variable = {
+					var = GER_party_reform_points
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 4 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F09
+			set_country_flag = GER_party_reform_grp2_core
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F09
+		}
+	}
+
+	# 10. 建立社会主义的斗争需要小心维持（分歧三·低 · 2 点）
+	focus = {
+		id = GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 3
+		y = 2
+		prerequisite = { focus = GER_Proactive_strategy }
+		mutually_exclusive = { focus = GER_The_struggle_to_build_socialism_cant_be_timid }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F10
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F10
+			country_event = { id = AOR_GER_bochum_congress.12 }
+		}
+	}
+
+	# 11. 建立社会主义的斗争不能畏畏缩缩【分歧三·高 · 3 点】
+	focus = {
+		id = GER_The_struggle_to_build_socialism_cant_be_timid
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 5
+		y = 2
+		prerequisite = { focus = GER_Proactive_strategy }
+		mutually_exclusive = { focus = GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_3
+				check_variable = {
+					var = GER_party_reform_points
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 3 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F11
+			set_country_flag = GER_party_reform_grp3_timid
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F11
+			country_event = { id = AOR_GER_bochum_congress.13 }
+		}
+	}
+
+	# 12. 反对沙文主义、军国主义（2 点）
+	focus = {
+		id = GER_Oppose_chauvinism_and_militarism
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 4
+		y = 3
+		prerequisite = { focus = GER_Proactive_strategy }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F12
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F12
+		}
+	}
+
+	# 13. 鼓励青年组织（2 点）
+	focus = {
+		id = GER_Encourage_youth_organizations
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -5
+		y = 2
+		prerequisite = { focus = GER_Encourage_grassroots_participation }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F13
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F13
+		}
+	}
+
+	# 14. 吸引非社会主义工人（2 点）
+	focus = {
+		id = GER_Attract_non_socialist_workers
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -3
+		y = 4
+		prerequisite = { focus = GER_The_Alliance_of_Mental_and_Physical_Workers }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F14
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F14
+		}
+	}
+
+	# 15. 支持妇女组织（2 点）
+	focus = {
+		id = GER_Support_women_organizations
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -3
+		y = 2
+		prerequisite = { focus = GER_Encourage_grassroots_participation }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_2
+				check_variable = {
+					var = GER_party_reform_points
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 2 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F15
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F15
+		}
+	}
+
+	# 16. 党的组织重新定向【关键国策 · 前置：9 或 8 任一完成】（5 点 · 中线收束位）
+	focus = {
+		id = GER_The_partys_organization_is_being_redirected
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 0
+		y = 5
+		prerequisite = { focus = GER_The_Party_is_the_core_of_the_revolution }
+		prerequisite = { focus = GER_Together_as_the_pillars_of_the_socialist_movement }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_5
+				check_variable = {
+					var = GER_party_reform_points
+					value = 5
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 5 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F16
+			set_country_flag = GER_party_reform_key_reorg
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F16
+			country_event = { id = AOR_GER_bochum_congress.14 }
+		}
+	}
+
+	# 17. 团结失业者（1 点）
+	focus = {
+		id = GER_Unite_the_unemployed
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -5
+		y = 4
+		prerequisite = { focus = GER_The_Alliance_of_Mental_and_Physical_Workers }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_1
+				check_variable = {
+					var = GER_party_reform_points
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 1 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F17
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F17
+		}
+	}
+
+	# 18. 重申无产阶级专政的目标【关键国策】（4 点）
+	focus = {
+		id = GER_Reaffirm_the_goal_of_the_dictatorship_of_the_proletariat
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 5
+		y = 4
+		prerequisite = { focus = GER_Oppose_chauvinism_and_militarism }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_4
+				check_variable = {
+					var = GER_party_reform_points
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 4 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F18
+			set_country_flag = GER_party_reform_key_dictatorship
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F18
+		}
+	}
+
+	# 19. 脑体力劳动者的联盟（3 点）
+	focus = {
+		id = GER_The_Alliance_of_Mental_and_Physical_Workers
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = -4
+		y = 3
+		prerequisite = { focus = GER_Encourage_grassroots_participation }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_3
+				check_variable = {
+					var = GER_party_reform_points
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 3 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F19
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F19
+		}
+	}
+
+	# 20. 着手建立与农民的联盟（4 点）
+	focus = {
+		id = GER_Establish_an_alliance_with_the_peasants
+		icon = GFX_AOR_Eric_new_002
+		allow_branch = { AOR_GER_party_reform_visible = yes }
+		relative_position_id = GER_Bochum_General_Assembly
+		x = 3
+		y = 4
+		prerequisite = { focus = GER_Oppose_chauvinism_and_militarism }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_active
+				has_country_flag = GER_party_reform_active
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_prf_req_points_4
+				check_variable = {
+					var = GER_party_reform_points
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		select_effect = {
+			subtract_from_variable = { GER_party_reform_points = 4 }
+			add_to_variable = { GER_party_reform_completed_count = 1 }
+			set_country_flag = GER_prf_done_F20
+		}
+		completion_reward = {
+			custom_effect_tooltip = GER_prf_tt_F20
+		}
+	}
+
 }

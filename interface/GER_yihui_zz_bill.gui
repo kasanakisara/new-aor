@@ -2,10 +2,13 @@ guiTypes = {
 	# 由 桌面\AOR资料\AOR_议会GUI美术草案\install_bill_gui.py 生成；该脚本已停用（与本文件不一致），请直接改本文件，勿重跑
 	containerWindowType = {
 		name = "GER_yihui_bill_gui"
+		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下，否则会盖住弹窗
+		parent_window_token = top_bar
 		position = { x = -164 y = 22 }
 		Orientation = center
 		Origo = center
 		size = { width = 610 height = 619 }
+		# 不可拖动：本窗口是"法案页"，必须和议会页共用同一个屏幕中心基准才能整页盖上去
 		moveable = no
 		background = { name = "GER_yihui_bill_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
 		instantTextboxType = { name = "GER_yihui_bill_title" position = { x = 0 y = 12 } font = "hoi_24header" text = "GER_yihui_bill_title" maxWidth = 610 maxHeight = 28 format = centre pdx_tooltip = "GER_yihui_bill_tt" }
@@ -56,10 +59,15 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_bill_side_gui"
+		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下。
+		# 不能用 parent_window_name 挂法案主窗口——引擎对 scripted GUI 窗口不认这个父窗口，坐标会失效
+		parent_window_token = top_bar
+		# 相对屏幕中心的偏移：法案窗口在 (-164,22)，本侧栏贴在它右边 305px 处
 		position = { x = 305 y = 22 }
 		Orientation = center
 		Origo = center
 		size = { width = 328 height = 619 }
+		# 同法案页，锁死位置（两块拼成一整页，相对偏移必须固定）
 		moveable = no
 		containerWindowType = {
 			name = "GER_yihui_bill_overview_box"

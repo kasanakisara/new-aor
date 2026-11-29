@@ -62,3 +62,52 @@ GER_1920_poor_state = {
 	local_manpower = -0.10 #当地人力 -10%（设计图「适役人口 -10%」）
 	state_production_speed_buildings_factor = 0.35 #当地建设速度 +35%
 }
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 党改革与波鸿代表大会 · 独立动态民族精神（不与工会/协会合并）
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 仿 GER_SPD_union_reform.txt 的动态修正写法：数值全部走变量，
+# 由 GER_party_reform_grant_spirit 在结算时按三档 + 已点国策写入。
+GER_party_reform_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_union_control_brm_1
+	political_power_factor = GER_prf_pp_factor
+	political_power_gain = GER_prf_pp_gain
+	stability_weekly = GER_prf_stability_weekly
+	custom_modifier_tooltip = GER_prf_custom_effects_tt
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 胜利之后的问题 · 动态修正
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 数值全部走变量，由国策 / 事件的追加效果累加。
+
+# 《外交多面手》：每日政治点数 +0.05（基础），各外交事件的追加效果累加到变量上
+GER_prf_diplomacy_versatile = {
+	enable = { always = yes }
+	political_power_gain = GER_av_dipl_pp_gain
+	factory_output = GER_av_dipl_factory
+	consumer_goods_factor = GER_av_dipl_consumer
+	production_factory_max_efficiency_factor = GER_av_dipl_max_eff
+	custom_modifier_tooltip = GER_av_dipl_tt
+}
+
+# 凡尔赛赔款松绑：抵掉「GER_Versailles_reparations_shackles」的出口与贸易惩罚
+GER_prf_versailles_relief = {
+	enable = { always = yes }
+	min_export = GER_av_reparations_export
+	trade_opinion_factor = GER_av_reparations_trade
+}
+# 巴伐利亚临时 buff（州作用域，100 天）
+GER_prf_bavaria_boost = {
+	enable = { always = yes }
+	state_production_speed_buildings_factor = 20
+}
+
+# 新生的鲁尔（州作用域，永久）
+GER_prf_new_ruhr = {
+	enable = { always = yes }
+	local_building_slots_factor = 20
+	local_manpower = 25
+	state_production_speed_buildings_factor = 15
+}

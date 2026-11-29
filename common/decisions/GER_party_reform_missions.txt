@@ -1,0 +1,53 @@
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 胜利之后的问题 · 限时任务（挂在社会化决议分类下）
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+GER_socialization_category = {
+	# 鲁尔定居区委员会：42 天任务，完成后给科隆与莱茵兰「新生的鲁尔」
+	GER_prf_ruhr_mission = {
+		icon = generic_political_actions
+		priority = 60
+		visible = { tag = GER has_country_flag = GER_prf_ruhr_mission_active }
+		available = { always = yes }
+		cost = 0
+		fire_only_once = yes
+		days_mission_timeout = 42
+		ai_will_do = { factor = 0 }
+		timeout_effect = {
+			clr_country_flag = GER_prf_ruhr_mission_active
+			custom_effect_tooltip = GER_prf_ruhr_mission_done_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 850
+							state = 859
+							state = 42
+						}
+					}
+					add_dynamic_modifier = { modifier = GER_prf_new_ruhr }
+				}
+			}
+		}
+	}
+
+	# 组建托拉斯：70 天任务
+	GER_prf_trust_mission = {
+		icon = generic_political_actions
+		priority = 59
+		visible = { tag = GER has_country_flag = GER_prf_trust_mission_active }
+		available = { always = yes }
+		cost = 0
+		fire_only_once = yes
+		days_mission_timeout = 70
+		ai_will_do = { factor = 0 }
+		timeout_effect = {
+			clr_country_flag = GER_prf_trust_mission_active
+			custom_effect_tooltip = GER_prf_trust_mission_done_tt
+			hidden_effect = {
+				# 托拉斯的工作：生产效率上限 +10%、保持 +15%、增长 +10%
+				add_ideas = GER_prf_trust_idea
+			}
+		}
+	}
+}

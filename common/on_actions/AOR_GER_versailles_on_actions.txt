@@ -7,7 +7,8 @@
 #   3) 链条（国策树 GER_intermediate，「重建第二国际」右侧两格的独立支线）：
 #      .1 immediate 显示「凡尔赛之行」 → 选项完成「凡尔赛之行」
 #      21 天后 .2 新年快乐 immediate 显示「烂手！」 → 选项完成「烂手！」
-#      2 天后 .3 拒绝与命运的二十四小时 → 1 天后 .4 屈辱条约 immediate 完成「脊梁断裂」
+#      2 天后 .3 拒绝与命运的二十四小时 → 3 天后 .4 屈辱条约（内阁变动，预告 1920.1.18 签字）
+#      1920.1.18 隐藏事件 .5：immediate 刷新并完成「脊梁断裂」，同时分发欧洲新闻 AOR_news_europe.65
 #      至此凡尔赛支线结束。三个节点均由事件完成，不可手动选择。
 #
 # 石勒苏益格线（2026-10 最终版，确定性）：
@@ -31,6 +32,16 @@ on_actions = {
 				# 保留旧后续国策使用的启动旗标。
 				set_country_flag = AOR_GER_versailles_started_flag
 				country_event = { id = AOR_GER_versailles.1 }
+			}
+
+			# ------------------ 1920.1.18 凡尔赛条约签署仪式 ------------------
+			if = {
+				limit = {
+					has_country_flag = AOR_GER_versailles_started
+					date > 1920.1.17
+					NOT = { has_country_flag = AOR_GER_versailles_signed }
+				}
+				country_event = { id = AOR_GER_versailles.5 }
 			}
 
 			# ------------------ 石勒苏益格线 ------------------

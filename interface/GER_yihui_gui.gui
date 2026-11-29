@@ -40,6 +40,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_entry_bg"
+		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下，否则会盖住弹窗
+		parent_window_token = top_bar
 		position = { x = 0 y = -360 }
 		Orientation = LOWER_RIGHT
 		Origo = LOWER_RIGHT
@@ -50,11 +52,14 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_gui"
+		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下，否则会盖住弹窗
+		parent_window_token = top_bar
 		position = { x = 0 y = 0 }
 		Orientation = center
 		Origo = center
 		size = { width = 970 height = 695 }
-		# 不能拖动：已通过法案侧栏是另一个窗口，按屏幕中心对齐贴在右边，拖动会分开
+		# 不可拖动：议会由 4 个独立窗口拼成，法案页靠"同基准覆盖"实现翻页，
+		# 一旦本窗口被拖走，法案页仍停在原位，两层就会露在一起（实测）
 		moveable = no
 		background = { name = "GER_yihui_bg" quadTextureSprite = "GFX_tiled_plain_bg" }
 		background = { name = "GER_yihui_lined_overlay_bg" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 0 y = 0 } }
@@ -179,18 +184,19 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GER_yihui_laws_gui"
-		# 主窗口 970x695 居中；侧栏贴在它右边 2px 处，原地出现：窗口底板渐显，文字直接出现（不再滑出）
+		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下。
+		# 注意：不能用 parent_window_name 挂主窗口——引擎对 scripted GUI 窗口不认这个父窗口，坐标会失效
+		parent_window_token = top_bar
+		# 主窗口 970x695 居中；侧栏贴在它右边 2px 处，打开时直接出现（无动画）
 		position = { x = 621 y = 22 }
 		Orientation = center
 		Origo = center
 		size = { width = 268 height = 620 }
+		# 同主窗口，锁死位置（否则主窗口关闭时侧栏不会跟着走，会单独留在屏幕上）
 		moveable = no
-		# 透明底只用来接住鼠标；真正的底板（底色 + 金线）是下面两个渐显按钮
+		# 透明底只用来接住鼠标；真正的底板（底色 + 金线）是下面的静态图，必须在文字前面（画在下层）
 		background = { name = "GER_yihui_laws_bg" quadTextureSprite = "GFX_tiled_window_transparent" }
-		# 渐显底板：着色器让它在打开后 0.35 秒内从透明变不透明（TNO 美国大选地图的做法：
-		# 按钮从禁用切到可用时引擎重置 AnimationTime）。a / b 两块，每次打开切换哪块可用，保证每次都重播；必须在文字前面（画在下层）
-		buttonType = { name = "GER_yihui_laws_fade_a" spriteType = "GFX_GER_yihui_laws_fade" position = { x = 0 y = 0 } alwaystransparent = yes }
-		buttonType = { name = "GER_yihui_laws_fade_b" spriteType = "GFX_GER_yihui_laws_fade" position = { x = 0 y = 0 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_laws_plate" spriteType = "GFX_GER_yihui_laws_plate" position = { x = 0 y = 0 } alwaystransparent = yes }
 		instantTextboxType = { name = "GER_yihui_laws_title" position = { x = 20 y = 20 } font = "hoi_18mbs" text = "GER_yihui_laws_title" maxWidth = 150 maxHeight = 26 format = left alwaystransparent = yes }
 		# 每条 = GER_yihui_law_entry，内容来自数组 GER_yihui_passed_list
 		containerWindowType = {
@@ -223,12 +229,20 @@ guiTypes = {
 		buttonType = { name = "GER_yihui_agenda_entry_button_3" quadTextureSprite = "GFX_GER_yihui_agenda_tile_3" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
 		buttonType = { name = "GER_yihui_agenda_entry_button_4" quadTextureSprite = "GFX_GER_yihui_agenda_tile_4" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
 		buttonType = { name = "GER_yihui_agenda_entry_button_5" quadTextureSprite = "GFX_GER_yihui_agenda_tile_5" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_agenda_entry_button_6" quadTextureSprite = "GFX_GER_yihui_agenda_tile_6" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_agenda_entry_button_7" quadTextureSprite = "GFX_GER_yihui_agenda_tile_7" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_agenda_entry_button_8" quadTextureSprite = "GFX_GER_yihui_agenda_tile_8" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_agenda_entry_button_9" quadTextureSprite = "GFX_GER_yihui_agenda_tile_9" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_agenda_entry_tt" clicksound = click_default }
 		# 选中：盖同一张图的第 2 帧（= 悬停的样子），同党派方块的做法；按钮本身设 frame 会丢掉悬停，所以用盖板
 		iconType = { name = "GER_yihui_agenda_entry_selected_1" spriteType = "GFX_GER_yihui_agenda_tile_1" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
 		iconType = { name = "GER_yihui_agenda_entry_selected_2" spriteType = "GFX_GER_yihui_agenda_tile_2" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
 		iconType = { name = "GER_yihui_agenda_entry_selected_3" spriteType = "GFX_GER_yihui_agenda_tile_3" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
 		iconType = { name = "GER_yihui_agenda_entry_selected_4" spriteType = "GFX_GER_yihui_agenda_tile_4" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
 		iconType = { name = "GER_yihui_agenda_entry_selected_5" spriteType = "GFX_GER_yihui_agenda_tile_5" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
+		iconType = { name = "GER_yihui_agenda_entry_selected_6" spriteType = "GFX_GER_yihui_agenda_tile_6" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
+		iconType = { name = "GER_yihui_agenda_entry_selected_7" spriteType = "GFX_GER_yihui_agenda_tile_7" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
+		iconType = { name = "GER_yihui_agenda_entry_selected_8" spriteType = "GFX_GER_yihui_agenda_tile_8" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
+		iconType = { name = "GER_yihui_agenda_entry_selected_9" spriteType = "GFX_GER_yihui_agenda_tile_9" position = { x = 0 y = 0 } frame = 2 alwaystransparent = yes }
 		# 处理中：画面底边一条进度；未解锁：按钮禁用，着色器让整张半透明。都不挡鼠标
 		iconType = { name = "GER_yihui_agenda_entry_prog" spriteType = "GFX_GER_yihui_agenda_progress" position = { x = 4 y = 84 } alwaystransparent = yes }
 	}

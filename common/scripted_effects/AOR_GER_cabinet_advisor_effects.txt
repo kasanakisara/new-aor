@@ -68,12 +68,17 @@ GER_adv_cabinet_count = {
 		add_to_variable = { var = GER_cab_spd_center value = 1 }
 	}
 	if = {
-		limit = { GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+		limit = {
+			OR = {
+				AND = { has_character = GER_03_03_Philipp_Scheidemann GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_09_06_Philipp_Scheidemann GER_09_06_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+			}
+		}
 		add_to_variable = { var = GER_cab_total value = 1 }
 		add_to_variable = { var = GER_cab_spd_right value = 1 }
 	}
 	if = {
-		limit = { GER_03_04_Ulrich_von_Brockdorff_Rantzau = { is_hired_as_advisor = yes } }
+		limit = { has_character = GER_03_04_Ulrich_von_Brockdorff_Rantzau GER_03_04_Ulrich_von_Brockdorff_Rantzau = { is_hired_as_advisor = yes } }
 		add_to_variable = { var = GER_cab_total value = 1 }
 	}
 	if = {
@@ -92,7 +97,12 @@ GER_adv_cabinet_count = {
 		add_to_variable = { var = GER_cab_spd_right value = 1 }
 	}
 	if = {
-		limit = { GER_03_08_Hugo_Preuss = { is_hired_as_advisor = yes } }
+		limit = {
+			OR = {
+				AND = { has_character = GER_03_08_Hugo_Preuss GER_03_08_Hugo_Preuss = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_11_02_Hugo_Preuss GER_11_02_Hugo_Preuss = { is_hired_as_advisor = yes } }
+			}
+		}
 		add_to_variable = { var = GER_cab_total value = 1 }
 	}
 	if = {
@@ -152,7 +162,12 @@ GER_adv_cabinet_count = {
 		add_to_variable = { var = GER_cab_spd_right value = 1 }
 	}
 	if = {
-		limit = { GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+		limit = {
+			OR = {
+				AND = { has_character = GER_09_04_Hermann_Mueller GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_04_Hermann_Mueller GER_03_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+			}
+		}
 		add_to_variable = { var = GER_cab_total value = 1 }
 		add_to_variable = { var = GER_cab_spd_right value = 1 }
 	}
@@ -162,11 +177,21 @@ GER_adv_cabinet_count = {
 		add_to_variable = { var = GER_cab_spd_right value = 1 }
 	}
 	if = {
-		limit = { GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+		limit = {
+			OR = {
+				AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+			}
+		}
 		add_to_variable = { var = GER_cab_total value = 1 }
 	}
 	if = {
-		limit = { GER_10_02_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+		limit = {
+			OR = {
+				AND = { has_character = GER_03_07b_Matthias_Erzberger GER_03_07b_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_03_Matthias_Erzberger GER_03_03_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+			}
+		}
 		add_to_variable = { var = GER_cab_total value = 1 }
 	}
 	if = {
@@ -237,7 +262,13 @@ GER_adv_cabinet_conditions = {
 
 	# 谢德曼：稳定度 70% 以上
 	if = {
-		limit = { GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } has_stability > 0.70 }
+		limit = {
+			OR = {
+				AND = { has_character = GER_03_03_Philipp_Scheidemann GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_09_06_Philipp_Scheidemann GER_09_06_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+			}
+			has_stability > 0.70
+		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_scheidemann_high_stab } } } add_dynamic_modifier = { modifier = GER_adv_scheidemann_high_stab } }
 	}
 	else = {
@@ -446,7 +477,10 @@ GER_adv_cabinet_conditions = {
 	# 赫尔曼·米勒：议会联盟凝聚力不低于 60%
 	if = {
 		limit = {
-			GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes }
+			OR = {
+				AND = { has_character = GER_09_04_Hermann_Mueller GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_04_Hermann_Mueller GER_03_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+			}
 			has_variable = GER_yihui_cohesion
 			check_variable = { var = GER_yihui_cohesion value = 60 compare = more_than_or_equals }
 		}
@@ -459,8 +493,14 @@ GER_adv_cabinet_conditions = {
 	# 维尔特：马蒂亚斯·埃茨贝格尔在任
 	if = {
 		limit = {
-			GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes }
-			GER_10_02_Matthias_Erzberger = { is_hired_as_advisor = yes }
+			OR = {
+				AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+			}
+			OR = {
+				AND = { has_character = GER_03_07b_Matthias_Erzberger GER_03_07b_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_03_Matthias_Erzberger GER_03_03_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+			}
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_wirth_erzberger } } } add_dynamic_modifier = { modifier = GER_adv_wirth_erzberger } }
 	}
@@ -472,7 +512,10 @@ GER_adv_cabinet_conditions = {
 	if = {
 		limit = {
 			GER_11_01_Erich_Koch_Weser = { is_hired_as_advisor = yes }
-			GER_03_08_Hugo_Preuss = { is_hired_as_advisor = yes }
+			OR = {
+				AND = { has_character = GER_03_08_Hugo_Preuss GER_03_08_Hugo_Preuss = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_11_02_Hugo_Preuss GER_11_02_Hugo_Preuss = { is_hired_as_advisor = yes } }
+			}
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_koch_preuss } } } add_dynamic_modifier = { modifier = GER_adv_koch_preuss } }
 	}
@@ -537,7 +580,13 @@ GER_adv_cabinet_weekly_social = {
 		}
 		# 谢德曼：稳定度 70% 以上时每周社会化点数 -1
 		if = {
-			limit = { GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } has_stability > 0.70 }
+			limit = {
+				OR = {
+					AND = { has_character = GER_03_03_Philipp_Scheidemann GER_03_03_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+					AND = { has_character = GER_09_06_Philipp_Scheidemann GER_09_06_Philipp_Scheidemann = { is_hired_as_advisor = yes } }
+				}
+				has_stability > 0.70
+			}
 			subtract_from_variable = { var = GER_adv_soc_weekly value = 1 }
 		}
 		# 艾伯特：每周社会化点数 -1
@@ -813,7 +862,12 @@ GER_adv_cabinet_periodic_effects = {
 	# 赫尔曼·米勒：每两周党内团结度 +2%（低于 50% 再 +2%）
 	if = { limit = { NOT = { has_variable = GER_adv_hmueller_days } } set_variable = { var = GER_adv_hmueller_days value = 0 } }
 	if = {
-		limit = { GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+		limit = {
+			OR = {
+				AND = { has_character = GER_09_04_Hermann_Mueller GER_09_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_04_Hermann_Mueller GER_03_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
+			}
+		}
 		add_to_variable = { var = GER_adv_hmueller_days value = 1 }
 		if = {
 			limit = { check_variable = { var = GER_adv_hmueller_days value = 14 compare = more_than_or_equals } }
@@ -836,7 +890,13 @@ GER_adv_cabinet_periodic_effects = {
 	# 维尔特：每 90 天反革命力量 -2%
 	if = { limit = { NOT = { has_variable = GER_adv_wirth_days } } set_variable = { var = GER_adv_wirth_days value = 0 } }
 	if = {
-		limit = { GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } has_country_flag = GER_socialization_started }
+		limit = {
+			OR = {
+				AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+			}
+			has_country_flag = GER_socialization_started
+		}
 		add_to_variable = { var = GER_adv_wirth_days value = 1 }
 		if = {
 			limit = { check_variable = { var = GER_adv_wirth_days value = 90 compare = more_than_or_equals } }
@@ -855,8 +915,14 @@ GER_adv_cabinet_periodic_effects = {
 	if = { limit = { NOT = { has_variable = GER_adv_wirth_cohesion_days } } set_variable = { var = GER_adv_wirth_cohesion_days value = 0 } }
 	if = {
 		limit = {
-			GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes }
-			GER_10_02_Matthias_Erzberger = { is_hired_as_advisor = yes }
+			OR = {
+				AND = { has_character = GER_10_01_Karl_Joseph_Wirth GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_09_Karl_Joseph_Wirth GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } }
+			}
+			OR = {
+				AND = { has_character = GER_03_07b_Matthias_Erzberger GER_03_07b_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_03_Matthias_Erzberger GER_03_03_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+			}
 			has_country_flag = GER_yihui_agenda_v2
 		}
 		add_to_variable = { var = GER_adv_wirth_cohesion_days value = 1 }
@@ -873,7 +939,13 @@ GER_adv_cabinet_periodic_effects = {
 	# 埃茨贝格尔：每两周反革命激进度 +0.5%
 	if = { limit = { NOT = { has_variable = GER_adv_erzberger_days } } set_variable = { var = GER_adv_erzberger_days value = 0 } }
 	if = {
-		limit = { GER_10_02_Matthias_Erzberger = { is_hired_as_advisor = yes } has_country_flag = GER_socialization_started }
+		limit = {
+			OR = {
+				AND = { has_character = GER_03_07b_Matthias_Erzberger GER_03_07b_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+				AND = { has_character = GER_03_03_Matthias_Erzberger GER_03_03_Matthias_Erzberger = { is_hired_as_advisor = yes } }
+			}
+			has_country_flag = GER_socialization_started
+		}
 		add_to_variable = { var = GER_adv_erzberger_days value = 1 }
 		if = {
 			limit = { check_variable = { var = GER_adv_erzberger_days value = 14 compare = more_than_or_equals } }
