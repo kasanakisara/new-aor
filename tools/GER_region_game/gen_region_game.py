@@ -65,18 +65,22 @@ PHOTO_BG = (25, 27, 25, 255)                # 没交照片的地区：与照片�
 LEADERS = [
     ("daeumig", "恩斯特·多伊米希", "gfx/leaders/GER/Ernst_Daeumig.png"),
     ("dissmann", "罗伯特·迪斯曼", "gfx/leaders/GER/Robert_Dissmann.png"),
-    ("henke", "阿尔弗雷德·亨克", None),
+    ("henke", "阿尔弗雷德·亨克", "gfx/leaders/GER/Alfred_Henke.png"),
     ("koenen", "威廉·科嫩", "gfx/leaders/GER/Wilhelm_Koenen.png"),
-    ("lipinski", "罗伯特·利平斯基", None),
+    ("lipinski", "罗伯特·利平斯基", "gfx/leaders/GER/Robert_Lipinski.png"),
     ("committee_nine", "九人委员会", None),
-    ("paul_dittmann", "保罗·迪特曼", None),
+    ("paul_dittmann", "保罗·迪特曼", "gfx/leaders/GER/Paul_Dittmann.png"),
     ("otto_braun", "奥托·布劳恩", "gfx/leaders/GER/Otto_Braun.png"),
-    ("paul_hirsch", "保罗·希尔施", None),
+    ("paul_hirsch", "保罗·希尔施", "gfx/leaders/GER/Paul_Hirsch.png"),
     ("weimar_coalition", "魏玛联盟", None),
-    ("bitta", "约瑟夫·比塔", None),
+    ("bitta", "约瑟夫·比塔", "gfx/leaders/GER/Joseph_Bitta.png"),
     ("bebel", "奥古斯特·倍倍尔", "gfx/leaders/GER/August_Bebel.png"),   # 待机（没选中地区）时显示
-    # 巴伐利亚危机阶段的巴伐利亚领导人（无效果）。头像还没做：做好后放到下面的路径（156x210），重跑脚本就会显示
+    # 巴伐利亚危机阶段的巴伐利亚领导人（无效果）
     ("hoffmann", "约翰内斯·霍夫曼", "gfx/leaders/GER/Johannes_Hoffmann.png"),
+    # 东普鲁士开局领导人（无效果）
+    ("winnig", "奥古斯特·温尼希", "gfx/leaders/GER/August_Winnig.png"),
+    # 莱茵兰开局领导人（无效果）
+    ("adenauer", "康拉德·阿登纳", "gfx/leaders/GER/Konrad_Adenauer.png"),
 ]
 IDLE_LEADER = "bebel"
 # 领导人效果（用户给的清单；「武装力量」一律改成控制度）。只在该领导人所在的区块已开放时生效。
@@ -1344,12 +1348,12 @@ OPENING_TYPES = {"R03": 3, "R08": 3, "R14": 3, "R09": 4, "R13": 4, "R05": 4, "R0
                  "R16": 2, "R15": 2, "R01": 2, "R07": 2, "R06": 2, "R04": 2, "R11": 2}
 OPENING_VALUES = {"R06": (51, 30), "R11": (46, 35), "R15": (39, 35), "R04": (45, 20), "R07": (15, 5),
                   "R01": (43, 60), "R16": (60, 75)}     # 摇摆区 (支持度, 控制度)
-# 开局领导人（用户给定；巴伐利亚、东普鲁士、莱茵兰暂无）。没有头像的只显示名字。
+# 开局领导人（用户给定；巴伐利亚暂无）。没有头像的只显示名字。
 OPENING_LEADERS = {"R16": "daeumig", "R11": "dissmann",
                    "R06": "paul_hirsch", "R05": "paul_hirsch", "R04": "paul_hirsch",
                    "R10": "weimar_coalition", "R03": "paul_dittmann", "R14": "committee_nine",
                    "R08": "lipinski", "R02": "lipinski", "R15": "lipinski",
-                   "R01": "henke", "R07": "bitta"}
+                   "R01": "henke", "R07": "bitta", "R13": "winnig", "R12": "adenauer"}
 # 地图全开时一并显示的割让盖板：萨尔（两小块）、欧本-马尔梅迪、波森-西普鲁士-但泽走廊、梅梅尔
 OPENING_OVERLAYS = ["SAAR_bump_A", "SAAR_bump_B", "EUPEN_MALMEDY", "POSEN_WPRUSSIA", "MEMEL"]
 assert sorted(OPENING_TYPES) == sorted(r["key"] for r in regions)
