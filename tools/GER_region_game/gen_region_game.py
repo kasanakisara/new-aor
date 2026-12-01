@@ -68,11 +68,11 @@ LEADERS = [
     ("henke", "阿尔弗雷德·亨克", "gfx/leaders/GER/Alfred_Henke.png"),
     ("koenen", "威廉·科嫩", "gfx/leaders/GER/Wilhelm_Koenen.png"),
     ("lipinski", "罗伯特·利平斯基", "gfx/leaders/GER/Robert_Lipinski.png"),
-    ("committee_nine", "九人委员会", None),
+    ("committee_nine", "九人委员会", "gfx/leaders/GER/Ruhr_Committee_of_Nine.png"),
     ("paul_dittmann", "保罗·迪特曼", "gfx/leaders/GER/Paul_Dittmann.png"),
     ("otto_braun", "奥托·布劳恩", "gfx/leaders/GER/Otto_Braun.png"),
     ("paul_hirsch", "保罗·希尔施", "gfx/leaders/GER/Paul_Hirsch.png"),
-    ("weimar_coalition", "魏玛联盟", None),
+    ("weimar_coalition", "魏玛联盟", "gfx/leaders/GER/Weimar_Coalition.png"),
     ("bitta", "约瑟夫·比塔", "gfx/leaders/GER/Joseph_Bitta.png"),
     ("bebel", "奥古斯特·倍倍尔", "gfx/leaders/GER/August_Bebel.png"),   # 待机（没选中地区）时显示
     # 巴伐利亚危机阶段的巴伐利亚领导人（无效果）
@@ -81,6 +81,8 @@ LEADERS = [
     ("winnig", "奥古斯特·温尼希", "gfx/leaders/GER/August_Winnig.png"),
     # 莱茵兰开局领导人（无效果）
     ("adenauer", "康拉德·阿登纳", "gfx/leaders/GER/Konrad_Adenauer.png"),
+    # 霍夫曼遇刺后的巴伐利亚领导人（无效果，黑白头像）
+    ("hoffmann_dead", "约翰内斯·霍夫曼", "gfx/leaders/GER/Johannes_Hoffmann_dead.png"),
 ]
 IDLE_LEADER = "bebel"
 # 领导人效果（用户给的清单；「武装力量」一律改成控制度）。只在该领导人所在的区块已开放时生效。
@@ -177,7 +179,7 @@ ACTION_ORDER = [1, 2, 7, 3, 4, 5, 6, 8,      # 行动方针（显示顺序）
 #   keep_open  结束后地块是否保留显示
 # 巴伐利亚危机的事件链在 events/AOR_GER_events.txt（AOR_GER_bavaria_crisis）。正式流程里巴伐利亚要到 1920.4.5 的事件点击后才显示
 # （手写的 GER_region_bavaria_reveal 调用 _start），在那之前界面一直待机，类型 / 领导人只在背地里记着：1.12 魏玛联盟控制区、霍夫曼，
-# 2.21 霍夫曼遇刺后领导人清空，2.23 转换为右派控制区。所以显示出来时是右派控制区、无领导人；下面的 state / leader 是 1.12 的初始值。
+# 2.21 霍夫曼遇刺后领导人换成黑白的霍夫曼（hoffmann_dead），2.23 转换为右派控制区。所以显示出来时是右派控制区、黑白霍夫曼；下面的 state / leader 是 1.12 的初始值。
 PHASES = {
     "bavaria": dict(cname="巴伐利亚危机", flag="GER_region_bavaria_phase", region="R09", state=10, values=(25, 25),
                     leader="hoffmann", stage="GER_region_bavaria_stage", stages=4, keep_open=True),
@@ -407,7 +409,7 @@ for r in M16["regions"]:
     regions.append({
         "id": r["id"],                       # R01_WeserEms
         "key": r["id"].split("_")[0],        # R01  （变量用）
-        "name": r["name"],
+        "name": r["name"].replace("-", "－"),   # 界面里一律全角减号（与汉字等宽，悬浮提示才对齐）
         "x": r["x"], "y": r["y"], "w": r["w"], "h": r["h"],
         "file": REGION12_SRC + "/" + r12["file"], "hit_file": "区块/" + hit["file"],
     })
@@ -884,7 +886,7 @@ _NAME_W = 160      # 左：地区名；右：地区类型 / 待机时的一句�
 P += tbox("GER_region_panel_photo_name", _cx + 4, _cy + CAPTION_DY, "GER_region_panel_photo_name", _NAME_W, _ch)
 P += tbox("GER_region_panel_photo_status", _cx + 4 + _NAME_W, _cy + CAPTION_DY, "GER_region_panel_photo_status",
           _cw - 8 - _NAME_W, _ch, fmt="right")
-P.append("# 6-9 领导人：框（带阴影）→ 头像（每人一个，scale %s，按 GER_region_sel_leader 切换）→ 暗角（带悬停提示）→ 名字"
+P.append("# 6-9 领导人：框（带阴影）→ 头像（每人一个，scale %s，按 GER_region_sel_leader 切换）→ 全透明悬停层（只挂悬停提示，原暗角已去掉）→ 名字"
          % PJ["leader_portrait_scale"])
 # 领导人整组右移，让领导人框的右边与地区照片框的右边对齐（两框都按 frame_pos + frame_size 算）
 LEADER_DX = (RPH["frame_pos_window"][0] + RPH["frame_size"][0]) - (LPH["frame_pos_window"][0] + LPH["frame_size"][0])
@@ -1348,12 +1350,12 @@ OPENING_TYPES = {"R03": 3, "R08": 3, "R14": 3, "R09": 4, "R13": 4, "R05": 4, "R0
                  "R16": 2, "R15": 2, "R01": 2, "R07": 2, "R06": 2, "R04": 2, "R11": 2}
 OPENING_VALUES = {"R06": (51, 30), "R11": (46, 35), "R15": (39, 35), "R04": (45, 20), "R07": (15, 5),
                   "R01": (43, 60), "R16": (60, 75)}     # 摇摆区 (支持度, 控制度)
-# 开局领导人（用户给定；巴伐利亚暂无）。没有头像的只显示名字。
+# 开局领导人（用户给定）。巴伐利亚是在世的霍夫曼；「地图全开（霍夫曼已遇刺）」测试决议再换成 hoffmann_dead。没有头像的只显示名字。
 OPENING_LEADERS = {"R16": "daeumig", "R11": "dissmann",
                    "R06": "paul_hirsch", "R05": "paul_hirsch", "R04": "paul_hirsch",
                    "R10": "weimar_coalition", "R03": "paul_dittmann", "R14": "committee_nine",
                    "R08": "lipinski", "R02": "lipinski", "R15": "lipinski",
-                   "R01": "henke", "R07": "bitta", "R13": "winnig", "R12": "adenauer"}
+                   "R01": "henke", "R07": "bitta", "R13": "winnig", "R12": "adenauer", "R09": "hoffmann"}
 # 地图全开时一并显示的割让盖板：萨尔（两小块）、欧本-马尔梅迪、波森-西普鲁士-但泽走廊、梅梅尔
 OPENING_OVERLAYS = ["SAAR_bump_A", "SAAR_bump_B", "EUPEN_MALMEDY", "POSEN_WPRUSSIA", "MEMEL"]
 assert sorted(OPENING_TYPES) == sorted(r["key"] for r in regions)
@@ -1384,7 +1386,7 @@ BW_SOURCES = [
     ("bw9", "control", "0.2", "check_variable = { GER_region_sel_policy = 9 }", "扩充安全部队"),
     ("bw13a", "control", "0.1", "check_variable = { GER_region_sel_policy = 13 }", "红色海军网络"),
     ("bw13b", "control", "0.9", "%s check_variable = { GER_region_R03_policy = 13 }" % is_sel(_R["R01"]["idx"]),
-     "红色海军网络（§Y汉堡-石荷§!）"),
+     "红色海军网络（§Y汉堡－石荷§!）"),
     ("bw14s", "support", "0.5", "%s check_variable = { GER_region_R14_policy = 14 }" % is_sel(_R["R15"]["idx"]),
      "与基督教社会主义者交好（§Y鲁尔§!）"),
     ("bw14c", "control", "0.5", "%s check_variable = { GER_region_R14_policy = 14 }" % is_sel(_R["R15"]["idx"]),
@@ -1929,6 +1931,8 @@ TEST_VARS = ["GER_region_test_color", "GER_region_test_next", "GER_region_test_o
 D += dec("GER_region_test_reset", ["GER_region_game_reset_to_opening = yes"]
          + ["clear_variable = %s" % v for v in TEST_VARS], unlock=False)
 D += dec("GER_region_test_opening", ["GER_region_game_hide_all_overlays = yes", "GER_region_game_open_map = yes"])
+D += dec("GER_region_test_opening_hoffmann_dead", ["GER_region_game_hide_all_overlays = yes", "GER_region_game_open_map = yes",
+                                                    "set_variable = { GER_region_R09_leader = %d }" % LD_BY_KEY0["hoffmann_dead"]["idx"]])
 D += dec("GER_region_test_open_all", open_all(2))
 D += dec("GER_region_test_checker", sum((["set_variable = { %s = 1 }" % r["v_open"],
                                           "set_variable = { %s = %d }" % (r["v_state"], checker[r["key"]])]
@@ -1965,6 +1969,8 @@ D += dec("GER_region_test_denmark_2", ["GER_region_game_hide_all_overlays = yes"
                                        "set_variable = { GER_region_OV_SHL_north_Denmark_shown = 1 }",
                                        "set_variable = { GER_region_R03_open = 1 }",
                                        "set_variable = { GER_region_R03_state = 2 }"])
+D += dec("GER_region_test_allenstein", ["GER_region_game_hide_all_overlays = yes",
+                                        "set_variable = { GER_region_OV_EP_southwest_shown = 1 }"])
 onx = ["add_to_variable = { GER_region_test_ov_next = 1 }",
        "if = { limit = { check_variable = { GER_region_test_ov_next > %d } } set_variable = { GER_region_test_ov_next = 1 } }"
        % len(overlays),
@@ -2122,9 +2128,9 @@ loc += [' GER_region_type_%d: "%s"' % (f, n) for f, n in sorted(TYPE_NAMES.items
 loc.append(" # 地图悬停提示：第一行「地区名：类型」，下面接手写介绍（%s）" % HAND_TT_LOC)
 for r in regions:
     loc.append(' %s: "[%s]\\n\\n[%s]"' % (r["tooltip"], r["head"], r["body"]))
-    loc.append(' %s_none: "§Y%s§!"' % (r["head"], r["name"]))
+    loc.append(' %s_none: "§Y%s§!"' % (r["head"], r["name"].replace("-", "－")))   # 悬浮提示标题用全角减号，与正文等宽
     for f, tn in sorted(TYPE_NAMES.items()):
-        loc.append(' %s_%d: "§Y%s：%s§!"' % (r["head"], f, r["name"], tn))
+        loc.append(' %s_%d: "§Y%s：%s§!"' % (r["head"], f, r["name"].replace("-", "－"), tn))
 loc.append(" # 行动方针条：名字、悬停提示写在 %s；花费、天数在 gen_region_game.py 的 ACTIONS" % HAND_PANEL_LOC)
 for row in ROWS:
     n = row["n"]
@@ -2214,8 +2220,10 @@ dl = ["l_simp_chinese:",
       ' GER_region_game_test_category_desc: "地区博弈地图的素材和接口测试。每个决议执行后会自动打开地区博弈界面。"',
       ' GER_region_test_reset: "重置为开局画面"',
       ' GER_region_test_reset_desc: "隐藏全部区块和割让盖板，只剩无缝整块斜线 + 阿尔萨斯-洛林、巴伐利亚缺角两块。右侧回到地图全开之前的样子：数值框被绿色方块罩住，行动方针、驻区方针不显示（其余测试决议会顺手解锁列表）。"',
-      ' GER_region_test_opening: "地图全开开局"',
+      ' GER_region_test_opening: "地图全开开局（霍夫曼在世）"',
       ' GER_region_test_opening_desc: "调用 GER_region_game_open_map（同时显示萨尔、欧本-马尔梅迪、波森-西普鲁士-但泽走廊、梅梅尔的割让，并填好各地区领导人）：左翼核心 汉堡-石荷、图林根-萨克森、鲁尔；右翼核心 巴伐利亚、东普鲁士、波美拉尼亚、汉诺威；特殊区 莱茵兰；共和核心 巴登-符腾堡；摇摆区 大柏林 60/75、威斯特法伦 39/35、威悉-埃姆斯 43/60、西里西亚 15/5、勃兰登堡 51/30、梅克伦堡 45/20、黑森 46/35。不选中任何地区，右下角显示待机照片和倍倍尔。"',
+      ' GER_region_test_opening_hoffmann_dead: "地图全开开局（霍夫曼已遇刺）"',
+      ' GER_region_test_opening_hoffmann_dead_desc: "与地图全开开局相同，巴伐利亚领导人换成遇刺后的霍夫曼（黑白头像）。"',
       ' GER_region_test_open_all: "开放全部区块（中立）"',
       ' GER_region_test_open_all_desc: "16 个区块全部显示为帧 2（中立）。"',
       ' GER_region_test_checker: "区块划分：相邻不同色"',
@@ -2264,6 +2272,8 @@ dl = ["l_simp_chinese:",
       ' GER_region_test_denmark_1_desc: "只显示 SHL_trust_all 盖板。"',
       ' GER_region_test_denmark_2: "丹麦阶段二：北石勒苏益格归丹麦"',
       ' GER_region_test_denmark_2_desc: "隐藏 SHL_trust_all，显示 SHL_north_Denmark，同时开放汉堡-石荷区块（中立）露出中部。"',
+      ' GER_region_test_allenstein: "东普鲁士：阿伦施泰因公投区"',
+      ' GER_region_test_allenstein_desc: "只显示 EP_southwest 盖板（东普鲁士西南角）。"',
       ' GER_region_test_next_overlay: "逐张显示下一张割让盖板"',
       ' GER_region_test_next_overlay_desc: "每次只显示一张盖板，顺序：%s。当前第 [?GER_region_test_ov_next] 张。"' % ov_order]
 LOC_DEC = "\n".join(dl) + "\n"

@@ -38,6 +38,23 @@ GER_region_game_test_category = {
             }
         }
     }
+    GER_region_test_opening_hoffmann_dead = {
+        allowed = { original_tag = GER }
+        visible = { original_tag = GER }
+        cost = 0
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_country_flag = GER_region_game_open
+            hidden_effect = {
+                GER_region_game_hide_all_overlays = yes
+                GER_region_game_open_map = yes
+                set_variable = { GER_region_R09_leader = 16 }
+                set_country_flag = GER_region_map_opened
+                GER_region_game_sync_frames = yes
+            }
+        }
+    }
     GER_region_test_open_all = {
         allowed = { original_tag = GER }
         visible = { original_tag = GER }
@@ -447,6 +464,22 @@ GER_region_game_test_category = {
             }
         }
     }
+    GER_region_test_allenstein = {
+        allowed = { original_tag = GER }
+        visible = { original_tag = GER }
+        cost = 0
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_country_flag = GER_region_game_open
+            hidden_effect = {
+                GER_region_game_hide_all_overlays = yes
+                set_variable = { GER_region_OV_EP_southwest_shown = 1 }
+                set_country_flag = GER_region_map_opened
+                GER_region_game_sync_frames = yes
+            }
+        }
+    }
     GER_region_test_next_overlay = {
         allowed = { original_tag = GER }
         visible = { original_tag = GER }
@@ -676,7 +709,7 @@ GER_region_game_test_category = {
                     set_variable = { GER_region_selected = 11 }
                 }
                 add_to_variable = { GER_region_test_leader = 1 }
-                if = { limit = { check_variable = { GER_region_test_leader > 15 } } set_variable = { GER_region_test_leader = 0 } }
+                if = { limit = { check_variable = { GER_region_test_leader > 16 } } set_variable = { GER_region_test_leader = 0 } }
                 if = { limit = { check_variable = { GER_region_selected = 1 } } set_variable = { GER_region_R01_open = 1 } set_variable = { GER_region_R01_leader = GER_region_test_leader } }
                 if = { limit = { check_variable = { GER_region_selected = 2 } } set_variable = { GER_region_R02_open = 1 } set_variable = { GER_region_R02_leader = GER_region_test_leader } }
                 if = { limit = { check_variable = { GER_region_selected = 3 } } set_variable = { GER_region_R03_open = 1 } set_variable = { GER_region_R03_leader = GER_region_test_leader } }

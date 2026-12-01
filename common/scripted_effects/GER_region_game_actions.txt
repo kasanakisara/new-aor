@@ -211,9 +211,9 @@ GER_region_action_14_daily = {
 #   1920.1.12  .1   在巴伐利亚的失败          GER_region_bavaria_prepare：背地里记下 魏玛联盟控制区、领导人霍夫曼（不显示）
 #   1920.1.19  .2   巴伐利亚人民党脱离中央党
 #   1920.2.14  .3   古斯塔夫·冯·卡尔
-#   1920.2.21  .4   霍夫曼遇刺                GER_region_bavaria_leader_killed：背地里领导人清空
+#   1920.2.21  .4   霍夫曼遇刺                GER_region_bavaria_leader_killed：背地里领导人换成黑白的霍夫曼（LEADERS 第 16 位）
 #   1920.2.23  .5   冯·卡尔加强管制           GER_region_bavaria_turn_right：背地里转换为右派控制区
-#   1920.4.5   .6   “艾舍里希组织”成立        点击按钮后 GER_region_bavaria_reveal：巴伐利亚显示出来（这时是右派控制区、无领导人）、选中它，
+#   1920.4.5   .6   “艾舍里希组织”成立        点击按钮后 GER_region_bavaria_reveal：巴伐利亚显示出来（这时是右派控制区、黑白霍夫曼）、选中它，
 #                                             右侧只显示巴伐利亚决议；进度 1：15 调停SPD内部冲突、16 对巴伐利亚施压
 #   1920.5.13  .8   协约国发表警告            进度 2：17 向协约国提交巴伐利亚报告、18 采取保守态势
 #   1920.6.2   .9   又一起凶杀案              进度 3：19 宣布抵制恐怖袭击、20 撤出SPD优秀分子
@@ -311,11 +311,11 @@ GER_region_bavaria_prepare = {
         set_variable = { GER_region_R09_leader = 13 }
     }
 }
-# 2.21 霍夫曼遇刺：领导人清空
+# 2.21 霍夫曼遇刺：领导人换成黑白的霍夫曼（LEADERS 第 16 位）
 GER_region_bavaria_leader_killed = {
     if = {
         limit = { NOT = { has_country_flag = GER_region_map_opened } }
-        set_variable = { GER_region_R09_leader = 0 }
+        set_variable = { GER_region_R09_leader = 16 }
         if = { limit = { check_variable = { GER_region_R09_open = 1 } } GER_region_game_sync_frames = yes }
     }
 }
@@ -328,7 +328,7 @@ GER_region_bavaria_turn_right = {
     }
 }
 # 4.5 “艾舍里希组织”成立点击后：巴伐利亚显示出来并选中，右侧只显示巴伐利亚决议。
-# 类型 / 领导人沿用背地里记的；没记过（例如控制台单独触发后面的事件）或地图已经全开，就按 2.23 之后的样子：右派控制区、无领导人。
+# 类型 / 领导人沿用背地里记的；没记过（例如控制台单独触发后面的事件）或地图已经全开，就按 2.23 之后的样子：右派控制区、黑白霍夫曼。
 # 已经显示、或者已经结算过，什么都不做。
 GER_region_bavaria_reveal = {
     if = {
@@ -337,7 +337,7 @@ GER_region_bavaria_reveal = {
             NOT = { has_country_flag = GER_bavaria_crisis_settled }
         }
         set_temp_variable = { GER_region_bav_state = 9 }
-        set_temp_variable = { GER_region_bav_leader = 0 }
+        set_temp_variable = { GER_region_bav_leader = 16 }
         if = {
             limit = {
                 check_variable = { GER_region_R09_state > 0 }
