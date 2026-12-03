@@ -1,0 +1,46 @@
+guiTypes = {
+
+	# 「帝国陆海军」决议类别的附加面板。
+	# context_type = decision_category：窗口接在类别描述文字后面，决议条目被它往下推，
+	# 所以这里是「描述正文 → 两张宣传画 → 军部数据」的阅读顺序。
+	containerWindowType = {
+		name = "AOR_JAP_mil_posters_window"
+		position = { x = 0 y = 0 }
+		size = { width = 510 height = 300 }
+		clipping = yes
+
+		# 两张图各 228x225，左右各留 22 边，中间 10 间隙
+		iconType = {
+			name = "AOR_JAP_mil_poster_army"
+			position = { x = 22 y = 4 }
+			spriteType = "GFX_AOR_JAP_mil_poster_army"
+		}
+
+		iconType = {
+			name = "AOR_JAP_mil_poster_navy"
+			position = { x = 260 y = 4 }
+			spriteType = "GFX_AOR_JAP_mil_poster_navy"
+		}
+
+		# 原来写在类别描述里的两行数据，改到这里，位置就在图片下面；x=14 与上面正文对齐
+		instantTextboxType = {
+			name = "AOR_JAP_mil_willing_text"
+			position = { x = 14 y = 240 }
+			font = "hoi_16mbs"
+			text = "AOR_JAP_mil_willing_text"
+			maxWidth = 466
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "AOR_JAP_mil_satisfaction_text"
+			position = { x = 14 y = 264 }
+			font = "hoi_16mbs"
+			text = "AOR_JAP_mil_satisfaction_text"
+			maxWidth = 466
+			maxHeight = 20
+			format = left
+		}
+	}
+}
