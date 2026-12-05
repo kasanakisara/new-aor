@@ -787,3 +787,57 @@ country_event = {
 		}
 	}
 }
+##### 1919 开局 #####
+
+country_event = {
+	id = JAP.18   #大日本帝国当今之态势
+	title = JAP.18.t
+	desc = JAP.18.d
+	picture = GFX_news_event_japanese_army_parade
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+	}
+	option = {
+		name = JAP.18.a
+	}
+}
+
+country_event = {
+	id = JAP.19   #众议院选举结果
+	title = JAP.19.t
+	desc = JAP.19.d
+	picture = GFX_news_event_election_vote
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+	}
+	option = {
+		name = JAP.19.a
+	}
+}
+
+country_event = {
+	id = JAP.20   #赤塔惨案
+	title = JAP.20.t
+	desc = JAP.20.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+	}
+	option = {
+		name = JAP.20.a
+		if = {
+			limit = { has_war_with = ARU }
+			every_country = {
+				limit = {
+					is_puppet_of = ROOT
+					has_war_with = ARU
+				}
+				white_peace = ARU
+			}
+			white_peace = ARU
+		}
+	}
+}

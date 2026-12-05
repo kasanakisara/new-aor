@@ -1,0 +1,41 @@
+focus_tree = {
+	id = AOR_JAP_focus_tree_1
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = JAP
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = {
+		focus = JAP_house_of_representatives_reelection
+	}
+
+	############ 1919 开局 ############
+
+	focus = {
+		id = JAP_house_of_representatives_reelection
+		icon = GFX_goal_JAP_house_of_representatives_reelection
+		cost = 4			# 28 天
+		x = 6
+		y = 0
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 150
+			country_event = { days = 1 id = JAP.18 }
+			hidden_effect = {
+				# 1919 开局：帝国态势与总选举
+				country_event = { days = 4 id = JAP.19 }
+				# 1919.9.2 赤塔惨案（开局 1919.8.1，第 32 天）
+				country_event = { days = 32 id = JAP.20 }				
+			}
+		}
+	}
+}
