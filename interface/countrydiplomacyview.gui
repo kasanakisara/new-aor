@@ -19,6 +19,7 @@ guiTypes = {
 			position = { x = 0 y = 7 }
 			size = { width = 548 height = 100%% }
 			margin = { bottom = 7 }
+			background = { name = "AOR_shadow_bg" quadTextureSprite = "GFX_tiled_plain_bg" }
 			background = {
 				name = "Background"
 				quadTextureSprite = "GFX_tiled_plain_bg_lined"
@@ -199,22 +200,22 @@ guiTypes = {
 			iconType = {
 				name = "tabs_background"
 				quadTextureSprite ="GFX_tab_diplomacy_bg"
-				position = { x = 15 y = 111 }
+				position = { x = -2000 y = 0 }
 				alwaystransparent = yes
 			}
 
 			buttonType = {
 				name = "relations_tab_button"
-				quadTextureSprite = "GFX_tab_intel_ledger"
-				position = { x=15 y=70 }
+				quadTextureSprite = "GFX_AOR_diplo_tab"
+				position = { x = 17 y = 59 }
 				buttonText = "DIPLOMACY_RELATIONS_TAB"
 				font = "hoi_18mbs"
 			}
 
 			buttonType = {
 				name = "info_tab_button"
-				quadTextureSprite = "GFX_tab_intel_ledger"
-				position = { x=275 y= 70 }
+				quadTextureSprite = "GFX_AOR_diplo_tab"
+				position = { x = 275 y = 59 }
 				buttonText = "DIPLOMACY_INFO_TAB"
 				font = "hoi_18mbs"
 			}
@@ -479,13 +480,10 @@ guiTypes = {
 			containerWindowType = {
 				name = "trade_info"
 				position = { x = 272 y = 102 }
-				size = { width = 263 height = 84 }
+				size = { width = 265 height = 84 }
 				verticalScrollbar = "right_vertical_slider"
 
-				background = {
-					name = "Background"
-					spriteType ="GFX_tiled_plain_bg"
-				}
+				background = { name = "Background" quadTextureSprite = "GFX_AOR_box" }
 
 #				iconType = {
 #					name = "diplo_details_header"
@@ -510,10 +508,7 @@ guiTypes = {
 				verticalScrollbar = "right_vertical_slider"
 				margin = { top=6 bottom=8 }
 
-				background = {
-					name = "Background"
-					spriteType ="GFX_tiled_plain_bg"
-				}
+				background = { name = "Background" quadTextureSprite = "GFX_AOR_box" }
 
 				iconType = {
 					name = "diplo_details_header"
@@ -750,7 +745,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "player_info_box"
-			position = { x = 280 y = 11 }
+			position = { x = 270 y = 12 }
 			size = { width = 270 height = 40 }
 
 			iconType ={
@@ -785,7 +780,7 @@ guiTypes = {
 
 		instantTextboxType = {
 			name = "diplomacy_title"
-			position = { x = 45 y = 14 }
+			position = { x = 45 y = 9 }
 			textureFile = ""
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
@@ -807,15 +802,12 @@ guiTypes = {
 				verticalScrollbar = "right_vertical_slider"
 				margin = { top = 14 bottom = 14 }
 
-				background = {
-					name = "Background"
-					spriteType ="GFX_tiled_bg"
-				}
+				background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
 
 				iconType ={
 					name ="diplo_filter_area_bg"
 					spriteType = "GFX_diplo_filter_area_bg"
-					position = { x= 15 y = 0 }
+					position = { x = 11 y = 0 }
 				}
 
 				gridboxtype = {
@@ -830,7 +822,7 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "filters"
-				position = { x = 3 y = 125 }
+				position = { x = 3 y = 118 }
 				size = { width = 542 height = 35 }
 				clipping = no
 
@@ -874,17 +866,14 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "countries"
-				position = { x = 0 y = 155 }
-				size = { width = 545 height = -5 }
+				position = { x = 0 y = 146 }
+				size = { width = 548 height = 100%% }
 				margin = { top = 8 bottom = 8 }
 				verticalScrollbar = "right_vertical_slider"
 				scroll_wheel_factor = 45
 				smooth_scrolling = yes
 
-				background = {
-					name = "Background"
-					spriteType ="GFX_tiled_window_1b_thin_border"
-				}
+				background = { name = "Background" quadTextureSprite = "GFX_AOR_list" }
 
 				gridboxtype = {
 					name = "countries_grid"
@@ -900,15 +889,15 @@ guiTypes = {
 		containerWindowType = {
 			name = "intel_ledger_container"
 			position = { x = 0 y = 151 }
-			size = { width = 100%% height = 100%% }
+			size = { width = 100%% height = -55 }
 			margin = { left = 1 right = 1 }
 		}
 
 
 		buttonType = {
 			name = "close_button"
-			position = { x = -43 y = 9 }
-			quadTextureSprite ="GFX_closebutton"
+			position = { x = -44 y = 7 }
+			quadTextureSprite ="GFX_AOR_closebutton_header"
 			buttonFont = "hoi_16mbs"
 			shortcut = "ESCAPE"
 			Orientation = "UPPER_RIGHT"
@@ -1397,7 +1386,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_paper_w_frame_one_border"
+					spriteType ="GFX_tiled_window_1b_border"
 				}
 
 				gridboxtype = {
@@ -1530,7 +1519,7 @@ guiTypes = {
 			iconType = {
 				name = "wargoal_text_bg"
 				quadTextureSprite ="GFX_category_header"
-				position = { x = 8 y = 113 }
+				position = { x = -2000 y = 0 }
 				alwaystransparent = yes
 			}
 
@@ -1570,7 +1559,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_paper_w_frame_one_border"
+					spriteType ="GFX_tiled_window_1b_border"
 				}
 
 				gridboxtype = {
@@ -1594,7 +1583,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_paper_w_frame_one_border"
+					spriteType ="GFX_tiled_window_1b_border"
 				}
 
 				gridboxtype = {
@@ -1609,7 +1598,7 @@ guiTypes = {
 
 			instantTextboxType = {
 				name = "wargoal_name"
-				position = { x = 30 y = 125 }
+				position = { x = 30 y = 90 }
 				font = "hoi_18mbs"
 				text = "DIPLOMACY_NO_WARGOAL"
 				maxWidth = 470
@@ -1873,7 +1862,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_paper_w_frame_one_border"
+					spriteType ="GFX_tiled_window_1b_border"
 				}
 
 				gridboxtype = {
@@ -1910,7 +1899,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_paper_w_frame_one_border"
+					spriteType ="GFX_tiled_window_1b_border"
 				}
 
 				gridboxtype = {
@@ -2335,7 +2324,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_window2_1b_border"
+					spriteType ="GFX_AOR_list"
 				}
 
 				gridboxtype = {
@@ -2533,7 +2522,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_window2_1b_border"
+					spriteType ="GFX_AOR_list"
 				}
 
 				gridboxtype = {
@@ -2985,7 +2974,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_window_1b_border"
+					spriteType ="GFX_AOR_list"
 				}
 
 				instantTextboxType = {
@@ -3071,7 +3060,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					spriteType ="GFX_tiled_window_1b_border"
+					spriteType ="GFX_AOR_list"
 				}
 
 				instantTextboxType = {
@@ -3794,26 +3783,21 @@ guiTypes = {
 	containerWindowType = {
 		name = "lend_lease_equipment_window"
 		position = { x=544 y=78}
-		show_position = { x=544 y =78 }
+		show_position = { x = 535 y = 77 }
 		size = { width=375 height=560 }
 		moveable = yes
 
-		background = {
-			name = "Background"
-			quadTextureSprite ="GFX_tiled_plain_bg"
-		}
+		background = { name = "Background" quadTextureSprite = "GFX_AOR_window_title" }
+		
 
 		containerWindowType = {
 			name = "equipments"
-			position = { x=0 y=59 }
+			position = { x = 0 y = 36 }
 			size = { width=100%% height=100%% }
 			verticalScrollbar = "right_vertical_slider"
 			margin = { top = 14 bottom = 12}
 
-			background = {
-				name = "Background"
-				quadTextureSprite ="GFX_tiled_window_1b_border"
-			}
+			background = { name = "Background" quadTextureSprite = "GFX_AOR_list" }
 
 			gridboxtype = {
 				name = "equipments_grid"
@@ -3829,35 +3813,35 @@ guiTypes = {
 		iconType = {
 			name ="lend_lease_equip_header"
 			spriteType = "GFX_lend_lease_equip_header"
-			position = { x= 3 y = 42 }
+			position = { x = -2000 y = 0 }
 		}
 
 		instantTextboxType = {
 			name = "equipment_header"
-			position = {x=10 y=47}
+			position = { x = 14 y = 14 }
 			font = "hoi_18mbs"
 			text = DIPLOMACY_LEND_LEASE_HEADER_EQUIPMENT
-			maxWidth = 160
+			maxWidth = 150
 			maxHeight = 32
 			format = center
 		}
 
 		instantTextboxType = {
 			name = "storage_header"
-			position = {x=130 y=47}
+			position = { x = 172 y = 14 }
 			font = "hoi_18mbs"
 			text = DIPLOMACY_LEND_LEASE_HEADER_IN_STORAGE
-			maxWidth = 160
+			maxWidth = 90
 			maxHeight = 32
 			format = center
 		}
 
 		instantTextboxType = {
 			name = "producing_header"
-			position = {x=222 y=47}
+			position = { x = 240 y = 14 }
 			font = "hoi_18mbs"
 			text = DIPLOMACY_LEND_LEASE_HEADER_PRODUCING
-			maxWidth = 160
+			maxWidth = 90
 			maxHeight = 32
 			format = center
 		}
@@ -3874,8 +3858,8 @@ guiTypes = {
 
 		buttonType = {
 			name = "close"
-			position = { x = -50 y = 5 }
-			quadTextureSprite ="GFX_closebutton"
+			position = { x = -42 y = 4 }
+			quadTextureSprite ="GFX_AOR_closebutton_header"
 			buttonFont = "Main_14_black"
 			shortcut = "ESCAPE"
 			Orientation = "UPPER_RIGHT"
@@ -3895,6 +3879,7 @@ guiTypes = {
 			name = "Background"
 			quadTextureSprite ="GFX_tiled_plain_bg"
 		}
+		background = { name = "AOR_lined_bg" quadTextureSprite = "GFX_tiled_plain_bg_lined" }
 
 		containerWindowType = {
 			name = "equipments"
