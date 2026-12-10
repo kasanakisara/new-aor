@@ -2,36 +2,31 @@
 guiTypes = {
     containerWindowType = {
         name = "MIL_warzone_entry_bg"
-        position = { x = 0 y = -512 }
-        Orientation = LOWER_RIGHT
-        Origo = LOWER_RIGHT
-        size = { width = 148 height = 34 }
+        # 挂在原版地图模式面板（MapmodesInterface_Ingame，左上角在屏幕 右-631 / 下-244）下：只在地图界面显示，开国策树等全屏界面时随面板隐藏（TNO 同法）
+        position = { x = 549 y = -274 }
+        size = { width = 76 height = 76 }
         buttonType = {
             name = "MIL_warzone_button"
-            quadTextureSprite = "GFX_button_148x34"
+            quadTextureSprite = "GFX_AOR_map_btn_warzone"
             position = { x = 0 y = 0 }
-            buttonText = "MIL_entry_text"
-            buttonFont = "hoi_18mbs"
             pdx_tooltip = "MIL_entry_tt"
             clicksound = click_default
         }
+        instantTextboxType = { name = "label" position = { x = 0 y = 48 } font = "hoi_16mbs" text = "MIL_entry_text" maxWidth = 76 maxHeight = 20 fixedsize = yes format = center alwaystransparent = yes }
     }
 
     containerWindowType = {
         name = "MIL_overview_entry_bg"
-        position = { x = 0 y = -556 }
-        Orientation = LOWER_RIGHT
-        Origo = LOWER_RIGHT
-        size = { width = 148 height = 34 }
+        position = { x = 469 y = -274 }
+        size = { width = 76 height = 76 }
         buttonType = {
             name = "MIL_overview_button"
-            quadTextureSprite = "GFX_button_148x34"
+            quadTextureSprite = "GFX_AOR_map_btn_overview"
             position = { x = 0 y = 0 }
-            buttonText = "MIL_overview_entry_text"
-            buttonFont = "hoi_18mbs"
             pdx_tooltip = "MIL_overview_entry_tt"
             clicksound = click_default
         }
+        instantTextboxType = { name = "label" position = { x = 0 y = 48 } font = "hoi_16mbs" text = "MIL_overview_entry_text" maxWidth = 76 maxHeight = 20 fixedsize = yes format = center alwaystransparent = yes }
     }
 
     # 中央军区 · 东部与南部

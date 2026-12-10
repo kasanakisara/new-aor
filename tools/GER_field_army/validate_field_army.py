@@ -125,10 +125,10 @@ def main():
 
     # --- 入口按钮位置不要和地区博弈重叠 ---
     if 'name = "MIL_warzone_entry_bg"' in gui_text:
-        entry = re.search(r'name = "MIL_warzone_entry_bg".*?position = \{ x = 0 y = (-?\d+) \}',
+        entry = re.search(r'name = "MIL_warzone_entry_bg".*?position = \{ x = (-?\d+) y = (-?\d+) \}',
                           gui_text, re.S)
-        if entry and entry.group(1) != "-512":
-            warnings.append(f"入口按钮 y = {entry.group(1)}，确认没有和 GER_region_game_button(y=-470) 重叠")
+        if entry and entry.groups() != ("549", "-274"):
+            warnings.append(f"入口按钮位置 {entry.groups()}，确认没有和地图右下 2x2 方钮（地区博弈 469,-194 / 议会 549,-194）重叠")
 
     print()
     for w in warnings:
