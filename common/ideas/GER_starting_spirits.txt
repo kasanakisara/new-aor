@@ -264,6 +264,14 @@ ideas = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
+			on_add = {
+                every_country = {
+                    limit = {
+                        NOT = { tag = GER }
+                    }
+                    send_embargo = GER
+                }
+            }
 			modifier = {
 				political_power_gain = -0.20
 				stability_factor = -0.25
@@ -283,6 +291,7 @@ ideas = {
 				min_export = 0.75
 				trade_opinion_factor = -0.80
 				drift_defence_factor = -0.25
+				custom_modifier_tooltip = GER_Versailles_reparations_shackles_tt
 			}
 		}
 
@@ -328,7 +337,6 @@ ideas = {
 				stability_factor = -0.02
 			}
 		}
-
 		# ===================== 1920 经济国策 =====================
 		# 图标暂复用「当经济死去」，待经济线美术到位后替换
 
@@ -441,5 +449,24 @@ ideas = {
 			}
 		}
 
+	}
+	hidden_ideas = {
+		GER_peace_with_price_hd = {
+			#picture = GER_bound_eagle
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			on_add = {
+                every_country = {
+                    limit = {
+                        NOT = { tag = GER }
+                    }
+                    add_embargo = GER
+                }
+            }
+			modifier = {
+				custom_modifier_tooltip = GER_Versailles_reparations_shackles_tt
+			}
+		}
 	}
 }
