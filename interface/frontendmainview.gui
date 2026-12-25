@@ -252,11 +252,9 @@ guiTypes = {
 	### MAIN MENU PANEL (upperright)
 	containerWindowType = {
 		name ="mainmenu_panel_upperright"
-		position = { x=9000 y =-1 }
-		show_position = { x=-256 y =-1 }
-		animation_type = decelerated
-		animation_time = 1000					
-		size = { width = 256 height = 768}
+		position = { x=-256 y =-1 }   ### 和左边的菜单一样直接显示，不滑入
+		size = { width = 256 height = 100% }
+		clipping = no
 		Orientation = upper_right
 
 		ButtonType = {
@@ -278,34 +276,39 @@ guiTypes = {
 			name ="pdx_int_logo"
 			spriteType = "GFX_pdx_int_logo"
 			position = { x= 3555 y = 15 }
-		}		
-		
+		}
+
+		### 右下角组标，原图 480x210。鼠标移上去显示当前版本介绍
+		iconType = {
+			name = "aor_emblem"
+			spriteType = "GFX_AOR_fe_emblem"
+			position = { x = -516 y = -242 }
+			Orientation = LOWER_RIGHT
+			pdx_tooltip = "AOR_FE_VERSION_TT"
+		}
 	}		
 
 	### SINGLE PLAYER MENU
 	containerWindowType = {
 		name = "mainmenu_single_player"
-		position = { x = -486 y = 66 }
-		size = { width = 300 height = 460 }
+		position = { x = 390 y = 0 }
+		size = { width = 780 height = 1080 }
 		clipping = no
-		Orientation = CENTER_RIGHT
+		Orientation = CENTER_LEFT
 		Origo = CENTER	
 				
 		background = {
 			name = "Background"		
-			quadTextureSprite ="GFX_tiled_window"
+			quadTextureSprite ="GFX_AOR_frontend_empty"
 		}
-		# AOR 主菜单（2026-12-07）：右侧暗栏从左缘淡入压住照片，标题徽标放在栏内、按钮列上方；
-		# 面板 300 宽、中心仍在 (右-486, 中+66)，暗栏覆盖屏幕右侧 760px、上下各 720px（够 1440 高）
-		buttonType = { name = "aor_sidebar" spriteType = "GFX_AOR_fe_sidebar" position = { x = -124 y = -556 } size = { x = 760 y = 1440 } alwaystransparent = yes }
-		iconType = { name = "aor_logo" spriteType = "GFX_AOR_frontend_game_logo" position = { x = 150 y = -122 } centerposition = yes scale = 0.60 alwaystransparent = yes }
+		iconType = { name = "aor_logo" spriteType = "GFX_AOR_fe_logo" position = { x = 268 y = 178 } centerposition = yes alwaystransparent = yes }
 		
 		ButtonType = {
 			name = "sp_continue_button"
-			position = { x = 20 y = 0 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 388 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "FE_CONTINUE"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
@@ -313,7 +316,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_left"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x= 27 y = 8 }
+			position = { x = 99 y = 408 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -321,7 +324,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_left_overlay"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x= 27 y = 8 }
+			position = { x = 99 y = 408 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -329,7 +332,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_right"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x= 249 y = 8 }
+			position = { x = 396 y = 408 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -337,27 +340,27 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_right_overlay"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x= 249 y = 8 }
+			position = { x = 396 y = 408 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		
 		ButtonType = {
 			name = "sp_new_button"
-			position = { x = 20 y = 54 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 460 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "FE_NEW"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		
 		ButtonType = {
 			name = "sp_load_button"
-			position = { x = 20 y = 108 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 532 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "MENU_BAR_LOAD"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
@@ -375,10 +378,10 @@ guiTypes = {
 		
 		ButtonType = {
 			name = "sp_back_button"
-			position = { x = 20 y = 180 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 676 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "BACK"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_close
 			oversound = ui_menu_over
 			shortcut = "ESCAPE"
@@ -388,38 +391,35 @@ guiTypes = {
 	### MAIN MENU PANEL (bottom)
 	containerWindowType = {
 		name ="mainmenu_panel_bottom"
-		position = { x = -486 y = 66 }
-		size = { width = 300 height = 460 }
-		Orientation = CENTER_RIGHT
+		position = { x = 390 y = 0 }
+		size = { width = 780 height = 1080 }
+		Orientation = CENTER_LEFT
 		Origo = CENTER	
 
 		positionType = {
 			name = "subscription_size"
-			position = { x = 300 y = 460 }
+			position = { x = 780 y = 1080 }
 		}
 				
 		background = {
 			name = "Background"		
-			quadTextureSprite ="GFX_tiled_window"
+			quadTextureSprite ="GFX_AOR_frontend_empty"
 		}
-		# AOR 主菜单（2026-12-07）：右侧暗栏从左缘淡入压住照片，标题徽标放在栏内、按钮列上方；
-		# 面板 300 宽、中心仍在 (右-486, 中+66)，暗栏覆盖屏幕右侧 760px、上下各 720px（够 1440 高）
-		buttonType = { name = "aor_sidebar" spriteType = "GFX_AOR_fe_sidebar" position = { x = -124 y = -556 } size = { x = 760 y = 1440 } alwaystransparent = yes }
-		iconType = { name = "aor_logo" spriteType = "GFX_AOR_frontend_game_logo" position = { x = 150 y = -122 } centerposition = yes scale = 0.60 alwaystransparent = yes }
+		iconType = { name = "aor_logo" spriteType = "GFX_AOR_fe_logo" position = { x = 268 y = 178 } centerposition = yes alwaystransparent = yes }
 			
 		clipping = no
 
 		@warn_icon_x = 280
 		iconType = {
 			name = "single_player_button_warn"
-			position = { x = @warn_icon_x y = 22 }
+			position = { x = 390 y = 408 }
 			spriteType = "GFX_missing_dlc_warning_sign"
 		}
 
 		instantTextBoxType = {
 
 			name ="version_label"
-			position = { x = 10 y = 378 }
+			position = { x = 0 y = 7000 }
 			textureFile = ""
 			font = "hoi_18b"
 			borderSize = {x = 0 y = 0}
@@ -431,14 +431,14 @@ guiTypes = {
 
 		positionType = {
 			name = "version_label_subscription_position"
-			position = { x = 10 y = 378 }
+			position = { x = 0 y = 7000 }
 		}
 		
 		ButtonType = {
 			name = "single_player_button"
-			position = { x = 20 y = 0 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"
-			font = "hoi_24header"			
+			position = { x = -122 y = 388 }
+			quadTextureSprite ="GFX_AOR_fe_menu"
+			font = "AOR_fe_menu"			
 			text = "FE_SINGLE_PLAYER"				
 			clicksound = click_default			
 			oversound = ui_menu_over
@@ -446,9 +446,9 @@ guiTypes = {
 
 		ButtonType = {
 			name = "multi_player_button"
-			position = { x = 20 y = 54 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"
-			font = "hoi_24header"			
+			position = { x = -122 y = 460 }
+			quadTextureSprite ="GFX_AOR_fe_menu"
+			font = "AOR_fe_menu"			
 			text = "FE_MULTI_PLAYER"			
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -456,49 +456,49 @@ guiTypes = {
 		
 		ButtonType = {
 			name = "settings_button"
-			position = { x = 20 y = 108 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 532 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "OPTIONS"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		
 		buttonType = {
 			name = "career_profile_button"
-			position = { x = 20 y = 162 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"
+			position = { x = -122 y = 604 }
+			quadTextureSprite ="GFX_AOR_fe_menu"
 			buttonText = "MENU_BAR_CAREER_PROFILE"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		
 		buttonType = {
 			name = "friends_button"
-			position = { x = 20 y = 216 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"
+			position = { x = -122 y = 676 }
+			quadTextureSprite ="GFX_AOR_fe_menu"
 			buttonText = "MENU_BAR_FRIENDS"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 
 		ButtonType = {
 			name = "credits_button"
-			position = { x = 20 y = 270 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 748 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "FE_CREDITS"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 
 		ButtonType = {
 			name = "exit_button"
-			position = { x = 20 y = 324 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"
-			font = "hoi_24header"			
+			position = { x = -122 y = 820 }
+			quadTextureSprite ="GFX_AOR_fe_menu"
+			font = "AOR_fe_menu"			
 			text = "FE_EXIT"			
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -511,17 +511,17 @@ guiTypes = {
 			name = "nudge_button"
 			# 2026-10：原为 y = 25800（被推到屏幕外，主菜单 Nudge 按钮因此不可见）
 			# 2026-12-07：按钮间距 54、排到 324（退出游戏，底 366），版本号在 378，Nudge（只在 -debug 下出现）放到 420
-			position = { x = 20 y = 420 }
-			quadTextureSprite ="GFX_AOR_fe_btn260"	
+			position = { x = -122 y = 892 }
+			quadTextureSprite ="GFX_AOR_fe_menu"	
 			buttonText = "Nudge!"
-			buttonFont = "hoi_24header"
+			buttonFont = "AOR_fe_menu"
 			shortcut = "n"
 		}
 
 		
 		iconType = {
 			name = "career_profile_button_star"
-			position = { x = -37 y = 183 }
+			position = { x = -440 y = 584 }
 
 
 			spriteType = "GFX_icon_best_in_career"

@@ -115,3 +115,57 @@ defined_text = {
 		localization_key = GER_prf_platform_empty
 	}
 }
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 顶部栏改革点数指示器 · 动态文本
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+defined_text = {
+	name = Get_PRF_topbar_union_base
+	text = {
+		trigger = { check_variable = { GER_union_focus_victories > 2 } }
+		localization_key = GER_prf_topbar_union_left
+	}
+	text = {
+		trigger = {
+			check_variable = { GER_union_focus_victories > 0 }
+			check_variable = { GER_union_focus_victories < 3 }
+		}
+		localization_key = GER_prf_topbar_union_center
+	}
+	text = {
+		localization_key = GER_prf_topbar_union_right
+	}
+}
+
+defined_text = {
+	name = Get_PRF_key_proactive_icon
+	text = {
+		trigger = { has_country_flag = GER_party_reform_key_proactive }
+		localization_key = GER_prf_key_done
+	}
+	text = {
+		localization_key = GER_prf_key_pending
+	}
+}
+
+defined_text = {
+	name = Get_PRF_key_reorg_icon
+	text = {
+		trigger = { has_country_flag = GER_party_reform_key_reorg }
+		localization_key = GER_prf_key_done
+	}
+	text = {
+		localization_key = GER_prf_key_pending
+	}
+}
+
+defined_text = {
+	name = Get_PRF_key_dictatorship_icon
+	text = {
+		trigger = { has_country_flag = GER_party_reform_key_dictatorship }
+		localization_key = GER_prf_key_done
+	}
+	text = {
+		localization_key = GER_prf_key_pending
+	}
+}

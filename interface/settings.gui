@@ -1173,32 +1173,34 @@ guiTypes = {
 		containerWindowType = {
 			name = "menu_settings_ingame"
 			position = { x= -240 y = -200 }	
-			show_position = { x= -150 y = -450 }
+			show_position = { x= -150 y = -280 }
 			hide_position = { x= -150 y = 10 }
-			size = { width=480 height = 600 }
+			size = { width=480 height = 527 }
+			clipping = no
+			background = { name = "Background" quadTextureSprite = "GFX_AOR_window" }
 			Orientation = center
 			moveable = yes
 			fade_time = 500
 			fade_type = linear
 
 			# AOR：外框用 AOR 窗体（480x527，同原版底图大小）；页签下沿那道金线由一个与外框同宽同底的金框面板给出，和外框共线
-			containerWindowType = {
-				name = "aor_settings_bg"
-				size = { width = 480 height = 527 }
-				background = { name = "AOR_shadow_bg" quadTextureSprite = "GFX_tiled_plain_bg" position = { x = -1 y = 3 } }
-				background = { name = "Background" quadTextureSprite = "GFX_AOR_window" }
-			}
 			
+			iconType = {
+				name = "aor_settings_title"
+				spriteType = "GFX_AOR_fw_title_196"
+				position = { x = -20 y = -20 }
+				alwaystransparent = yes
+			}
 			instantTextBoxType={
-				position = {x = 105 y = 25 }
+				position = {x = 14 y = -4 }
 				name = "settings_label"
-				font = "hoi_36header"
+				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
-				maxWidth = 250
-				maxHeight = 18
+				maxWidth = 150
+				maxHeight = 34
 				text = "SM_OPTIONS"	
 				orientation = "UPPER_LEFT"
-				format = centre
+				format = left
 			}
 
 			iconType = {
@@ -1212,7 +1214,7 @@ guiTypes = {
 			buttonType = {
 				name = "tabs_bottom"
 				spriteType = "GFX_AOR_window"
-				position = { x = 0 y = 99 }
+				position = { x = -3000 y = 99 }
 				size = { x = 480 y = 428 }
 				Orientation = "UPPER_LEFT"
 				alwaystransparent = yes
@@ -1220,9 +1222,9 @@ guiTypes = {
 			
 			buttonType = {
 				name = "settings_tab_1"
-				position = { x = 25 y = 68 }
-				quadTextureSprite ="GFX_AOR_tab105"	
-				font = "hoi_18mbs"
+				position = { x = 24 y = 50 }
+				quadTextureSprite ="GFX_AOR_fw_tab105"	
+				font = "AOR_cs_18"
 				text = "SM_GAME"				
 				clicksound = click_checkbox
 				oversound = ui_menu_over
@@ -1230,9 +1232,9 @@ guiTypes = {
 
 			buttonType = {
 				name = "settings_tab_2"
-				position = { x = 132 y = 68 }
-				quadTextureSprite ="GFX_AOR_tab105"	
-				font = "hoi_18mbs"
+				position = { x = 133 y = 50 }
+				quadTextureSprite ="GFX_AOR_fw_tab105"	
+				font = "AOR_cs_18"
 				text =	 "SM_VIDEO"					
 				clicksound = click_checkbox
 				oversound = ui_menu_over
@@ -1240,9 +1242,9 @@ guiTypes = {
 
 			buttonType = {
 				name = "settings_tab_3"
-				position = { x = 240 y = 68 }
-				quadTextureSprite ="GFX_AOR_tab105"	
-				font = "hoi_18mbs"
+				position = { x = 242 y = 50 }
+				quadTextureSprite ="GFX_AOR_fw_tab105"	
+				font = "AOR_cs_18"
 				text = "SM_AUDIO"					
 				clicksound = click_checkbox
 				oversound = ui_menu_over
@@ -1250,9 +1252,9 @@ guiTypes = {
 
 			buttonType = {
 				name = "settings_tab_4"
-				position = { x = 347 y = 68 }
-				quadTextureSprite ="GFX_AOR_tab105"	
-				font = "hoi_16mbs"
+				position = { x = 351 y = 50 }
+				quadTextureSprite ="GFX_AOR_fw_tab105"	
+				font = "AOR_cs_18"
 				text = "SETTINGS_ACCESSIBILITY"	
 				clicksound = click_checkbox
 				oversound = ui_menu_over
@@ -1265,13 +1267,13 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "menu_settings_AUDIO"
-				position = { x= 10 y = 100 }	
+				position = { x = 10 y = 70 }	
 				size = { width=250 height = 500 }
 
 				iconType = {
 					name = "mastervolume_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 46 }
+					position = { x = -3000 y = 46 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -1279,7 +1281,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = { x = 40 y = 51 }
 					name = "mastervolume_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -1295,7 +1297,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y =51}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1307,7 +1309,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1315,7 +1317,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					
 					
@@ -1324,14 +1326,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}
 						clicksound = click_scroll
 					}
@@ -1343,7 +1345,7 @@ guiTypes = {
 				iconType = {
 					name = "effectvolume_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 86 }
+					position = { x = -3000 y = 86 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -1351,7 +1353,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 91 }
 					name = "effectvolume_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -1368,7 +1370,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y =91}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1380,7 +1382,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1388,7 +1390,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					
 					
@@ -1397,14 +1399,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll												
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}	
 						clicksound = click_scroll
 					}		
@@ -1414,7 +1416,7 @@ guiTypes = {
 				iconType = {
 					name = "musicvolume_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 126 }
+					position = { x = -3000 y = 126 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}					
@@ -1422,7 +1424,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 131 }
 					name = "musicvolume_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -1439,7 +1441,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y =131}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1451,7 +1453,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1459,7 +1461,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					
 					
@@ -1468,14 +1470,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll						
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}	
 						clicksound = click_scroll						
 					}
@@ -1487,7 +1489,7 @@ guiTypes = {
 				iconType = {
 					name = "ambient_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 166 }
+					position = { x = -3000 y = 166 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -1495,7 +1497,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 171 }
 					name = "ambient_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -1511,7 +1513,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y =171}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1523,7 +1525,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1531,7 +1533,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					
 					
@@ -1540,14 +1542,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll						
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}
 						clicksound = click_scroll												
 					}					
@@ -1556,7 +1558,7 @@ guiTypes = {
 				iconType = {
 					name = "voicevolume_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 206 }
+					position = { x = -3000 y = 206 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -1564,7 +1566,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 211 }
 					name = "voicevolume_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -1580,7 +1582,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y = 211}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1592,7 +1594,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1600,7 +1602,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					
 					
@@ -1609,14 +1611,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}
 						clicksound = click_scroll
 					}
@@ -1634,7 +1636,7 @@ guiTypes = {
 					name = "event_sounds_label"
 					position = { x = 65 y = 250 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SM_EVENT_SOUNDS"
 					maxWidth = 258
@@ -1650,7 +1652,7 @@ guiTypes = {
 					position = { x = 100 y = 280 }
 					quadTextureSprite ="GFX_button_261x34_2"
 					buttonText = "MUSICPLAYER_OPEN_PLAYER"
-					buttonFont = "hoi_18mbs"
+					buttonFont = "AOR_cs_18"
 					clicksound = click_default
 				}
 			}
@@ -1661,13 +1663,13 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "menu_settings_CONTROLS"
-				position = { x= 10 y = 100 }	
+				position = { x = 10 y = 84 }	
 				size = { width=250  height= 500 }
 
 				iconType = {
 					name = "scrollspeed_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 16 }
+					position = { x = -3000 y = 16 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}					
@@ -1675,7 +1677,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 21 }
 					name = "scrollspeed_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 172
 					maxHeight = 18
@@ -1690,7 +1692,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y =21}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1702,7 +1704,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1710,7 +1712,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =22}	
 					
 					
@@ -1719,14 +1721,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll												
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}	
 						clicksound = click_scroll						
 					}
@@ -1736,7 +1738,7 @@ guiTypes = {
 					name = "corner_scrolling_enabled"
 					position = { x = 65 y = 54 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SM_CORNER_SCROLL"
 					maxWidth = 258
@@ -1757,7 +1759,7 @@ guiTypes = {
 				iconType = {
 					name = "zoomspeed_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 84 }
+					position = { x = -3000 y = 84 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -1765,7 +1767,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 89 }
 					name = "zoomspeed_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 172
 					maxHeight = 18
@@ -1781,7 +1783,7 @@ guiTypes = {
 					track= "landslider_TrackButton"
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
-					size = {x =172 y =16 }
+					size = {x =158 y =16 }
 					position = {x= 260 y =89}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
@@ -1793,7 +1795,7 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 					
 						
 					
@@ -1801,7 +1803,7 @@ guiTypes = {
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					
 					
@@ -1810,14 +1812,14 @@ guiTypes = {
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}
 						clicksound = click_scroll						
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}	
 						clicksound = click_scroll						
 					}		
@@ -1830,7 +1832,7 @@ guiTypes = {
 					name = "accessibility_visual_alerts_label"
 					position = { x = 65 y = 124 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_VISUAL_ALERTS"
 					maxWidth = 258
@@ -1854,7 +1856,7 @@ guiTypes = {
 					name = "accessibility_large_fonts_label"
 					position = { x = 65 y = 160 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_CHAT_LARGE_FONTS"
 					maxWidth = 258
@@ -1878,7 +1880,7 @@ guiTypes = {
 					name = "accessibility_tts_label"
 					position = { x = 65 y = 196 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_TTS"
 					maxWidth = 258
@@ -1902,7 +1904,7 @@ guiTypes = {
 					name = "accessibility_stt_label"
 					position = { x = 65 y = 232 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_STT"
 					maxWidth = 258
@@ -1926,7 +1928,7 @@ guiTypes = {
 					name = "accessibility_stt_shortcut_label"
 					position = { x = 65 y = 268 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_USE_STT_SHORTCUT"
 					maxWidth = 258
@@ -1950,7 +1952,7 @@ guiTypes = {
 					name = "accessibility_stt_shortcut_editbox_label"
 					position = { x = 65 y = 304 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_USE_STT_SHORTCUT"
 					maxWidth = 258
@@ -1963,7 +1965,7 @@ guiTypes = {
 
 				iconType = {
 					name = "stt_shortcut_editbox_bg"
-					quadTextureSprite ="GFX_generic_box_96"
+					quadTextureSprite ="GFX_AOR_fw_box96"
 					position = { x = 315 y = 304 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
@@ -1984,7 +1986,7 @@ guiTypes = {
 					name = "accessibility_ingameclock_label"
 					position = { x = 65 y = 336 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SETTINGS_ACCESSIBILITY_IN_GAME_CLOCK"
 					maxWidth = 258
@@ -2010,13 +2012,13 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "menu_settings_VIDEO"
-				position = { x= 10 y = 100 }	
+				position = { x = 10 y = 84 }	
 				size = { width=240 height = 500 }
 				
 				iconType = {
 					name = "mode_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 16 }
+					position = { x = -3000 y = 16 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -2024,7 +2026,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 21 }
 					name = "mode_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2037,7 +2039,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 21 }
 					name = "mode_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2049,23 +2051,23 @@ guiTypes = {
 
 				buttonType = {
 					name = "decrease_mode_button"
-					position = { x = 260 y = 20 }
-					quadTextureSprite ="button_left"	
+					position = { x = 260 y = 22 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"	
 					clicksound = click_checkbox
 				}
 
 
 				buttonType = {
 					name = "increase_mode_button"
-					position = { x = 395 y = 20 }
-					quadTextureSprite ="button_right"	
+					position = { x = 395 y = 22 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"	
 					clicksound = click_checkbox
 				}
 
 				iconType = {
 					name = "resolution_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 50 }
+					position = { x = -3000 y = 50 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
@@ -2073,7 +2075,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 53 }
 					name = "resolution_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2086,7 +2088,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 54 }
 					name = "resolution_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2097,23 +2099,23 @@ guiTypes = {
 
 				buttonType = {
 					name = "decrease_resolution_button"
-					position = { x = 260 y = 54 }
-					quadTextureSprite ="button_left"
+					position = { x = 260 y = 56 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"
 					clicksound = click_checkbox
 				}
 
 
 				buttonType = {
 					name = "increase_resolution_button"
-					position = { x = 395 y = 54 }
-					quadTextureSprite ="button_right"
+					position = { x = 395 y = 56 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"
 					clicksound = click_checkbox
 				}
 
 				iconType = {
 					name = "refreshrate_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 82 }
+					position = { x = -3000 y = 82 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}		
@@ -2121,7 +2123,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 87 }
 					name = "refreshrate_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2134,7 +2136,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 87 }
 					name = "refreshrate_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2146,16 +2148,16 @@ guiTypes = {
 
 				buttonType = {
 					name = "decrease_refreshrate_button"
-					position = { x = 260 y = 86 }
-					quadTextureSprite ="button_left"
+					position = { x = 260 y = 88 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"
 					clicksound = click_checkbox
 				}
 
 
 				buttonType = {
 					name = "increase_refreshrate_button"
-					position = { x = 395 y = 86 }
-					quadTextureSprite ="button_right"
+					position = { x = 395 y = 88 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"
 					clicksound = click_checkbox
 				}
 				
@@ -2163,14 +2165,14 @@ guiTypes = {
 				iconType = {
 					name = "multisample_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 116 }
+					position = { x = -3000 y = 116 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
 				instantTextBoxType={
 					position = {x = 40 y = 121 }
 					name = "multisample_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2182,7 +2184,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 121 }
 					name = "multisample_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2192,14 +2194,14 @@ guiTypes = {
 				}
 				buttonType = {
 					name = "decrease_multisample_button"
-					position = { x = 260 y = 120 }
-					quadTextureSprite ="button_left"
+					position = { x = 260 y = 122 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"
 					clicksound = click_checkbox
 				}
 				buttonType = {
 					name = "increase_multisample_button"
-					position = { x = 395 y = 120 }
-					quadTextureSprite ="button_right"
+					position = { x = 395 y = 122 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"
 					clicksound = click_checkbox
 				}
 				
@@ -2207,14 +2209,14 @@ guiTypes = {
 				iconType = {
 					name = "gamma_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 150 }
+					position = { x = -3000 y = 150 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
 				instantTextBoxType={
 					position = {x = 40 y = 155 }
 					name = "gamma_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2231,7 +2233,7 @@ guiTypes = {
 					leftbutton = "landslider_upButton"
 					rightbutton = "landslider_downButton"
 					size = {x =158 y =16 }
-					position = {x= 260 y =154}
+					position = {x= 260 y =156}
 					priority = 100			
 					borderSize = {x =16 y = 16}	
 					maxValue = 100
@@ -2242,25 +2244,25 @@ guiTypes = {
 					
 					guiButtonType = {
 						name = "landslider_SliderButton"	
-						quadTextureSprite = "yearslider_slider2"
+						quadTextureSprite = "GFX_AOR_fw_knob"
 						position = { x=0 y =3}
 					}
 					guiButtonType = {
 						name = "landslider_TrackButton"
-						quadTextureSprite = "yearslider_background"
+						quadTextureSprite = "GFX_AOR_fw_slot"
 						position = { x=0 y =20}	
 					}	
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_upButton"
-						quadTextureSprite = "yearslider_leftbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_l"
 						position = { x=0 y =0}	
 						clicksound = click_scroll						
 					}
 					guiButtonType = {
 						# parent = "landslider_SliderButton"
 						name = "landslider_downButton"
-						quadTextureSprite = "yearslider_rightbutton"
+						quadTextureSprite = "GFX_AOR_fw_arrow_r"
 						position = { x=0 y =120}	
 						clicksound = click_scroll						
 					}
@@ -2270,14 +2272,14 @@ guiTypes = {
 				iconType = {
 					name = "tex_quality_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 184 }
+					position = { x = -3000 y = 184 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
 				instantTextBoxType={
 					position = {x = 40 y = 189 }
 					name = "tex_quality_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2289,7 +2291,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 189 }
 					name = "tex_quality_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2299,14 +2301,14 @@ guiTypes = {
 				}
 				buttonType = {
 					name = "decrease_tex_quality_button"
-					position = { x = 260 y = 188 }
-					quadTextureSprite ="button_left"
+					position = { x = 260 y = 190 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"
 					clicksound = click_checkbox
 				}
 				buttonType = {
 					name = "increase_tex_quality_button"
-					position = { x = 395 y = 188 }
-					quadTextureSprite ="button_right"
+					position = { x = 395 y = 190 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"
 					clicksound = click_checkbox
 				}
 
@@ -2315,14 +2317,14 @@ guiTypes = {
 				iconType = {
 					name = "ui_scaling_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 218 }
+					position = { x = -3000 y = 218 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}
 				instantTextBoxType={
 					position = {x = 40 y = 223 }
 					name = "ui_scaling_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2334,7 +2336,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 223 }
 					name = "ui_scaling_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2344,14 +2346,14 @@ guiTypes = {
 				}
 				buttonType = {
 					name = "decrease_ui_scaling_button"
-					position = { x = 260 y = 222 }
-					quadTextureSprite ="button_left"
+					position = { x = 260 y = 224 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"
 					clicksound = click_checkbox
 				}
 				buttonType = {
 					name = "increase_ui_scaling_button"
-					position = { x = 395 y = 222 }
-					quadTextureSprite ="button_right"
+					position = { x = 395 y = 224 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"
 					clicksound = click_checkbox
 				}				
 
@@ -2365,9 +2367,9 @@ guiTypes = {
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 340 y = 253 }
+					position = { x = 340 y = 253 }
 					name = "shadows_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 70
 					maxHeight = 18
@@ -2386,9 +2388,9 @@ guiTypes = {
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 200 y = 253 }
+					position = { x = 200 y = 253 }
 					name = "trees_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 70
 					maxHeight = 18
@@ -2407,9 +2409,9 @@ guiTypes = {
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 60 y = 253 }
+					position = { x = 60 y = 253 }
 					name = "vsync_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2421,16 +2423,16 @@ guiTypes = {
 				# WEATHER FX
 				checkboxType = {
 					name = "weather_checkbox"
-					position = { x = 160 y = 278 }
+					position = { x = 160 y = 280 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 200 y = 283 }
+					position = { x = 200 y = 285 }
 					name = "weather_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2442,16 +2444,16 @@ guiTypes = {
 				# WATER REFLECTIONS
 				checkboxType = {
 					name = "water_refl_checkbox"
-					position = { x = 160 y = 308 }
+					position = { x = 160 y = 312 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 200 y = 313 }
+					position = { x = 200 y = 317 }
 					name = "water_refl_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2463,16 +2465,16 @@ guiTypes = {
 				# CITY BUILDINGS
 				checkboxType = {
 					name = "cities_checkbox"
-					position = { x = 20 y = 308 }
+					position = { x = 20 y = 312 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 60 y = 313 }
+					position = { x = 60 y = 317 }
 					name = "cities_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2484,16 +2486,16 @@ guiTypes = {
 				# 3D UNITS
 				checkboxType = {
 					name = "units_checkbox"
-					position = { x = 300 y = 308 }
+					position = { x = 300 y = 312 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 340 y = 313 }
+					position = { x = 340 y = 317 }
 					name = "units_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2505,16 +2507,16 @@ guiTypes = {
 				# 3D BUILDINGS
 				checkboxType = {
 					name = "buildings_checkbox"
-					position = { x = 300 y = 278 }
+					position = { x = 300 y = 280 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 340 y = 283 }
+					position = { x = 340 y = 285 }
 					name = "buildings_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2526,16 +2528,16 @@ guiTypes = {
 				# RIVERS
 				checkboxType = {
 					name = "rivers_checkbox"
-					position = { x = 20 y = 278 }
+					position = { x = 20 y = 280 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 60 y = 283 }
+					position = { x = 60 y = 285 }
 					name = "rivers_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 130
 					maxHeight = 18
@@ -2547,16 +2549,16 @@ guiTypes = {
 				# HIGH QUALITY PIX SHADERS
 				checkboxType = {
 					name = "hq_shaders_checkbox"
-					position = { x = 20 y = 338 }
+					position = { x = 20 y = 344 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 60 y = 343 }
+					position = { x = 60 y = 349 }
 					name = "hq_shaders_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 175
 					maxHeight = 18
@@ -2569,16 +2571,16 @@ guiTypes = {
 				# FULL MAP RESOLUTION
 				checkboxType = {
 					name = "full_map_res_checkbox"
-					position = { x = 233 y = 338 }
+					position = { x = 233 y = 344 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					buttonText = ""
 					buttonFont = "Main_14_black"
 					clicksound = click_checkbox
 				}
 				instantTextBoxType={
-					position = {x = 273 y = 343 }
+					position = { x = 273 y = 349 }
 					name = "full_map_res_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 175
 					maxHeight = 18
@@ -2593,13 +2595,13 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "menu_settings_GAME"
-				position = { x= 10 y = 100 }	
+				position = { x = 10 y = 84 }	
 				size = { width=240 height = 500 }
 
 				iconType = {
 					name = "autosave_bg"
 					quadTextureSprite ="GFX_AOR_row417"
-					position = { x = 21 y = 16 }
+					position = { x = -3000 y = 16 }
 					Orientation = "UPPER_LEFT"
 					alwaystransparent = yes
 				}				
@@ -2607,7 +2609,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 40 y = 21 }
 					name = "autosave_label"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 210
 					maxHeight = 18
@@ -2620,7 +2622,7 @@ guiTypes = {
 				instantTextBoxType={
 					position = {x = 278 y = 21 }
 					name = "autosave_value"
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}	
 					maxWidth = 120
 					maxHeight = 18
@@ -2632,27 +2634,27 @@ guiTypes = {
 
 				buttonType = {
 					name = "decrease_autosave_button"
-					position = { x = 260 y = 20 }
-					quadTextureSprite ="button_left"
+					position = { x = 260 y = 22 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_l"
 					clicksound = click_scroll
 				}
 
 
 				buttonType = {
 					name = "increase_autosave_button"
-					position = { x = 395 y = 20 }
-					quadTextureSprite ="button_right"
+					position = { x = 395 y = 22 }
+					quadTextureSprite ="GFX_AOR_fw_arrow_r"
 					clicksound = click_scroll
 				}
 
 				instantTextBoxType = {
 					name = "autosave_tocloud_title"
-					position = { x = 74 y = 55 }
+					position = { x = 54 y = 62 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "AUTOSAVE_TOCLOUD"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2660,7 +2662,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "autosave_tocloud"
-					position = { x = 30 y = 50}
+					position = { x = 20 y = 58 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2668,12 +2670,12 @@ guiTypes = {
 				
 				instantTextBoxType = {
 					name = "allow_hotjoin_title"
-					position = { x = 274 y = 54 }
+					position = { x = 266 y = 62 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "FE_HOTJOIN_LABEL"
-					maxWidth = 300
+					maxWidth = 196
 					maxHeight = 20
 					format = left
 					vertical_alignment = center						
@@ -2681,7 +2683,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "allow_hotjoin"
-					position = { x = 230 y = 50}
+					position = { x = 232 y = 58 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2690,12 +2692,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "career_cloud_title"
-					position = { x = 74 y = 88 }
+					position = { x = 54 y = 96 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "SAVE_CAREER_TO_CLOUD"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2703,7 +2705,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "career_cloud_active"
-					position = { x = 30 y = 86 }
+					position = { x = 20 y = 92 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2711,12 +2713,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "allow_coop_title"
-					position = { x = 74 y = 125 }
+					position = { x = 54 y = 130 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "FE_COOP_LABEL"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2725,7 +2727,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "allow_coop"
-					position = { x = 30 y = 120}
+					position = { x = 20 y = 126 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2733,12 +2735,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "nato_counters_title"
-					position = { x = 274 y = 88 }
+					position = { x = 266 y = 96 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "NATO_COUNTERS"
-					maxWidth = 300
+					maxWidth = 196
 					maxHeight = 20						
 					format = left
 					vertical_alignment = center	
@@ -2746,7 +2748,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "nato_counters_active"
-					position = { x = 230 y = 86 }
+					position = { x = 232 y = 92 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2754,10 +2756,10 @@ guiTypes = {
 				
 				instantTextBoxType = {
 					name = "color_after_overlord_title"
-					position = { x = 274 y = 125 }
-					font = "hoi_18mbs"
+					position = { x = 266 y = 130 }
+					font = "AOR_cs_18"
 					text = "COLOR_AFTER_OVERLORD"
-					maxWidth = 150
+					maxWidth = 196
 					maxHeight = 20						
 					format = left
 					vertical_alignment = center	
@@ -2765,7 +2767,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "color_after_overlord"
-					position = { x = 230 y = 120 }
+					position = { x = 232 y = 126 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2773,10 +2775,10 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "wasd_camera_title"
-					position = { x = 274 y = 161 }
-					font = "hoi_18mbs"
+					position = { x = 266 y = 164 }
+					font = "AOR_cs_18"
 					text = "WASD_CAMERA"
-					maxWidth = 300
+					maxWidth = 196
 					maxHeight = 20
 					format = left
 					vertical_alignment = center
@@ -2785,7 +2787,7 @@ guiTypes = {
 
 				checkboxType = {
 					name = "wasd_camera_active"
-					position = { x = 230 y = 156 }
+					position = { x = 232 y = 160 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2793,12 +2795,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "pause_on_popup_title"
-					position = { x = 74 y = 199 }
+					position = { x = 54 y = 198 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "PAUSE_ON_POPUPS"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2807,7 +2809,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "pause_on_popup_active"
-					position = { x = 30 y = 194 }
+					position = { x = 20 y = 194 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2815,12 +2817,12 @@ guiTypes = {
 				
 				instantTextBoxType = {
 					name = "always_show_regions_title"
-					position = { x = 74 y = 310 }
+					position = { x = 54 y = 300 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "ALWAYS_SHOW_REGIONS"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2829,7 +2831,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "always_show_regions"
-					position = { x = 30 y = 305 }
+					position = { x = 20 y = 296 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2837,12 +2839,12 @@ guiTypes = {
 				
 				instantTextBoxType = {
 					name = "enable_telemetry_title"
-					position = { x = 74 y = 347 }
+					position = { x = 54 y = 334 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y = 0}
 					text = "ENABLE_TELEMETRY"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2851,7 +2853,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "enable_telemetry"
-					position = { x = 30 y = 342 }
+					position = { x = 20 y = 330 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2859,12 +2861,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "lock_map_tooltip_title"
-					position = { x = 74 y = 161 }
+					position = { x = 54 y = 164 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "LOCK_MAP_TOOLTIP"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2873,7 +2875,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "lock_map_tooltip"
-					position = { x = 30 y = 156 }
+					position = { x = 20 y = 160 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2884,7 +2886,7 @@ guiTypes = {
 				#	name = "hints_active_title"
 				#	position = { x = 274 y = 69 }
 				#	textureFile = ""
-				#	font = "hoi_18mbs"
+				#	font = "AOR_cs_18"
 				#	borderSize = {x = 0 y =0}
 				#	text = "HINTS_ACTIVE"
 				#	maxWidth = 152
@@ -2903,12 +2905,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "external_browser_title"
-					position = { x = 74 y = 236 }
+					position = { x = 54 y = 232 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "EXTERNAL_BROWSER"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2916,7 +2918,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "external_browser_active"
-					position = { x = 30 y = 231 }
+					position = { x = 20 y = 228 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2924,12 +2926,12 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "home_wiki_title"
-					position = { x = 74 y = 273 }
+					position = { x = 54 y = 266 }
 					textureFile = ""
-					font = "hoi_18mbs"
+					font = "AOR_cs_18"
 					borderSize = {x = 0 y =0}
 					text = "HOME_WIKI"
-					maxWidth = 138
+					maxWidth = 176
 					maxHeight = 20
 					format = left
 					vertical_alignment = center	
@@ -2937,7 +2939,7 @@ guiTypes = {
 				
 				checkboxType = {
 					name = "home_wiki_active"
-					position = { x = 30 y = 268 }
+					position = { x = 20 y = 262 }
 					quadTextureSprite ="GFX_generic_checkbox"
 					Orientation = "UPPER_LEFT"
 					clicksound = click_checkbox
@@ -2949,7 +2951,7 @@ guiTypes = {
 					position = { x = 324 y = 470 }
 					quadTextureSprite ="GFX_button_123x34"
 					buttonText = "SM_APPLY"
-					buttonFont = "hoi_18mbs"
+					buttonFont = "AOR_cs_18"
 					clicksound = click_default
 				}
 
@@ -2959,7 +2961,7 @@ guiTypes = {
 				position = { x = 34 y = 470 }
 				quadTextureSprite ="GFX_button_123x34"	
 				buttonText = "BACK"
-				buttonFont = "hoi_18mbs"
+				buttonFont = "AOR_cs_18"
 				clicksound = click_close
 				shortcut = "ESCAPE"
 			}

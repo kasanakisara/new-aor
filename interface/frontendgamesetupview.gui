@@ -10,64 +10,68 @@ guiTypes = {
 	### bookmark entry
 	containerWindowType = {
 		name = "bookmark_entry"
-		position = { x= 13 y = 27 }
-		size = { width=232 height=211}
+		position = { x = 0 y = 0 }
+		size = { width = 520 height = 200 }
 		clipping = no
 		fade_time = 500
 		fade_type = linear
 
-		### AOR FIX: the engine looks this element up by name (containerwindow.cpp:1951)
-		### and warns when it is absent. Keep it, parked off screen, so it stays invisible.
+		### AOR FIX: the engine looks this element up by name. Parked off screen.
 		background = {
 			name = "background"
 			quadTextureSprite = "GFX_bookmark_entry_bg"
 			position = { x = 6000 y = 6000 }
 			clicksound = click_checkbox
 		}
- 
+
 		iconType = {
 			name = "icon"
-			spriteType = "GFX_select_date_1936"
-			position = { x = -142  y = 3 }
+			spriteType = "GFX_tiled_window_transparent"
+			position = { x = 0 y = 0 }
 			alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
 			name = "date"
-			position = { x = 22 y = 1470 }
-			font = "hoi_18b"
-			borderSize = {x = 0 y = 10}
+			position = { x = 340 y = 218 }
+			font = "AOR_cs_18"
+			borderSize = { x = 0 y = 0 }
 			text = "FE_BOOKMARK_DATE"
-			maxWidth = 185
+			maxWidth = 180
 			maxHeight = 20
 			fixedsize = yes
-			format = centre
+			format = right
+			alwaystransparent = yes
 		}
 	}
 
+	### 这个模板和政治、外交界面的民族精神共用，必须保持 60x68、能被鼠标悬浮。
+	### 海报的位置由下面选国界面自己的 ideas_grid 偏移，不要改这里的尺寸
 	containerWindowType = {
 		name = "spirit_idea_entry"
-		size = { width=60 height=68 }
+		size = { width = 60 height = 68 }
 		clipping = no
-		
+
 		iconType = {
 			name = "icon"
-			quadTextureSprite ="GFX_idea_unknown"
+			quadTextureSprite = "GFX_idea_unknown"
 			orientation = "CENTER"
 			centerPosition = yes
 		}
 	}
 
+	### 这个模板和政治、外交界面的民族精神共用，必须保持 60x68、能被鼠标悬浮。
+	### 海报的位置由下面选国界面自己的 ideas_grid 偏移，不要改这里的尺寸
 	containerWindowType = {
 		name = "spirit_idea_entry_small"
-		size = { width=60 height=68 }
+		size = { width = 60 height = 68 }
 		clipping = no
-		
+
 		iconType = {
 			name = "icon"
-			quadTextureSprite ="GFX_idea_unknown"
+			quadTextureSprite = "GFX_idea_unknown"
 			orientation = "CENTER"
-			centerposition = yes
+			centerPosition = yes
 		}
 	}
 
@@ -134,30 +138,28 @@ guiTypes = {
 
 		buttonType = {
 			name = "country_leader"
-			quadTextureSprite ="GFX_leader_unknown"
-			position = { x = 17 y = 6000 }
-			scale=0.75
+			quadTextureSprite = "GFX_leader_unknown"
+			position = { x = 10 y = 8 }
 			clicksound = click_checkbox
 		}
 
 		iconType = {
 			name = "country_flag"
-			quadTextureSprite ="GFX_flag_large"
-			position = { x = 16 y = 6015 }
+			quadTextureSprite = "GFX_AOR_cs_flag"
+			position = { x = 47 y = 265 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
+		### 金边框、国名托和影子都在这张图里，压在人像和国旗上面
 		buttonType = {
 			name = "country"
-			quadTextureSprite = "GFX_country_selection_entry"
-			position = { x=-170 y =-50 }
+			quadTextureSprite = "GFX_AOR_cs_major"
+			position = { x = 0 y = 0 }
 			clicksound = click_checkbox
-			scale = 1
 		}
 
-		### AOR FIX: the engine looks up "new_content" in this entry; keep the element,
-		### parked off screen so the entry stays invisible as designed.
+		### AOR FIX: the engine looks up "new_content" in this entry; parked off screen.
 		iconType = {
 			name = "new_content"
 			position = { x = 110 y = 6000 }
@@ -167,12 +169,14 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "country_name"
-			position = { x = -58 y = 6100 }
-			font = "hoi_24header"
-			borderSize = {x = 0 y = 0}
-			maxWidth = 260
-			maxHeight = 20
+			position = { x = 8 y = 222 }
+			font = "AOR_cs_18"
+			borderSize = { x = 0 y = 0 }
+			maxWidth = 160
+			maxHeight = 42
 			fixedsize = yes
+			vertical_alignment = center
+			alwaystransparent = yes
 			format = center
 			Orientation = "UPPER_LEFT"
 		}
@@ -182,26 +186,25 @@ guiTypes = {
 	containerWindowType = {
 		name = "country_entry_medium"
 
-
 		iconType = {
 			name = "country_flag"
-			quadTextureSprite ="GFX_flag_small2"
-			position = { x = -311 y = -172 }
-			Orientation = "CENTER"
+			quadTextureSprite = "GFX_AOR_cs_flag"
+			position = { x = 3 y = 6 }
+			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
 		buttonType = {
 			name = "country"
-			quadTextureSprite = "GFX_mini_country_selector"
-			position = { x=-320 y =-180 }
+			quadTextureSprite = "GFX_AOR_cs_minor"
+			position = { x = 0 y = 0 }
 			clicksound = click_checkbox
 		}
 
 		### AOR FIX: required "new_content" element, parked off screen.
 		iconType = {
 			name = "new_content"
-			position = { x = 100 y = 6000 }
+			position = { x = 42 y = 6000 }
 			spriteType = "GFX_unplayed_content_notification"
 			alwaystransparent = yes
 		}
@@ -213,16 +216,16 @@ guiTypes = {
 
 		iconType = {
 			name = "country_flag"
-			quadTextureSprite ="GFX_flag_small2"
-			position = { x = 9 y = 8 }
+			quadTextureSprite = "GFX_AOR_cs_flag"
+			position = { x = 3 y = 6 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
 		buttonType = {
 			name = "country"
-			quadTextureSprite = "GFX_mini_country_selector"
-			position = { x=0 y =0 }
+			quadTextureSprite = "GFX_AOR_cs_minor"
+			position = { x = 0 y = 0 }
 			clicksound = click_checkbox
 		}
 
@@ -258,32 +261,50 @@ guiTypes = {
 	### LOAD GAME
 	containerWindowType = {
 		name ="gamesetup_load"
-		position = { x = -350 y = -150 }
-		show_position = { x = 0 y = -150 }
+			clipping = no
+		position = { x = 0 y = 1200 }
+		show_position = { x = 0 y = 0 }
 		animation_type = decelerated
-		animation_time = 1000
-		size = { width = 420 height = 500}
-		Orientation = lower_left
-		origo = lower_left
+		animation_time = 300
+		size = { width = 370 height = 500 }
+		Orientation = center
+		origo = center
+		background = { name = "Background" quadTextureSprite = "GFX_AOR_window" }
+
 
 		iconType = {
 			name ="menu"
 			spriteType = "GFX_load_save_top_screen"
-			position = { x= 0 y = 60 }
+			position = { x = -3000 y = 60 }
 			Orientation = "UPPER_LEFT"
 		}
 
 		iconType = {
 			name ="menu_bottom"
 			spriteType = "GFX_load_save_bottom_screen"
-			position = { x= 0 y = 446 }
+			position = { x = -3000 y = 446 }
 			Orientation = "UPPER_LEFT"
 		}
 
+		iconType = {
+			name = "aor_title_load"
+			spriteType = "GFX_AOR_fw_title_196"
+			position = { x = -20 y = -20 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "aor_load_title"
+			position = { x = 14 y = -4 }
+			font = "hoi_24header"
+			text = "MENU_BAR_LOAD"
+			maxWidth = 136
+			maxHeight = 34
+			format = left
+		}
 		instantTextBoxType = {
 			name = "saves_dirs"
 			position = { x = 10 y = 375 }
-			font = "hoi_20bs"
+			font = "AOR_cs_18"
 			borderSize = {x = 0 y = 4}
 			maxWidth = 120
 			maxHeight = 16
@@ -294,7 +315,7 @@ guiTypes = {
 
 		checkboxType = {
 			name = "localgames_tab"
-			position = { x = 30  y = 84 }
+			position = { x = 50 y = 46 }
 			quadTextureSprite ="GFX_save_load_file_btn"
 			Orientation = "UPPER_LEFT"
 			clicksound = click_checkbox
@@ -302,7 +323,7 @@ guiTypes = {
 
 		checkboxType = {
 			name = "remotegames_tab"
-			position = { x = 180 y = 84 }
+			position = { x = 196 y = 46 }
 			quadTextureSprite ="GFX_save_load_file_btn"
 			Orientation = "UPPER_LEFT"
 			clicksound = click_checkbox
@@ -310,8 +331,8 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "localgames_label"
-			position = { x = 40 y = 91 }
-			font = "hoi_18mbs"
+			position = { x = 61 y = 53 }
+			font = "AOR_cs_18"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_LOCALGAMES"
 			maxWidth = 100
@@ -324,8 +345,8 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "cloudgames_label"
-			position = { x = 190 y = 91 }
-			font = "hoi_18mbs"
+			position = { x = 207 y = 53 }
+			font = "AOR_cs_18"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_CLOUDGAMES"
 			maxWidth = 100
@@ -338,15 +359,15 @@ guiTypes = {
 
 		containerWindowType = {
 			name ="games"
-			position = { x = -1 y = 126 }
-			size = { width = 350 height = 415}
+			position = { x = 8 y = 92 }
+			size = { width = 354 height = 394 }
 			verticalScrollbar = "right_vertical_slider"
 			scroll_wheel_factor = 55
 			smooth_scrolling = yes
 
 			background = {
 				name = "Background"
-				quadTextureSprite ="GFX_no_frame_special_bg"
+				quadTextureSprite ="GFX_tiled_window_transparent"
 			}
 
 			gridBoxType = {
@@ -362,21 +383,29 @@ guiTypes = {
 
 	containerWindowType = {
 		name ="gamesetup_ironman_save"
+			clipping = no
 		position = { x=-210 y =-250 }
 		size = { width = 420 height = 500}
 		Orientation = center
+		containerWindowType = {
+			name = "aor_ironman_bg"
+			position = { x = 62 y = 56 }
+			size = { width = 376 height = 514 }
+			background = { name = "Background" quadTextureSprite = "GFX_AOR_window" }
+		}
+
 
 		iconType={
 			name ="menu"
 			spriteType = "GFX_load_save_top_screen"
-			position = { x= 76 y = 60 }
+			position = { x = -3000 y = 60 }
 			Orientation = "UPPER_LEFT"
 		}
 
 		iconType={
 			name ="menu_bottom"
 			spriteType = "GFX_load_save_bottom_screen"
-			position = { x= 76 y = 466 }
+			position = { x = -3000 y = 466 }
 			Orientation = "UPPER_LEFT"
 		}
 
@@ -384,7 +413,7 @@ guiTypes = {
 			name = "saves_dirs"
 			position = { x = 10 y = 375 }
 			textureFile = ""
-			font = "hoi_20bs"
+			font = "AOR_cs_18"
 			borderSize = {x = 0 y = 4}
 			text = ""
 			maxWidth = 120
@@ -395,11 +424,11 @@ guiTypes = {
 		}
 
 		instantTextBoxType={
-			position = { x = 275 y = 379 }
+			position = { x = 90 y = 440 }
 			name = "disk_quota"
-			font = "hoi_20bs"
+			font = "AOR_cs_18"
 			borderSize = { x = 8 y = 0 }
-			maxWidth = 188
+			maxWidth = 320
 			maxHeight = 18
 			text = "MENU_BAR_DISK_QUOTA"
 			orientation = "UPPER_LEFT"
@@ -414,7 +443,7 @@ guiTypes = {
 
 			background = {
 				name = "Background"
-				quadTextureSprite ="GFX_no_frame_special_bg"
+				quadTextureSprite ="GFX_tiled_window_transparent"
 			}
 		}
 
@@ -427,7 +456,7 @@ guiTypes = {
 
 			background = {
 				name = "Background"
-				quadTextureSprite ="GFX_no_frame_special_bg"
+				quadTextureSprite ="GFX_tiled_window_transparent"
 			}
 
 			gridBoxType = {
@@ -458,7 +487,7 @@ guiTypes = {
 			name = "localgames_label"
 			position = { x = 115 y = 131 }
 			textureFile = ""
-			font = "hoi_20bs"
+			font = "AOR_cs_18"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_LOCALGAMES"
 			maxWidth = 100
@@ -473,7 +502,7 @@ guiTypes = {
 			name = "cloudgames_label"
 			position = { x = 269 y = 131 }
 			textureFile = ""
-			font = "hoi_20bs"
+			font = "AOR_cs_18"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_CLOUDGAMES"
 			maxWidth = 100
@@ -484,31 +513,37 @@ guiTypes = {
 			format = centre
 		}
 
+		iconType = {
+			name = "aor_title_gamesetup_ironman_save"
+			spriteType = "GFX_AOR_fw_title_300"
+			position = { x = 42 y = 36 }
+			alwaystransparent = yes
+		}
 				instantTextBoxType = {
 			name = "menu_label"
-			position = { x = 145 y = 85 }
+			position = { x = 76 y = 52 }
 			textureFile = ""
-			font = "hoi_20bs"
+			font = "hoi_24header"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_IRONMAN_SAVE"
-			maxWidth = 200
-			maxHeight = 20
+			maxWidth = 240
+			maxHeight = 34
 			fixedsize = yes
 
 			Orientation = "UPPER_LEFT"
-			format = centre
+			format = left
 		}
 
 		iconType = {
 			name = "ironman_icon"
 			spriteType = "GFX_ironman_icon"
-			position = { x = 120 y = 80 }
+			position = { x = 392 y = 68 }
 		}
 
 		instantTextBoxType={
-			position = {x = 145 y = 470 }
+			position = { x = 156 y = 464 }
 			name = "filename_label"
-			font = "hoi_16mbs"
+			font = "AOR_cs_18"
 			borderSize = {x = 8 y = 0}
 			maxWidth = 188
 			maxHeight = 18
@@ -517,10 +552,16 @@ guiTypes = {
 			format = centre
 		}
 
+		iconType = {
+			name = "aor_in_game_name"
+			spriteType = "GFX_AOR_fw_in262"
+			position = { x = 119 y = 488 }
+			alwaystransparent = yes
+		}
 		editBoxType = {
-			position = { x = 115 y = 485 }
+			position = { x = 123 y = 489 }
 			name = "game_name"
-			font = "hoi_16mbs"
+			font = "AOR_cs_18"
 			borderSize = { x = 4 y = 8  }
 			size = { x=262 y=42 }
 			text = ""
@@ -529,10 +570,10 @@ guiTypes = {
 
 		buttonType = {
 			name = "back_button"
-			position = { x = 100 y = 523 }
+			position = { x = 94 y = 523 }
 			quadTextureSprite ="GFX_button_148x34"
 			buttonText = "BACK"
-			buttonFont = "hoi_20b"
+			buttonFont = "AOR_cs_18"
 			Orientation = "UPPER_LEFT"
 			clicksound = click_close
 			oversound = ui_menu_over
@@ -541,10 +582,10 @@ guiTypes = {
 
 		buttonType = {
 			name = "start_button"
-			position = { x = 245 y = 523 }
+			position = { x = 258 y = 523 }
 			quadTextureSprite ="GFX_button_148x34"
 			buttonText = "MENU_BAR_SAVE_PLAY"
-			buttonFont = "hoi_20b"
+			buttonFont = "AOR_cs_18"
 			Orientation = "UPPER_LEFT"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -552,40 +593,43 @@ guiTypes = {
 	}
 
 	containerWindowType = {
-		name ="gamesetup_scenario_window"
-		size = { width = 579 height = 512 }
+		name = "gamesetup_scenario_window"
+		size = { width = 670 height = 750 }
+		position = { x = 355 y = 0 }
 		clipping = no
-		orientation = center
+		orientation = center_left
 		origo = center
-		moveable = yes
-
-		instantTextBoxType = {
-			name = "title"
-			position = { x = 120 y = 23 }
-			textureFile = ""
-			font = "hoi_18b"
-			borderSize = {x = 5 y = 20}
-			text = "FE_SELECT_SCENARIO"
-			maxWidth = 340
-			maxHeight = 30
-			format = center
-		}
+		moveable = no
 
 		background = {
 			name = "single_player_date_bg"
-			quadTextureSprite ="GFX_select_date_bg"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 82 y = 62 }
+			font = "hoi_30header"
+			borderSize = { x = 0 y = 0 }
+			text = "FE_SELECT_SCENARIO"
+			maxWidth = 400
+			maxHeight = 34
+			format = left
 		}
 
 		containerWindowType = {
-			name ="bookmarks"
-			position = { x = 165 y = 55 }
-			size = { width = -10 height = 120}
+			name = "bookmarks"
+			position = { x = 75 y = 111 }
+			size = { width = 520 height = 250 }
+			clipping = yes
 
+			### 只露出第一个剧本。目前只有一个剧本，引擎会跳过这个窗口
 			gridboxType = {
-				name ="bookmarks_grid"
+				name = "bookmarks_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 100%% height = 100%% }
-				slotsize = { width = 260 height = 0 }
+				size = { width = 520 height = 250 }
+				slotsize = { width = 520 height = 250 }
 				add_horizontal = yes
 				max_slots_vertical = 1
 				max_slots_horizontal = 1
@@ -595,42 +639,42 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "history_title"
-			position = { x = 108 y = 277 }
-			font = "hoi_20b"
-			borderSize = {x = 15 y = 4}
+			position = { x = 82 y = 325 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
 			text = "BM_HISTORY_TITLE"
-			maxWidth = 340
-			maxHeight = 30
-			format = centre
+			maxWidth = 100
+			maxHeight = 26
+			format = center
 		}
 
 		instantTextBoxType = {
 			name = "bookmark_title"
-			position = { x = 25 y = 305 }
-			font = "hoi4_typewriter22"
-			borderSize = {x = 0 y = 10}
-			maxWidth = 340
-			maxHeight = 30
-			format = left
+			position = { x = 75 y = 190 }
+			font = "AOR_fe_menu"
+			borderSize = { x = 0 y = 0 }
+			maxWidth = 520
+			maxHeight = 48
+			format = center
+			alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
 			name = "bookmark_desc"
-			position = { x = 25 y = 315 }
-			font = "AOR_desc_songti_hei"
-			borderSize = {x = 0 y = 30}
-			maxWidth = 540
-			maxHeight = 30
+			position = { x = 86 y = 376 }
+			font = "AOR_cs_18"
+			borderSize = { x = 0 y = 0 }
+			maxWidth = 498
+			maxHeight = 220
 			format = left
 		}
 
 		ButtonType = {
 			name = "back_button"
-			position = { x = 32 y = -57 }
-			quadTextureSprite ="GFX_button_221x34"
+			position = { x = 86 y = 630 }
+			quadTextureSprite = "GFX_button_221x34"
 			buttonText = "BACK"
 			buttonFont = "hoi_18mbs"
-			Orientation = "LOWER_LEFT"
 			clicksound = click_close
 			oversound = ui_menu_over
 			shortcut = "ESCAPE"
@@ -638,11 +682,10 @@ guiTypes = {
 
 		ButtonType = {
 			name = "select_button"
-			position = { x = -252 y = -57 }
-			quadTextureSprite ="GFX_button_221x34"
+			position = { x = 363 y = 630 }
+			quadTextureSprite = "GFX_button_221x34"
 			buttonText = "FE_SELECT_SCENARIO"
 			buttonFont = "hoi_18mbs"
-			Orientation = "LOWER_RIGHT"
 			clicksound = click_ok
 			oversound = ui_menu_over
 			shortcut = "RETURN"
@@ -650,73 +693,75 @@ guiTypes = {
 	}
 
 	containerWindowType = {
-		name ="gamesetup_interesting_countries_window"
-		size = { width=1920 height=1080 }
+		name = "gamesetup_interesting_countries_window"
+		### 设计稿和出图脚本在桌面 AOR资料/AOR_开始界面_概念方案/安装_选择国家。坐标 = 底图 cs_window.dds 的像素
+		position = { x = 0 y = 11 }
+		size = { width = 1404 height = 930 }
 		Orientation = center
 		origo = center
 		clipping = no
 		moveable = no
 
-		instantTextBoxType = {
-			name = "title"
-			position = { x = 435 y = 6000 }
-			textureFile = ""
-			font = "hoi_24header"
-			borderSize = {x = 0 y = 0}
-			text = "FE_SELECT_COUNTRY"
-			maxWidth = 340
-			maxHeight = 30
-			format = centre
-		}
-
 		background = {
 			name = "single_player_country_bg"
-			quadTextureSprite ="GFX_country_selection_bg"
+			quadTextureSprite = "GFX_AOR_cs_window"
+			alwaystransparent = yes
 		}
+
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 82 y = 44 }
+			font = "hoi_30header"
+			borderSize = { x = 0 y = 0 }
+			text = "FE_SELECT_COUNTRY"
+			maxWidth = 300
+			maxHeight = 34
+			format = left
+		}
+
+		### 只有一个剧本，这个返回键会被引擎立刻送回本窗口，所以和 KR 一样停用、不绑 ESC；
+		### ESC 交给外层 frontendgamesetupview 的 back_button（返回主菜单）
 		ButtonType = {
 			name = "back_button"
-			position = { x = 590 y = -254 }
-			quadTextureSprite ="GFX_button_148x34"
+			position = { x = 100000 y = 100000 }
+			quadTextureSprite = "GFX_button_148x34"
 			buttonText = "BACK"
 			buttonFont = "hoi_18mbs"
-			Orientation = "CENTER_DOWN"
 			clicksound = click_close
 			oversound = ui_menu_over
-			shortcut = "ESCAPE"
+			hide = yes
 		}
 
 		ButtonType = {
 			name = "select_button"
-			position = { x = 590 y = -60 }
-			quadTextureSprite ="GFX_button_148x34"
+			position = { x = 1048 y = 794 }
+			quadTextureSprite = "GFX_AOR_fe_btn260"
 			buttonText = "FE_SELECT_COUNTRY"
-			buttonFont = "hoi_18mbs"
-			Orientation = "CENTER_DOWN"
+			buttonFont = "hoi_24header"
 			clicksound = click_default
 			oversound = ui_menu_over
 			shortcut = "RETURN"
 		}
 
+		### 八格，4 x 2：俄 英 中 美 / 德 法 日 更多国家，顺序跟剧本文件
 		containerWindowType = {
-			name ="countries"
-			position = { x = 687 y = 80 }
-			size = { width = 100% height = 100% }
+			name = "countries"
+			position = { x = 90 y = 114 }
+			size = { width = 708 height = 648 }
+			clipping = yes
 
 			gridboxType = {
-				name ="countries_grid"
+				name = "countries_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 100% height = 100% }
-				slotsize = { width = 670 height = 200 }
-				add_horizontal = no
-				max_slots_horizontal = 2
-				max_slots_vertical = 4
+				size = { width = 708 height = 648 }
+				slotsize = { width = 177 height = 324 }
+				add_horizontal = yes
+				max_slots_horizontal = 4
+				max_slots_vertical = 2
 				format = "UPPER_LEFT"
 			}
-
 		}
 
-		### AOR FIX: required by the 1.19.3 frontend ("filters" lookup). Parked off screen
-		### to keep this custom layout filter-free; move it on screen to use the filter row.
 		OverlappingElementsBoxType = {
 			name = "filters"
 			position = { x = 22 y = 7000 }
@@ -725,210 +770,237 @@ guiTypes = {
 			spacing = 14.0
 		}
 
+		### 第八格“更多国家”没有国旗，把空旗位盖成窗口底色
+		iconType = {
+			name = "aor_other_flag_cover"
+			position = { x = 621 y = 703 }
+			spriteType = "GFX_AOR_cs_noflag"
+			alwaystransparent = yes
+		}
+
+		### “更多国家”照片变灰，可以点
+		iconType = {
+			name = "aor_other_grey"
+			position = { x = 621 y = 438 }
+			spriteType = "GFX_AOR_cs_other_grey"
+			alwaystransparent = yes
+		}
+
+		### 小国。引擎按数量选 medium 或 mini，两套摆成一样
 		containerWindowType = {
-			name ="countries_medium"
-			position = { x = 1720 y = 1050 }
-			size = { width = -15 height = 120}
+			name = "countries_medium"
+			position = { x = 92 y = 773 }
+			size = { width = 744 height = 70 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+				alwaystransparent = yes
+			}
 
 			gridboxType = {
-				name ="countries_grid"
+				name = "countries_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 100% height = 100% }
-				slotsize = { width = 65 height = 60 }
+				size = { width = 744 height = 70 }
+				slotsize = { width = 124 height = 70 }
 				add_horizontal = yes
-				max_slots_vertical = 6
 				max_slots_horizontal = 6
+				max_slots_vertical = 3
 				format = "UPPER_LEFT"
 			}
 		}
 
 		containerWindowType = {
-			name ="countries_mini"
-			position = { x = 1450 y = 920 }
-			size = { width = -15 height = 120}
+			name = "countries_mini"
+			position = { x = 92 y = 773 }
+			size = { width = 744 height = 70 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+				alwaystransparent = yes
+			}
 
 			gridboxType = {
-				name ="countries_grid"
+				name = "countries_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 100% height = 100% }
-				slotsize = { width = 65 height = 60 }
-				max_slots_horizontal = 6
+				size = { width = 744 height = 70 }
+				slotsize = { width = 124 height = 70 }
 				add_horizontal = yes
-				max_slots_vertical = 6
+				max_slots_horizontal = 6
+				max_slots_vertical = 3
 				format = "UPPER_LEFT"
 			}
+		}
+
+
+		### 未开放的国家。某国可玩后，删掉它这一段（位置跟剧本文件里的顺序走）
+		iconType = {
+			name = "aor_lock_RUS"
+			position = { x = 90 y = 114 }
+			spriteType = "GFX_AOR_cs_lock_RUS"
+			pdx_tooltip = "AOR_CS_TT_RUS"
+		}
+		iconType = {
+			name = "aor_lock_ENG"
+			position = { x = 267 y = 114 }
+			spriteType = "GFX_AOR_cs_lock_ENG"
+			pdx_tooltip = "AOR_CS_TT_ENG"
+		}
+		iconType = {
+			name = "aor_lock_CHI"
+			position = { x = 444 y = 114 }
+			spriteType = "GFX_AOR_cs_lock_CHI"
+			pdx_tooltip = "AOR_CS_TT_CHI"
+		}
+		iconType = {
+			name = "aor_lock_USA"
+			position = { x = 621 y = 114 }
+			spriteType = "GFX_AOR_cs_lock_USA"
+			pdx_tooltip = "AOR_CS_TT_USA"
+		}
+		iconType = {
+			name = "aor_lock_FRA"
+			position = { x = 267 y = 438 }
+			spriteType = "GFX_AOR_cs_lock_FRA"
+			pdx_tooltip = "AOR_CS_TT_FRA"
+		}
+		iconType = {
+			name = "aor_lock_JAP"
+			position = { x = 444 y = 438 }
+			spriteType = "GFX_AOR_cs_lock_JAP"
+			pdx_tooltip = "AOR_CS_TT_JAP"
+		}
+		iconType = {
+			name = "aor_lock_BEL"
+			position = { x = 92 y = 773 }
+			spriteType = "GFX_AOR_cs_lock_minor"
+			pdx_tooltip = "AOR_CS_TT_BEL"
+		}
+		iconType = {
+			name = "aor_lock_ORA"
+			position = { x = 216 y = 773 }
+			spriteType = "GFX_AOR_cs_lock_minor"
+			pdx_tooltip = "AOR_CS_TT_ORA"
+		}
+		iconType = {
+			name = "aor_lock_SWE"
+			position = { x = 340 y = 773 }
+			spriteType = "GFX_AOR_cs_lock_minor"
+			pdx_tooltip = "AOR_CS_TT_SWE"
+		}
+		iconType = {
+			name = "aor_lock_DEN"
+			position = { x = 464 y = 773 }
+			spriteType = "GFX_AOR_cs_lock_minor"
+			pdx_tooltip = "AOR_CS_TT_DEN"
+		}
+		iconType = {
+			name = "aor_lock_PER"
+			position = { x = 588 y = 773 }
+			spriteType = "GFX_AOR_cs_lock_minor"
+			pdx_tooltip = "AOR_CS_TT_PER"
+		}
+		iconType = {
+			name = "aor_lock_AST"
+			position = { x = 712 y = 773 }
+			spriteType = "GFX_AOR_cs_lock_AST"
+			pdx_tooltip = "AOR_CS_TT_AST"
 		}
 
 		iconType = {
 			name = "minor_country_leader"
 			quadTextureSprite ="GFX_leader_unknown"
-			position = { x = 1158 y = 822 }
+			position = { x = 1158 y = 7000 }
 			scale=1.1
 		}
 
 		iconType = {
 				name ="minor_portrait_overlay"
 				spriteType = "GFX_minor_portrait_overlay"
-				position = { x= 280 y = 8010 }
+				position = { x= 280 y = 7000 }
 		}
-
 
 		instantTextBoxType = {
 			name = "info_title"
-			position = { x = 350 y = 822 }
-			font = "hoi4_typewriter22"
-			borderSize = {x = 0 y = 0}
+			position = { x = 0 y = 7000 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
 			text = "FE_COUNTRY_INFO_TITLE"
 			maxWidth = 272
 			maxHeight = 22
-			format = centre
+			format = left
 		}
 
-		containerWindowType = {
-			name = "info"
-			position = { x = 565 y = 1050 }
-
-			instantTextBoxType = {
-				name = "leader_label"
-				position = { x = -100 y = -190 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = "LEADER"
-				maxWidth = 272
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "leader"
-				position = { x = -100 y = -175 }
-				textureFile = ""
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = ""
-				maxWidth = 272
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "ideology_label"
-				position = { x = -100 y = -160 }
-				textureFile = ""
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = "IDEOLOGY"
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "ideology"
-				position = { x = -100 y = -145 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "government_label"
-				position = { x = -100 y = -130 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = "GOVERNMENT"
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "government"
-				position = { x = -100 y = -115 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = "FE_INTERESTING_COUNTRIES"
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "elections_label"
-				position = { x = -100 y = -100 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = "ELECTIONS"
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "elections"
-				position = { x = -100 y = -85 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "party_label"
-				position = { x = -100 y = -70 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				text = "RULING_PARTY"
-				maxWidth = 340
-				format = left
-			}
-
-			instantTextBoxType = {
-				name = "party"
-				position = { x = -100 y = -55 }
-				font = "AOR_desc_songti_hei"
-				borderSize = {x = 0 y = 0}
-				maxWidth = 340
-				format = left
-			}
+		### “更多国家”的海报。引擎不给这一格画民族精神，所以固定垫在下面；各国的海报图不透明，会盖住它
+		iconType = {
+			name = "aor_other_poster"
+			position = { x = 836 y = 95 }
+			spriteType = "GFX_idea_AOR_CS_OTHER"
+			alwaystransparent = yes
 		}
 
+		### 引擎也不给这一格写大标题，固定写在国名的位置，选别的国家时同样被海报图盖住
 		instantTextBoxType = {
-			name = "nation_title"
-			position = { x = 872 y = 793 }
-			font = "hoi_18b"
-			borderSize = {x = 0 y = 0}
-			maxWidth = 272
-			maxHeight = 22
-			format = centre
-			vertical_alignment = center
+			name = "aor_other_title"
+			position = { x = 856 y = 483 }
+			font = "AOR_cs_title"
+			borderSize = { x = 0 y = 0 }
+			text = "INTERESTING_COUNTRIES_OTHER_COUNTRIES"
+			maxWidth = 452
+			maxHeight = 48
+			format = left
 		}
 
 		containerWindowType = {
 			name = "spirit"
-			position = { x = 1055 y = 847 }
+			position = { x = 836 y = 95 }
 
 			iconType ={
 				name ="pol_faction_icon"
 				spriteType = "GFX_pol_factions_strip"
-				position = { x= 2 y = 6 }
+				position = { x= 2 y = 7000 }
 				frame = 1
 			}
 
+			### 海报。容器正好一格大，后面的民族精神裁掉不显示。
+			### 图比海报高 60，底色不透明，顺带盖住下面固定的“更多国家”标题
 			containerWindowType = {
-				name ="ideas"
-				position = { x = -190 y = 20 }
-				size = { width = 100%% height = 70 }
+				name = "ideas"
+				position = { x = 0 y = 0 }
+				size = { width = 492 height = 436 }
+				clipping = yes
 
 				gridboxType = {
-					name ="ideas_grid"
-					position = { x = 0 y = 0 }
-					size = { width = 100% height = 70 }
-					slotsize = { width = 60 height = 66 }
-					max_slots = { x = 3 y = 1 }
+					name = "ideas_grid"
+					### 图标在 60x68 的格子里居中，贴图 492x436，所以格子左上角放在 (246-30, 218-34)
+					position = { x = 216 y = 184 }
+					size = { width = 492 height = 436 }
+					slotsize = { width = 492 height = 436 }
+					max_slots = { x = 6 y = 1 }
 					add_horizontal = yes
 					format = "UPPER_LEFT"
 				}
 			}
 
+			### 透明盖板，挡住鼠标，海报上不弹民族精神的提示
+			iconType = {
+				name = "aor_poster_cover"
+				position = { x = 0 y = 0 }
+				spriteType = "GFX_AOR_poster_cover"
+			}
+
 			containerWindowType = {
 				name ="focus"
-				position = { x = 50 y = 360 }
+				position = { x = 50 y = 7000 }
 				size = { width = 100% height = 100 }
 
 				gridboxType = {
@@ -943,32 +1015,139 @@ guiTypes = {
 			}
 		}
 
+		instantTextBoxType = {
+			name = "nation_title"
+			position = { x = 856 y = 483 }
+			font = "AOR_cs_title"
+			borderSize = { x = 0 y = 0 }
+			maxWidth = 452
+			maxHeight = 48
+			format = left
+		}
+
+		containerWindowType = {
+			name = "info"
+			position = { x = 856 y = 536 }
+
+			instantTextBoxType = {
+				name = "leader_label"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				text = "LEADER"
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "ideology_label"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				text = "IDEOLOGY"
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "ideology"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "government_label"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				text = "GOVERNMENT"
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "government"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "elections_label"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				text = "ELECTIONS"
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "elections"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "party_label"
+				position = { x = 0 y = 7000 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				text = "RULING_PARTY"
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "leader"
+				position = { x = 0 y = 0 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+			instantTextBoxType = {
+				name = "party"
+				position = { x = 0 y = 24 }
+				font = "AOR_cs_18"
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 340
+				maxHeight = 20
+				format = left
+			}
+		}
 
 		instantTextBoxType = {
 			name = "history_title"
-			position = { x = -20 y = 821 }
-			font = "hoi4_typewriter22"
-			borderSize = {x = 0 y = 0}
+			position = { x = 0 y = 7000 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
 			text = "FE_COUNTRY_HISTORY_TITLE"
 			maxWidth = 272
 			maxHeight = 24
-			format = centre
+			format = left
 		}
-
 
 		instantTextBoxType = {
 			name = "history"
-			position = { x = 75 y = 860 }
-			font = "AOR_desc_songti_hei"
-			borderSize = {x = 0 y = 0}
-			maxWidth = 330
-			maxHeight = 180
+			position = { x = 856 y = 594 }
+			font = "AOR_cs_18"
+			borderSize = { x = 0 y = 0 }
+			maxWidth = 436
+			maxHeight = 184
 			format = left
 			scrollbarType = standardtext_slider
 		}
 
-		### AOR FIX: required by the 1.19.3 frontend ("more_countries" lookup).
-		### Parked off screen so it does not disturb this custom layout.
 		dropDownBoxType = {
 			name = "more_countries"
 			position = { x = 10 y = 7000 }
@@ -1250,7 +1429,7 @@ guiTypes = {
 		instantTextBoxType={
 			position = {x=30 y=51 }
 			name = "hotjoin_label"
-			font = "hoi_24header"
+			font = "AOR_cs_18"
 			maxWidth = 220
 			maxHeight = 16
 			text = "FE_HOTJOIN_LABEL"
@@ -1268,7 +1447,7 @@ guiTypes = {
 		instantTextBoxType={
 			position = {x=30 y=19 }
 			name = "coop_label"
-			font = "hoi_24header"
+			font = "AOR_cs_18"
 			maxWidth = 300
 			maxHeight = 16
 			text = "FE_COOP_LABEL"
@@ -1298,23 +1477,30 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_tiled_window2_1b_border"
+			quadTextureSprite = "GFX_AOR_window"
 		}
 
 		containerWindowType = {
 			name = "window_title_bar"
-			position = { x = 0 y = 15 }
+			clipping = no
+			position = { x = 0 y = 0 }
 			size = { width = 500 height = 40 }
 
+		iconType = {
+			name = "aor_title_window_title_bar"
+			spriteType = "GFX_AOR_fw_title_300"
+			position = { x = -20 y = -20 }
+			alwaystransparent = yes
+		}
 			instantTextboxType = {
 				name = "window_title"
-				position = { x = -250 y = -19 }
-				font = "hoi_36header"
+				position = { x = 14 y = -4 }
+				font = "hoi_24header"
 				text = "PICK_RANDOM_COUNTRY_TITLE"
-				maxWidth = 500
-				maxHeight = 36
-				format = center
-				Orientation = "CENTER"
+				maxWidth = 240
+				maxHeight = 34
+				format = left
+				Orientation = "UPPER_LEFT"
 			}
 		}
 
@@ -1442,12 +1628,13 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_tiled_window2_1b_border"
+			quadTextureSprite = "GFX_AOR_window"
 		}
 
 		containerWindowType = {
 			name = "window_title_bar"
-			position = { x = 15 y = 15 }
+			clipping = no
+			position = { x = 0 y = 0 }
 			size = { width = 636 height = 40 }
 
 #			background = {
@@ -1456,15 +1643,21 @@ guiTypes = {
 #				clicksound = click_default
 #			}
 
+		iconType = {
+			name = "aor_title_window_title_bar"
+			spriteType = "GFX_AOR_fw_title_300"
+			position = { x = -20 y = -20 }
+			alwaystransparent = yes
+		}
 			instantTextboxType = {
 				name = "window_title"
-				position = { x = -262 y = -19 }
-				font = "hoi_36header"
+				position = { x = 14 y = -4 }
+				font = "hoi_24header"
 				text = "CUSTOM_GAME_RULES_TITLE"
-				maxWidth = 524
-				maxHeight = 24
-				format = center
-				Orientation = "CENTER"
+				maxWidth = 240
+				maxHeight = 34
+				format = left
+				Orientation = "UPPER_LEFT"
 			}
 		}
 

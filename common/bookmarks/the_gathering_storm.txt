@@ -4,9 +4,14 @@ bookmarks = {
 		desc = "GATHERING_STORM_DESC"
 		date = 1919.8.1.01
 		picture = "GFX_select_date_1936"
-		default_country = "BHU"
+		default_country = "GER"
 		default = yes
+		scrollable_country_list = yes
 		sort_unplayed_first = no###谁删掉这行我就去你家砸电脑
+
+		
+		
+		### 选择国家界面的八格：第一行 俄 英 中 美，第二行 德 法 日 更多国家
 		"RUS"={
 			history = "SOV_GATHERING_STORM_DESC"
 			ideology = Marxism
@@ -37,21 +42,6 @@ bookmarks = {
 
 			}
 		}
-		"USA"={
-			history = "USA_GATHERING_STORM_DESC"
-			ideology = FRE_democratic
-			ideas = {
-				USA_the_divided_nation
-				USA_shiyouhuanying
-				USA_busidexintuo
-			}
-			focuses = {
-				USA_White_House
-				USA_Detroit
-				USA_imprisoned
-			}
-		}
-
 		"CHI"={
 			history = "CHI_GATHERING_STORM_DESC"
 			ideology = AUT_democratic
@@ -66,35 +56,25 @@ bookmarks = {
 				CHI_Yuan_is_dying
 			}
 		}
-		"BAV"={
-			history = "BAV_GATHERING_STORM_DESC"
-			ideology = Marxism
+		"USA"={
+			history = "USA_GATHERING_STORM_DESC"
+			ideology = FRE_democratic
 			ideas = {
-				BAV_the_red_star_in_DEU
-				BAV_dying_bureaucracy
-				BAV_a_deep_cut_from_revolution
-			}	
-			focuses = {
-				BAV_First_Council_Spartacus
-				BAV_We_never_left
-				BAV_flames_of_revolution_continue_unabated
-			}		
-		}
-
-		"FRA"={
-			history = "FRA_GATHERING_STORM_DESC"
-			ideology = SOC_democratic
-			ideas = {
-				AOR_FRA_The_Third_Republic
+				USA_the_divided_nation
+				USA_shiyouhuanying
+				USA_busidexintuo
 			}
 			focuses = {
-				AOR_FRA_after_the_war
+				USA_White_House
+				USA_Detroit
+				USA_imprisoned
 			}
 		}
 		"GER"={
 			history = "GER_GATHERING_STORM_DESC"
 			ideology = AUT_democratic
 			ideas = {
+				AOR_CS_poster_GER
 				Central_defense_force
 				An_unimportant_government
 				The_weight_of_defeat
@@ -105,11 +85,19 @@ bookmarks = {
 				AOR_GER_Army_7
 			}
 		}
-
-
+		"FRA"={
+			history = "FRA_GATHERING_STORM_DESC"
+			ideology = SOC_democratic
+			ideas = {
+				AOR_FRA_The_Third_Republic
+			}
+			focuses = {
+				AOR_FRA_after_the_war
+			}
+		}
 		"JAP"={
 			history = "JAP_GATHERING_STORM_DESC"
-			ideology = democratic
+			ideology = AUT_democratic
 			ideas = {
 				JAP_wartime_mobilization_evil
 				JAP_constitutional_revival
@@ -121,21 +109,11 @@ bookmarks = {
 				JAP_strike_on_the_southern_resource_area
 			}			
 		}
-
-		
-		
-		########################AOR次要国家########################
-		"NAU"={
-			minor = yes
-			history = "POL_GATHERING_STORM_DESC"
-			ideology = Absolutism 
-			ideas = {
-				pending
-			}
-			focuses = {
-			}
+		"---"={
+			history = "AOR_CS_OTHER_DESC"
 		}
-		
+
+		########################AOR次要国家########################
 		"BEL"={
 			minor = yes
 			history = "BEL_BLITZKRIEG_DESC"
@@ -152,7 +130,6 @@ bookmarks = {
 
 			}
 		}
-		
 		"ORA"={
 			minor = yes
 			history = "NFL_BLITZKRIEG_DESC"
@@ -168,7 +145,6 @@ bookmarks = {
 				ORA_daybreak
 			}
 		}
-
 		"SWE"={
 			minor = yes
 			history = "SWE_BLITZKREIG_DESC"
@@ -184,17 +160,6 @@ bookmarks = {
 				SWE_Rebuild_New_World
 			}
 		}
-		
-		
-		"GRE"={
-			minor = yes
-			history = "PRE_BLITZKRIEG_DESC"
-			ideology = CON_democratic
-			ideas = {
-			}
-		}
-
-				
 		"DEN"={
 			minor = yes
 			history = "DEN_GATHERING_STORM_DESC"
@@ -211,25 +176,73 @@ bookmarks = {
 				DEN_Developing_Social_Economy
 			}
 		}
-
-		"HUN"={
+		"PER"={
 			minor = yes
-			history = "HAN_BLITZKRIEG_DESC"
-			ideology = Absolutism
-			ideas = {
-				HUN_Intricate_ethnic_composition
-				HUN_Defence_Forces
-			}
-			focuses = {
-			}
+			history = "AOR_CS_PER_DESC"
+			ideology = ISL_democratic
+			ideas = { }
 		}
 
-		"BHU"={
-			history = "BHU_GATHERING_STORM_DESC"
-			ideology = Absolutism
-			ideas = { }
-			focuses = { }
-		}
+		### 希腊没有自己的国策树，写在这里游戏也不显示，国旗改放在 frontendgamesetupview.gui；匈牙利、巴伐利亚、法兰克福、不丹先收起来。“更多国家”进地图仍可选
+		#"GRE"={
+		#			minor = yes
+		#			history = "PRE_BLITZKRIEG_DESC"
+		#			ideology = CON_democratic
+		#			ideas = {
+		#			}
+		#		}
+		#"HUN"={
+		#			minor = yes
+		#			history = "HAN_BLITZKRIEG_DESC"
+		#			ideology = Absolutism
+		#			ideas = {
+		#				HUN_Intricate_ethnic_composition
+		#				HUN_Defence_Forces
+		#			}
+		#			focuses = {
+		#			}
+		#		}
+		#"BAV"={
+		#			minor = yes
+		#			history = "BAV_GATHERING_STORM_DESC"
+		#			ideology = Marxism
+		#			ideas = {
+		#				BAV_the_red_star_in_DEU
+		#				BAV_dying_bureaucracy
+		#				BAV_a_deep_cut_from_revolution
+		#			}	
+		#			focuses = {
+		#				BAV_First_Council_Spartacus
+		#				BAV_We_never_left
+		#				BAV_flames_of_revolution_continue_unabated
+		#			}		
+		#		}
+		#"NAU"={
+		#			minor = yes
+		#			history = "POL_GATHERING_STORM_DESC"
+		#			ideology = Absolutism 
+		#			ideas = {
+		#				pending
+		#			}
+		#			focuses = {
+		#			}
+		#		}
+		#"BHU"={
+		#			history = "BHU_GATHERING_STORM_DESC"
+		#			ideology = Absolutism
+		#			ideas = { }
+		#			focuses = { }
+		#		}
+
+		
+		
+
+		
+		
+
+				
+
+
 
 		effect = {
 			set_variable = { duqujiemian_var = 1 }

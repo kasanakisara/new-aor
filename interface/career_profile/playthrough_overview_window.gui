@@ -1,0 +1,155 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "playthrough_overview_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1170 height = 720 }
+		orientation = CENTER
+		origo = center
+		moveable = no
+
+		hide_sound = menu_close_window
+		show_sound = menu_open_window
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_AOR_window"
+		}
+
+		# Activated to trap input events when in "game end view" mode. Otherwise meant to be invisible and unnoticeable.
+		iconType = {
+			name = "event_trap"
+		}
+
+		#------------------------- HEADER ----------------------------
+
+		### Profile Tabs ###
+
+		containerWindowType = {
+			name = "tab_buttons"
+			position = { x = 0 y = 2 }
+			size = { width = 1160 height = 50 }
+			orientation = center_up
+			origo = center_up
+
+			buttonType = {
+				name = "statistics_tab_button"
+				quadTextureSprite = "GFX_profile_button_tab"
+				position = { x = 12 y = 0 }
+				buttonText = "PLAYTHROUGH_STATS_TITLE"
+				borderSize = {x = 0 y = 0 }
+				font = "AOR_cs_18"
+			}
+
+			buttonType = {
+				name = "awards_tab_button"
+				quadTextureSprite = "GFX_profile_button_tab"
+				position = { x = 262 y = 0 }
+				buttonText = "CAREER_PROFILE_AWARD_TAB_LABEL"
+				font = "AOR_cs_18"
+			}
+
+			iconType = {
+				name = "awards_tab_button_star"
+				position = { x = 482 y = 25 }
+				spriteType = "GFX_icon_best_in_career"
+				centerposition = yes
+				alwaysTransparent = yes
+			}
+
+			buttonType = {
+				name = "end_game_tab_button"
+				quadTextureSprite = "GFX_profile_button_tab"
+				position = { x = 512 y = 0 }
+				buttonText = "CAREER_PROFILE_END_GAME_TAB_LABEL"
+				font = "AOR_cs_18"
+			}
+		}
+
+		buttonType = {
+			name = "close_button"
+			position = { x = -36 y = 4 }
+			quadTextureSprite = "GFX_profile_button_close"
+			Orientation = "UPPER_RIGHT"
+			pdx_tooltip = "CLOSE"
+		}
+
+		buttonType = {
+			name = "escape_anchor"
+			spriteType = "GFX_tiled_window_transparent_transparent"
+			position = { x = -100 y = -100 }
+			shortcut = "ESCAPE"
+		}
+
+		#------------------------- TAB PANELS ----------------------------
+		containerWindowType = {
+			name = "tab_panels"
+			position = { x = 0 y = 52 }
+			size = { width = 1154 height = 616 }
+			orientation = center_up
+			origo = center_up
+
+			containerWindowType = {
+				name = "message_overlay"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				clipping = yes
+				moveable = no
+
+				background = {
+					name = "background"
+					spriteType = "GFX_tiled_window_transparent"
+				}
+
+				containerWindowType = {
+					name = "info"
+					position = { x = 0 y = 0 }
+					size = { width = 560 height = 300 }
+					orientation = center
+					origo = center
+
+					instantTextBoxType = {
+						name = "text"
+						position = { x = 0 y = 0 }
+						maxWidth = 560
+						maxHeight = 300
+						text = "CAREER_PROFILE_AWARDS_NOT_AVAILABLE_IN_MULTIPLAYER"
+						font = "hoi_36header"
+						format = center
+						vertical_alignment = center
+					}
+				}
+			}
+		} 
+
+		#------------------------- BOTTOM BUTTONS -------------------------
+
+		ButtonType = {
+			name = "continue_button"
+			position = { x = 248 y = -50 }
+			orientation = center_down
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "CONTINUE"
+			buttonFont = "AOR_cs_18"
+		}
+
+		ButtonType = {
+			name = "exit_to_menu_button"
+			position = { x = 410 y = -50 }
+			orientation = center_down
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "MENU_BAR_GAME_RESIGN"
+			buttonFont = "AOR_cs_18"
+			pdx_tooltip = "PLAYTHROUGH_OV_EXIT_TO_MENU"
+		}
+
+		ButtonType = {
+			name = "quit_button"
+			position = { x = 410 y = -50 }
+			orientation = center_down
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "MENU_BAR_GAME_RESIGN"
+			buttonFont = "AOR_cs_18"
+		}
+	}
+}

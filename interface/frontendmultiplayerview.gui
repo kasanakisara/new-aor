@@ -1,0 +1,466 @@
+guiTypes = {
+
+	containerWindowType = {
+		name ="frontendmultiplayerview"
+		position = { x=-511 y=-280 }	
+		size = { width=1022 height=560 }
+		Orientation = center
+
+		ButtonType = {
+			name = "join_direct"
+			position = { x = 855 y = 74 }
+			quadTextureSprite ="GFX_button_148x34"
+			buttonText = "CONNECT_TO_IP"
+			buttonFont = "AOR_cs_18"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+
+		iconType =
+		{
+			name ="player_name_bg"
+			spriteType = "GFX_AOR_fw_in190"
+			position = { x = 23 y = 128 }
+		}
+		
+		editBoxType = {
+			position = { x = 27 y = 128 }
+			name = "playername"
+			font = "AOR_cs_18"
+			borderSize = {x = 16 y = 8}	
+			size = { x=190 y=32 }
+			text = "FE_PLAYER"			
+			orientation = "UPPER_LEFT"
+		}
+		
+		instantTextBoxType = {
+			name = "version_number"
+			position = { x = -1003 y = 172 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 0}
+			text = "VERSION (ABCD)"	
+			maxWidth = 384
+			maxHeight = 64
+			orientation = "UPPER_RIGHT"
+			format = left
+		}
+	}
+	
+	containerWindowType = {
+		name = "multiplayer_host_window"
+			clipping = no
+		size = { width = 500 height = 430 }
+		orientation = center
+		origo = center
+		
+		background = {
+			name ="hosting_bg"
+			spriteType = "GFX_AOR_window"
+			position = { x = 0 y = 0 }
+		}
+		
+		iconType = {
+			name = "aor_title_multiplayer_host_window"
+			spriteType = "GFX_AOR_fw_title_300"
+			position = { x = -20 y = -20 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "Title"
+			Orientation = "UPPER_LEFT"
+			position = { x = 14 y = -4 }
+			textureFile = ""
+			font = "hoi_24header"
+			borderSize = {x = 4 y = 0}
+			text = "MATCHMAKING_SERVER_HOST_TITLE"
+			maxWidth = 240
+			maxHeight = 34
+			format = left
+		}
+		
+		instantTextBoxType = {
+			name = "edit_title"
+			position = { x = 100 y = 49 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 4}
+			text = "MATCHMAKING_SERVER_NAME"
+			maxWidth = 500
+			maxHeight = 20
+		}		
+		
+		iconType = {
+			name = "aor_in_server_name"
+			spriteType = "GFX_AOR_fw_in300"
+			position = { x = 100 y = 74 }
+			alwaystransparent = yes
+		}
+		editBoxType = {
+			position = { x = 104 y = 75 }
+			name = "server_name"
+			font = "hoi_18b"
+			borderSize = {x = 16 y = 8}	
+			size = { x=300 y=32 }
+			text = "FE_MY_GAME"
+			orientation = "UPPER_LEFT"
+			ignore_enter = yes
+		}
+
+		instantTextBoxType = {
+			name = "password_title"
+			position = { x = 100 y = 109 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 4}
+			text = "MATCHMAKING_SERVER_PASSWORD"
+			maxWidth = 500
+			maxHeight = 20
+		}
+			
+		iconType = {
+			name = "aor_in_password"
+			spriteType = "GFX_AOR_fw_in300"
+			position = { x = 100 y = 134 }
+			alwaystransparent = yes
+		}
+		editBoxType = {
+			position = { x = 104 y = 135 }
+			name = "password"
+			font = "hoi_18b"
+			borderSize = {x = 16 y = 8}	
+			size = { x=300 y=32 }
+			text = ""		
+			orientation = "UPPER_LEFT"
+			ignore_enter = yes
+		}			
+		
+		checkboxType = {
+			name = "password_reveal_button"
+			quadTextureSprite = "GFX_privacy_reveal_eye"
+			position = { x = 358 y = 134 }
+			Orientation = "UPPER_LEFT"
+			clicksound = click_checkbox
+		}
+
+		instantTextBoxType = {
+			name = "tags_title"
+			position = { x = 100 y = 169 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 4}
+			text = "MATCHMAKING_SERVER_HOST_TAGS"
+			maxWidth = 500
+			maxHeight = 20
+		}
+		
+		iconType = {
+			name = "aor_in_tags"
+			spriteType = "GFX_AOR_fw_in300"
+			position = { x = 100 y = 194 }
+			alwaystransparent = yes
+		}
+		editBoxType = {
+			position = { x = 104 y = 195 }
+			name = "tags"
+			font = "hoi_18b"
+			borderSize = {x = 16 y = 8}	
+			size = { x=300 y=32 }
+			text = ""		
+			orientation = "UPPER_LEFT"
+			ignore_enter = yes
+		}
+
+		instantTextBoxType = {
+			name = "desc_title"
+			position = { x = 100 y = 229 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 4}
+			text = "MATCHMAKING_SERVER_DESC"
+			maxWidth = 500
+			maxHeight = 20
+		}
+		
+		iconType = {
+			name = "aor_in_desc"
+			spriteType = "GFX_AOR_fw_in300"
+			position = { x = 100 y = 254 }
+			alwaystransparent = yes
+		}
+		editBoxType = {
+			position = { x = 104 y = 255 }
+			name = "desc"
+			font = "hoi_18b"
+			borderSize = {x = 16 y = 8}
+			size = { x=300 y=32 }
+			text = ""		
+			orientation = "UPPER_LEFT"
+			ignore_enter = yes
+		}
+
+		checkboxType = {
+			name = "public_checkbox"
+			position = { x = 44 y = 306 }
+			quadTextureSprite = "GFX_generic_checkbox"
+			buttonFont = "Main_14_black"
+			clicksound = click_checkbox
+		}
+
+		instantTextBoxType={
+			position = { x = 80 y = 311 }
+			name = "public_label"
+			font = "AOR_cs_18"
+			borderSize = {x = 0 y = 0}	
+			maxWidth = 130
+			maxHeight = 18
+			text = "SERVER_PUBLIC"	
+			orientation = "UPPER_LEFT"
+			format = left
+		}
+
+		checkboxType = {
+			name = "private_checkbox"
+			position = { x = 184 y = 306 }
+			quadTextureSprite = "GFX_generic_checkbox"
+			buttonFont = "Main_14_black"
+			clicksound = click_checkbox
+		}
+
+		instantTextBoxType={
+			position = { x = 220 y = 311 }
+			name = "private_label"
+			font = "AOR_cs_18"
+			borderSize = {x = 0 y = 0}	
+			maxWidth = 130
+			maxHeight = 18
+			text = "SERVER_PRIVATE"	
+			orientation = "UPPER_LEFT"
+			format = left
+		}
+
+		checkboxType = {
+			name = "friends_only_checkbox"
+			position = { x = 324 y = 306 }
+			quadTextureSprite = "GFX_generic_checkbox"
+			buttonFont = "Main_14_black"
+			clicksound = click_checkbox
+		}
+
+		instantTextBoxType={
+			position = { x = 360 y = 311 }
+			name = "friends_only_label"
+			font = "AOR_cs_18"
+			borderSize = {x = 0 y = 0}	
+			maxWidth = 130
+			maxHeight = 18
+			text = "SERVER_FRIENDS_ONLY"	
+			orientation = "UPPER_LEFT"
+			format = left
+		}
+		
+		ButtonType = {
+			name = "host_button"
+			position = { x = 277 y = 366 }
+			quadTextureSprite ="GFX_button_148x34"
+			buttonText = "HOST_BUTTON"
+			buttonFont = "AOR_cs_18"
+			clicksound = click_ok
+			oversound = ui_menu_over
+			shortcut = "RETURN"
+		}
+
+		ButtonType = {
+			name = "close_button"
+			position = { x = 75 y = 366 }
+			quadTextureSprite ="GFX_button_148x34"
+			buttonText = "FE_CANCEL"
+			buttonFont = "AOR_cs_18"
+			clicksound = click_close
+			oversound = ui_menu_over
+			shortcut = "ESCAPE"
+		}	
+	}
+	
+	containerWindowType = {
+		name = "multiplayer_info_window"
+		size = { width=480 height=249}
+		orientation = center
+		origo = center
+		moveable = yes
+		
+		background= {
+			name ="frontend_paper_bg"
+			spriteType = "GFX_AOR_window"
+		}
+
+		instantTextboxType = {
+			name = "info_desc"
+			position = { x = 60 y = 70 }
+			font = "AOR_cs_18"
+			text = ""
+			maxWidth = 360
+			maxHeight = 190
+			format = center
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "close"
+			position = { x = 178 y = 190 }
+			quadTextureSprite ="GFX_button_123x34"	
+			buttonText = "BACK"
+			buttonFont = "AOR_cs_18"
+			clicksound = click_close
+			oversound = ui_menu_over
+		}
+	}
+	
+	containerWindowType = {
+		name = "multiplayer_connect_window"
+			clipping = no
+		size = { width = 500 height = 290 }
+		orientation = center
+		origo = center
+		moveable = yes
+		fade_time = 200
+		fade_type = linear
+		
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_AOR_window"
+		}		
+
+		iconType = {
+			name ="diplo_popup_header_bg"
+			spriteType = "GFX_diplo_popup_header_bg"
+			position = { x = -3000 y = 8 }
+		}
+		
+		iconType = {
+			name = "aor_title_multiplayer_connect_window"
+			spriteType = "GFX_AOR_fw_title_300"
+			position = { x = -20 y = -20 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "Title"
+			Orientation = "UPPER_LEFT"
+			position = { x = 14 y = -4 }
+			textureFile = ""
+			font = "hoi_24header"
+			borderSize = {x = 0 y = 0}
+			text = "MATCHMAKING_SERVER_CONNECT_TITLE"	
+			maxWidth = 240
+			maxHeight = 34
+			fixedsize = yes
+			format = left
+			vertical_alignment = center		
+		}
+		
+		instantTextBoxType = {
+			name = "edit_title"
+			position = { x = 42 y = 58 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 4}
+			text = "MATCHMAKING_SERVER_CONNECT_ADDRESS"	
+			maxWidth = 500
+			maxHeight = 20
+		}		
+
+		iconType = {
+			name = "edit_bg1"
+			quadTextureSprite ="GFX_AOR_fw_in415"
+			position = { x = 42 y = 84 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+
+		editBoxType = {
+			position = { x = 46 y = 85 }
+			name = "address"
+			font = "AOR_cs_18"
+			borderSize = {x = 8 y = 4}
+			size = { x=415 y=32 }
+			text = ""
+			orientation = "UPPER_LEFT"
+			ignore_enter = yes
+		}
+
+		checkboxType = {
+			name = "address_reveal_button"
+			quadTextureSprite = "GFX_privacy_reveal_eye"
+			position = { x = 420 y = 84 }
+			Orientation = "UPPER_LEFT"
+			clicksound = click_checkbox
+		}
+
+
+		instantTextBoxType = {
+			name = "password_title"
+			position = { x = 42 y = 134 }
+			textureFile = ""
+			font = "AOR_cs_18"
+			borderSize = {x = 4 y = 4}
+			text = "MATCHMAKING_SERVER_PASSWORD"	
+			maxWidth = 500
+			maxHeight = 20
+		}
+
+		iconType = {
+			name = "edit_bg2"
+			quadTextureSprite ="GFX_AOR_fw_in415"
+			position = { x = 42 y = 160 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		
+		editBoxType = {
+			position = { x = 46 y = 161 }
+			name = "password"
+			font = "AOR_cs_18"
+			borderSize = {x = 8 y = 4}	
+			size = { x=415 y=32 }
+			text = ""	
+			orientation = "UPPER_LEFT"
+			ignore_enter = yes
+		}			
+
+		checkboxType = {
+			name = "password_reveal_button"
+			quadTextureSprite = "GFX_privacy_reveal_eye"
+			position = { x = 420 y = 160 }
+			Orientation = "UPPER_LEFT"
+			clicksound = click_checkbox
+		}
+
+		iconType = {
+				name ="connect_win_bottom"
+				spriteType = "GFX_diplo_popup_bottom"
+				position = { x = -3000 y = 254 }
+		}
+		
+		buttonType = {
+			name = "join"
+			position = { x = 300 y = 228 }
+			quadTextureSprite ="GFX_button_123x34"
+			buttonText = "JOIN_BUTTON"
+			buttonFont = "AOR_cs_18"
+			clicksound = click_ok
+			oversound = ui_menu_over
+			shortcut = "RETURN"
+		}
+
+		buttonType = {
+			name = "close"
+			position = { x = 77 y = 228 }
+			quadTextureSprite ="GFX_button_123x34"
+			buttonText = "FE_CANCEL"
+			buttonFont = "AOR_cs_18"
+			clicksound = click_close
+			oversound = ui_menu_over
+			shortcut = "ESCAPE"
+		}	
+	}
+}
