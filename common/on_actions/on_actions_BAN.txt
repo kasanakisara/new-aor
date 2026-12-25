@@ -1,4 +1,22 @@
 on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = GER_Versailles_reparations_shackles
+				}
+				# 精神存在时逐日补齐禁运；不依赖一次性旗标，避免旧存档中
+				# 旗标已置位但禁运未生效时永远跳过。
+				every_country = {
+					limit = {
+						NOT = { tag = GER }
+						NOT = { is_embargoing = GER }
+					}
+					send_embargo = GER
+				}
+			}
+		}
+	}
 	on_startup = {
 		effect = {
 			BEL = {

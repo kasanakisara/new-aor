@@ -3383,3 +3383,76 @@ country_event = {
 	}
 	option = { name = AOR_GER_after_victory.6.a }
 }
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 【测试】凡尔赛赔款精神：全球禁运
+# 控制台（德国，不要附带 TAG）：event AOR_GER_versailles.11
+# 触发时先清除旧精神与既有禁运，再添加精神并立即统计 on_add 的结果。
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+country_event = {
+	id = AOR_GER_versailles.11
+	title = AOR_GER_versailles.11.t
+	picture = GFX_AOR_GER_versailles_humiliating_treaty
+	is_triggered_only = yes
+
+	trigger = {
+		tag = GER
+	}
+
+	desc = {
+		trigger = {
+			check_variable = { AOR_GER_versailles_embargo_test_count = AOR_GER_versailles_embargo_test_total }
+		}
+		text = AOR_GER_versailles.11.desc.all
+	}
+
+	desc = {
+		trigger = {
+			NOT = {
+				check_variable = { AOR_GER_versailles_embargo_test_count = AOR_GER_versailles_embargo_test_total }
+			}
+		}
+		text = AOR_GER_versailles.11.desc.not_all
+	}
+
+	immediate = {
+		if = {
+			limit = { has_idea = GER_Versailles_reparations_shackles }
+			remove_ideas = GER_Versailles_reparations_shackles
+		}
+		every_other_country = {
+			remove_opinion_modifier = {
+				target = ROOT
+				modifier = embargo
+			}
+		}
+		add_ideas = GER_Versailles_reparations_shackles
+		set_variable = { AOR_GER_versailles_embargo_test_count = 0 }
+		set_variable = { AOR_GER_versailles_embargo_test_total = 0 }
+		every_other_country = {
+			ROOT = { add_to_variable = { AOR_GER_versailles_embargo_test_total = 1 } }
+			if = {
+				limit = { is_embargoing = ROOT }
+				ROOT = { add_to_variable = { AOR_GER_versailles_embargo_test_count = 1 } }
+			}
+		}
+	}
+
+	option = { name = AOR_GER_versailles.11.a }
+	option = {
+		name = AOR_GER_versailles.11.b
+		custom_effect_tooltip = AOR_GER_versailles.11.b_tt
+		hidden_effect = {
+			if = {
+				limit = { has_idea = GER_Versailles_reparations_shackles }
+				remove_ideas = GER_Versailles_reparations_shackles
+			}
+			every_other_country = {
+				remove_opinion_modifier = {
+					target = ROOT
+					modifier = embargo
+				}
+			}
+		}
+	}
+}
