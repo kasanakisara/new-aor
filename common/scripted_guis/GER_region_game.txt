@@ -216,6 +216,7 @@ scripted_gui = {
             # 再加上 common/scripted_triggers/GER_region_game_actions.txt 里的 GER_region_action_N_allowed（冷却、解锁条件等）
             GER_region_panel_entry_button_click_enabled = {
                 check_variable = { GER_region_selected > 0 }
+                NOT = { GER_silesia2_region_locked = yes }   # 第二次西里西亚危机期间
                 OR = {
                     AND = { check_variable = { v = 101 } has_political_power > 4.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_draft = 1 } } NOT = { check_variable = { GER_dl_R04_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_draft = 1 } } NOT = { check_variable = { GER_dl_R05_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_draft = 1 } } NOT = { check_variable = { GER_dl_R06_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_draft = 1 } } NOT = { check_variable = { GER_dl_R13_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_draft = 1 } } NOT = { check_variable = { GER_dl_R16_days_draft > 0 } } } } }
                     AND = { check_variable = { v = 102 } has_political_power > 4.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_suppress = 1 } } NOT = { check_variable = { GER_dl_R04_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_suppress = 1 } } NOT = { check_variable = { GER_dl_R05_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_suppress = 1 } } NOT = { check_variable = { GER_dl_R06_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_suppress = 1 } } NOT = { check_variable = { GER_dl_R13_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_suppress = 1 } } NOT = { check_variable = { GER_dl_R16_days_suppress > 0 } } } } }
@@ -260,6 +261,11 @@ scripted_gui = {
             GER_region_crisis_intro_frame_visible = { GER_region_crisis_intro_shown = yes }
             GER_region_crisis_intro_title_visible = { GER_region_crisis_intro_shown = yes }
             GER_region_crisis_intro_desc_visible = { GER_region_crisis_intro_shown = yes }
+            # 第二次西里西亚危机用单独的高框
+            GER_region_silesia2_intro_visible = { GER_silesia2_region_locked = yes }
+            GER_region_silesia2_intro_frame_visible = { GER_silesia2_region_locked = yes }
+            GER_region_silesia2_intro_title_visible = { GER_silesia2_region_locked = yes }
+            GER_region_silesia2_intro_desc_visible = { GER_silesia2_region_locked = yes }
             # END AOR_CRISIS_INTRO
             # BEGIN AOR_COUNTERREV
             # 反革命倒计时：选中地区有行动时显示；≤7 日叠红光。地图标记：该区有行动时显示
@@ -273,6 +279,7 @@ scripted_gui = {
             GER_region_cr_urgent_visible = { check_variable = { GER_region_sel_cr_days > 0 } check_variable = { GER_region_sel_cr_days < 8 } }
             GER_region_cr_strip_click_enabled = {
                 check_variable = { GER_region_sel_cr_days > 0 }
+                NOT = { GER_silesia2_region_locked = yes }
                 OR = {
                     AND = { check_variable = { GER_region_sel_frame = 2 } has_political_power > 14.99 }
                     AND = {

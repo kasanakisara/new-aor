@@ -17,6 +17,15 @@
 #   1920.9.1   北区公投（全部投向丹麦）                -> .8
 #   1920.10.4  中部公投（全部留在德国）                -> .9
 #   1921.1.5   结算：839 → 丹麦，1043 → 德国           -> .10
+#
+# 条约生效线：
+#   1920.8.1 条约正式生效：割让与托管 -> .12
+#   1920.9.2 卡托维茨、格莱维茨移交国际委员会 -> .13
+#   1920.9.5 阿伦施泰因移交国际委员会 -> .14
+#   1921.1.31 阿伦施泰因公投 -> .15
+#   1921.3.8 阿伦施泰因归还德国 -> .16
+#   1921.6.1 巴黎公约：但泽自由市 -> .17
+#   1923.8.7 立陶宛起义：梅梅尔归立陶宛 -> .18（写在 on_daily_LIT）
 ####################################################################
 on_actions = {
 	on_daily_GER = {
@@ -96,6 +105,91 @@ on_actions = {
 					}
 					set_country_flag = AOR_schleswig_settled
 					country_event = { id = AOR_GER_versailles.10 }
+				}
+			}
+
+			# ------------------ 条约生效后的割让、托管与公投（卡托维茨、格莱维茨的归属由第二次西里西亚危机决定） ------------------
+			if = {
+				limit = { has_country_flag = AOR_GER_versailles_signed }
+
+				# 1920.8.1 条约正式生效：割让与托管
+				if = {
+					limit = {
+						date > 1920.7.31
+						NOT = { has_country_flag = AOR_GER_versailles_effective }
+					}
+					set_country_flag = AOR_GER_versailles_effective
+					country_event = { id = AOR_GER_versailles.12 }
+				}
+
+				# 1920.9.2 卡托维茨、格莱维茨移交国际委员会
+				if = {
+					limit = {
+						date > 1920.9.1
+						NOT = { has_country_flag = AOR_GER_versailles_upper_silesia }
+					}
+					set_country_flag = AOR_GER_versailles_upper_silesia
+					country_event = { id = AOR_GER_versailles.13 }
+				}
+
+				# 1920.9.5 阿伦施泰因移交国际委员会
+				if = {
+					limit = {
+						date > 1920.9.4
+						NOT = { has_country_flag = AOR_GER_versailles_allenstein }
+					}
+					set_country_flag = AOR_GER_versailles_allenstein
+					country_event = { id = AOR_GER_versailles.14 }
+				}
+
+				# 1921.1.31 阿伦施泰因公投
+				if = {
+					limit = {
+						date > 1921.1.30
+						NOT = { has_country_flag = AOR_GER_versailles_allenstein_vote }
+					}
+					set_country_flag = AOR_GER_versailles_allenstein_vote
+					country_event = { id = AOR_GER_versailles.15 }
+				}
+
+				# 1921.3.8 阿伦施泰因归还德国
+				if = {
+					limit = {
+						date > 1921.3.7
+						NOT = { has_country_flag = AOR_GER_versailles_allenstein_return }
+					}
+					set_country_flag = AOR_GER_versailles_allenstein_return
+					country_event = { id = AOR_GER_versailles.16 }
+				}
+
+				# 1921.6.1 巴黎公约：但泽自由市
+				if = {
+					limit = {
+						date > 1921.5.31
+						NOT = { has_country_flag = AOR_GER_versailles_danzig }
+					}
+					set_country_flag = AOR_GER_versailles_danzig
+					country_event = { id = AOR_GER_versailles.17 }
+				}
+			}
+		}
+	}
+	# 1923.8.7 立陶宛武装起义：仍由法国代管的梅梅尔归立陶宛
+	on_daily_LIT = {
+		effect = {
+			if = {
+				limit = {
+					date > 1923.8.6
+					188 = {
+						is_owned_by = FRA
+						has_dynamic_modifier = { modifier = AOR_GER_entente_administration }
+					}
+				}
+				188 = { remove_dynamic_modifier = { modifier = AOR_GER_entente_administration } }
+				transfer_state = 188
+				if = {
+					limit = { GER = { exists = yes } }
+					GER = { country_event = { id = AOR_GER_versailles.18 } }
 				}
 			}
 		}

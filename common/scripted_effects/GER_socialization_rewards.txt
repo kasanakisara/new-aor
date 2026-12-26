@@ -168,6 +168,20 @@ GER_socialization_reconcile_rewards = {
 }
 
 GER_socialization_refresh_industry_rewards = {
+    # 和动态修正重复的空壳民族精神，已停用
+    remove_ideas = GER_socialization_industry_rewards_idea
+    set_variable = { GER_soc_reward_count = 0 }
+    if = { limit = { has_country_flag = GER_socialization_reward_railway } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_mining } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_power } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_banking } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_armaments } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_metalworking } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_chemicals } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_electrical } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_light_industry } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_handicrafts } add_to_variable = { GER_soc_reward_count = 1 } }
+    if = { limit = { has_country_flag = GER_socialization_reward_shipbuilding } add_to_variable = { GER_soc_reward_count = 1 } }
     remove_ideas = GER_socialization_reward_power_idea
     remove_ideas = GER_socialization_reward_armaments_idea
     remove_ideas = GER_socialization_reward_metalworking_idea
@@ -208,30 +222,12 @@ GER_socialization_refresh_industry_rewards = {
         }
         add_dynamic_modifier = { modifier = GER_socialization_industry_rewards_modifier }
     }
-    if = {
-        limit = {
-            OR = {
-                has_country_flag = GER_socialization_reward_railway
-                has_country_flag = GER_socialization_reward_mining
-                has_country_flag = GER_socialization_reward_power
-                has_country_flag = GER_socialization_reward_banking
-                has_country_flag = GER_socialization_reward_armaments
-                has_country_flag = GER_socialization_reward_metalworking
-                has_country_flag = GER_socialization_reward_chemicals
-                has_country_flag = GER_socialization_reward_electrical
-                has_country_flag = GER_socialization_reward_light_industry
-                has_country_flag = GER_socialization_reward_handicrafts
-                has_country_flag = GER_socialization_reward_shipbuilding
-            }
-            NOT = { has_idea = GER_socialization_industry_rewards_idea }
-        }
-        add_ideas = GER_socialization_industry_rewards_idea
-    }
     GER_socialization_sync_enterprises = yes
 }
 
 # 实业家对应行业社会化完成后（无论是否已在内阁任命），直接退场消失，其成果并入「社会化行业成果」民族精神
 GER_socialization_sync_enterprises = {
+    GER_soc_company_sync = yes
     if = {
         limit = { has_country_flag = GER_socialization_reward_chemicals }
         if = {
@@ -264,5 +260,173 @@ GER_socialization_sync_enterprises = {
             }
             retire_character = GER_05_03_Paul_Reusch
         }
+    }
+}
+
+# 行业社会化完成后，工业公司换成社会化后的公司：加成不变，已雇用的直接替换，不再花政治点数。每天由 GER_socialization_sync_enterprises 调用
+# 名字在 localisation/simp_chinese/replace/AOR_GER_mio_l_simp_chinese.yml；内战后的名字还没做
+GER_soc_company_sync = {
+    # 农业没有单独的奖励标记：点数达到 1000 才算完成
+    if = {
+        limit = {
+            has_country_flag = GER_soc_agri_started
+            check_variable = { GER_socialization_agriculture_points > 999 }
+            NOT = { has_country_flag = GER_soc_company_agriculture_ready }
+        }
+        set_country_flag = GER_soc_company_agriculture_ready
+    }
+    if = {
+        limit = { has_country_flag = GER_soc_company_agriculture_ready NOT = { has_country_flag = GER_soc_agri_started } }
+        clr_country_flag = GER_soc_company_agriculture_ready
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_mining has_idea = GER_gbag }
+        swap_ideas = { remove_idea = GER_gbag add_idea = GER_soc_company_mining }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_mining } has_idea = GER_soc_company_mining }
+        swap_ideas = { remove_idea = GER_soc_company_mining add_idea = GER_gbag }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_power has_idea = GER_rwe }
+        swap_ideas = { remove_idea = GER_rwe add_idea = GER_soc_company_power }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_power } has_idea = GER_soc_company_power }
+        swap_ideas = { remove_idea = GER_soc_company_power add_idea = GER_rwe }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_banking has_idea = GER_deutsche_bank }
+        swap_ideas = { remove_idea = GER_deutsche_bank add_idea = GER_soc_company_banking }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_banking } has_idea = GER_soc_company_banking }
+        swap_ideas = { remove_idea = GER_soc_company_banking add_idea = GER_deutsche_bank }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_armaments has_idea = krupp }
+        swap_ideas = { remove_idea = krupp add_idea = GER_soc_company_armaments }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_armaments } has_idea = GER_soc_company_armaments }
+        swap_ideas = { remove_idea = GER_soc_company_armaments add_idea = krupp }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_metalworking has_idea = GER_ghh }
+        swap_ideas = { remove_idea = GER_ghh add_idea = GER_soc_company_metalworking }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_metalworking } has_idea = GER_soc_company_metalworking }
+        swap_ideas = { remove_idea = GER_soc_company_metalworking add_idea = GER_ghh }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_chemicals has_idea = GER_bayer }
+        swap_ideas = { remove_idea = GER_bayer add_idea = GER_soc_company_chemicals }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_chemicals } has_idea = GER_soc_company_chemicals }
+        swap_ideas = { remove_idea = GER_soc_company_chemicals add_idea = GER_bayer }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_electrical has_idea = siemens }
+        swap_ideas = { remove_idea = siemens add_idea = GER_soc_company_electrical }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_electrical } has_idea = GER_soc_company_electrical }
+        swap_ideas = { remove_idea = GER_soc_company_electrical add_idea = siemens }
+    }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_light_industry has_idea = GER_oetker }
+        swap_ideas = { remove_idea = GER_oetker add_idea = GER_soc_company_light_industry }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_light_industry } has_idea = GER_soc_company_light_industry }
+        swap_ideas = { remove_idea = GER_soc_company_light_industry add_idea = GER_oetker }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_railway } has_idea = GER_soc_company_railway }
+        remove_ideas = GER_soc_company_railway
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_socialization_reward_handicrafts } has_idea = GER_soc_company_handicrafts }
+        remove_ideas = GER_soc_company_handicrafts
+    }
+    if = {
+        limit = { NOT = { has_country_flag = GER_soc_company_agriculture_ready } has_idea = GER_soc_company_agriculture }
+        remove_ideas = GER_soc_company_agriculture
+    }
+    # 军工组织原地改名：规模、资金、特质、方针和正在做的研究都保留；测试重置时改回原名
+    # 造船业
+    if = {
+        limit = {
+            has_dlc = "Arms Against Tyranny"
+            has_country_flag = GER_socialization_reward_shipbuilding
+            NOT = { has_country_flag = GER_soc_company_shipbuilding_renamed }
+        }
+        set_country_flag = GER_soc_company_shipbuilding_renamed
+        mio:GER_germaniawerft_organization = { set_mio_name_key = GER_soc_company_shipbuilding }
+        mio:GER_hdw_organization = { set_mio_name_key = GER_soc_company_hdw }
+        mio:GER_blohm_und_voss_organization = { set_mio_name_key = GER_soc_company_blohm_und_voss }
+        mio:GER_schichau_organization = { set_mio_name_key = GER_soc_company_schichau }
+    }
+    if = {
+        limit = {
+            has_dlc = "Arms Against Tyranny"
+            has_country_flag = GER_soc_company_shipbuilding_renamed
+            NOT = { has_country_flag = GER_socialization_reward_shipbuilding }
+        }
+        clr_country_flag = GER_soc_company_shipbuilding_renamed
+        mio:GER_germaniawerft_organization = { set_mio_name_key = GER_germaniawerft_organization }
+        mio:GER_hdw_organization = { set_mio_name_key = GER_hdw_organization }
+        mio:GER_blohm_und_voss_organization = { set_mio_name_key = GER_blohm_und_voss_organization }
+        mio:GER_schichau_organization = { set_mio_name_key = GER_schichau_organization }
+    }
+    # 军工产业
+    if = {
+        limit = {
+            has_dlc = "Arms Against Tyranny"
+            has_country_flag = GER_socialization_reward_armaments
+            NOT = { has_country_flag = GER_soc_company_armaments_renamed }
+        }
+        set_country_flag = GER_soc_company_armaments_renamed
+        mio:GER_rheinmetall_organization = { set_mio_name_key = GER_soc_company_rheinmetall }
+        mio:GER_mauser_organization = { set_mio_name_key = GER_soc_company_mauser }
+        mio:GER_carl_walther_organization = { set_mio_name_key = GER_soc_company_carl_walther }
+    }
+    if = {
+        limit = {
+            has_dlc = "Arms Against Tyranny"
+            has_country_flag = GER_soc_company_armaments_renamed
+            NOT = { has_country_flag = GER_socialization_reward_armaments }
+        }
+        clr_country_flag = GER_soc_company_armaments_renamed
+        mio:GER_rheinmetall_organization = { set_mio_name_key = GER_rheinmetall_organization }
+        mio:GER_mauser_organization = { set_mio_name_key = GER_mauser_organization }
+        mio:GER_carl_walther_organization = { set_mio_name_key = GER_carl_walther_organization }
+    }
+    # 金属加工与机器制造
+    if = {
+        limit = {
+            has_dlc = "Arms Against Tyranny"
+            has_country_flag = GER_socialization_reward_metalworking
+            NOT = { has_country_flag = GER_soc_company_metalworking_renamed }
+        }
+        set_country_flag = GER_soc_company_metalworking_renamed
+        mio:GER_junkers_organization = { set_mio_name_key = GER_soc_company_junkers }
+        mio:GER_dornier_organization = { set_mio_name_key = GER_soc_company_dornier }
+        mio:GER_albatros_organization = { set_mio_name_key = GER_soc_company_albatros }
+        mio:GER_zeppelin_airship_organization = { set_mio_name_key = GER_soc_company_zeppelin_airship }
+    }
+    if = {
+        limit = {
+            has_dlc = "Arms Against Tyranny"
+            has_country_flag = GER_soc_company_metalworking_renamed
+            NOT = { has_country_flag = GER_socialization_reward_metalworking }
+        }
+        clr_country_flag = GER_soc_company_metalworking_renamed
+        mio:GER_junkers_organization = { set_mio_name_key = GER_junkers_organization }
+        mio:GER_dornier_organization = { set_mio_name_key = GER_dornier_organization }
+        mio:GER_albatros_organization = { set_mio_name_key = GER_albatros_organization }
+        mio:GER_zeppelin_airship_organization = { set_mio_name_key = GER_zeppelin_airship_organization }
     }
 }

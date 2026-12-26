@@ -802,6 +802,235 @@ country_event = {
 
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 凡尔赛条约生效：割让、托管与公投
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 日期在 common/on_actions/AOR_GER_versailles_on_actions.txt。正文（.d）待补。
+
+# 1920.8.1 凡尔赛条约正式生效：割让与托管（法国不获得核心）
+country_event = {
+	id = AOR_GER_versailles.12
+	title = AOR_GER_versailles.12.t
+	desc = AOR_GER_versailles.12.d
+	picture = GFX_news_event_generic_sign_treaty2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { BNL = { exists = yes } 836 = { is_owned_by = GER } }
+				BNL = { transfer_state = 836 }
+				836 = { add_core_of = BNL }
+			}
+			if = {
+				limit = { POL = { exists = yes } 86 = { is_owned_by = GER } }
+				POL = { transfer_state = 86 }
+				86 = { add_core_of = POL }
+			}
+			if = {
+				limit = { POL = { exists = yes } 807 = { is_owned_by = GER } }
+				POL = { transfer_state = 807 }
+				807 = { add_core_of = POL }
+			}
+			if = {
+				limit = { FRA = { exists = yes } 85 = { is_owned_by = GER } }
+				FRA = { transfer_state = 85 }
+				if = { limit = { 85 = { NOT = { has_dynamic_modifier = { modifier = AOR_GER_entente_administration } } } } 85 = { add_dynamic_modifier = { modifier = AOR_GER_entente_administration } } }
+				85 = { set_demilitarized_zone = yes }
+			}
+			if = {
+				limit = { FRA = { exists = yes } 188 = { is_owned_by = GER } }
+				FRA = { transfer_state = 188 }
+				if = { limit = { 188 = { NOT = { has_dynamic_modifier = { modifier = AOR_GER_entente_administration } } } } 188 = { add_dynamic_modifier = { modifier = AOR_GER_entente_administration } } }
+			}
+			if = {
+				limit = { FRA = { exists = yes } 42 = { is_owned_by = GER } }
+				FRA = { transfer_state = 42 }
+				if = { limit = { 42 = { NOT = { has_dynamic_modifier = { modifier = AOR_GER_saar_league_administration } } } } 42 = { add_dynamic_modifier = { modifier = AOR_GER_saar_league_administration } } }
+				42 = { set_demilitarized_zone = yes }
+			}
+			set_variable = { GER_region_OV_EUPEN_MALMEDY_shown = 1 }
+			set_variable = { GER_region_OV_POSEN_WPRUSSIA_shown = 1 }
+			set_variable = { GER_region_OV_MEMEL_shown = 1 }
+			set_variable = { GER_region_OV_SAAR_bump_A_shown = 1 }
+			set_variable = { GER_region_OV_SAAR_bump_B_shown = 1 }
+			GER_region_game_sync_frames = yes
+		}
+	}
+
+	option = {
+		name = AOR_GER_versailles.12.a
+		custom_effect_tooltip = AOR_GER_versailles.12.tt
+	}
+}
+
+# 1920.9.2 卡托维茨（762）与格莱维茨（1134）移交国际委员会；上西里西亚（67）始终留在德国。用 SIL 这个标签，显示名换成国际委员会
+country_event = {
+	id = AOR_GER_versailles.13
+	title = AOR_GER_versailles.13.t
+	desc = AOR_GER_versailles.13.d
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { 762 = { is_owned_by = GER } }
+				762 = { add_core_of = SIL }
+			}
+			if = {
+				limit = { 1134 = { is_owned_by = GER } }
+				1134 = { add_core_of = SIL }
+			}
+			if = { limit = { SIL = { exists = no } } release = SIL }
+			if = {
+				limit = { SIL = { exists = yes } 762 = { is_owned_by = GER } }
+				SIL = { transfer_state = 762 }
+			}
+			if = {
+				limit = { SIL = { exists = yes } 1134 = { is_owned_by = GER } }
+				SIL = { transfer_state = 1134 }
+			}
+			SIL = { set_cosmetic_tag = AOR_GER_plebiscite_commission load_focus_tree = AOR_general }
+			if = { limit = { SIL = { exists = yes } ENG = { exists = yes NOT = { has_guaranteed = SIL } } } ENG = { give_guarantee = SIL } }
+			if = { limit = { SIL = { exists = yes } FRA = { exists = yes NOT = { has_guaranteed = SIL } } } FRA = { give_guarantee = SIL } }
+		}
+	}
+
+	option = {
+		name = AOR_GER_versailles.13.a
+		custom_effect_tooltip = AOR_GER_versailles.13.tt
+	}
+}
+
+# 1920.9.5 阿伦施泰因移交国际委员会
+country_event = {
+	id = AOR_GER_versailles.14
+	title = AOR_GER_versailles.14.t
+	desc = AOR_GER_versailles.14.d
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { 864 = { is_owned_by = GER } }
+				864 = { add_core_of = SIL }
+			}
+			if = { limit = { SIL = { exists = no } } release = SIL }
+			if = {
+				limit = { SIL = { exists = yes } 864 = { is_owned_by = GER } }
+				SIL = { transfer_state = 864 }
+			}
+			SIL = { set_cosmetic_tag = AOR_GER_plebiscite_commission load_focus_tree = AOR_general }
+			if = { limit = { SIL = { exists = yes } ENG = { exists = yes NOT = { has_guaranteed = SIL } } } ENG = { give_guarantee = SIL } }
+			if = { limit = { SIL = { exists = yes } FRA = { exists = yes NOT = { has_guaranteed = SIL } } } FRA = { give_guarantee = SIL } }
+			set_variable = { GER_region_OV_EP_southwest_shown = 1 }
+			GER_region_game_sync_frames = yes
+		}
+	}
+
+	option = {
+		name = AOR_GER_versailles.14.a
+		custom_effect_tooltip = AOR_GER_versailles.14.tt
+	}
+}
+
+# 1921.1.31 阿伦施泰因公投（百分之百留在德国）
+country_event = {
+	id = AOR_GER_versailles.15
+	title = AOR_GER_versailles.15.t
+	desc = AOR_GER_versailles.15.d
+	picture = GFX_news_event_election_vote
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = AOR_allenstein_german
+		}
+	}
+
+	option = {
+		name = AOR_GER_versailles.15.a
+		custom_effect_tooltip = AOR_GER_versailles.15.tt
+	}
+}
+
+# 1921.3.8 阿伦施泰因归还德国
+country_event = {
+	id = AOR_GER_versailles.16
+	title = AOR_GER_versailles.16.t
+	desc = AOR_GER_versailles.16.d
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { 864 = { is_owned_by = SIL } }
+				GER = { transfer_state = 864 }
+			}
+			864 = { remove_core_of = SIL }
+			clear_variable = GER_region_OV_EP_southwest_shown
+			GER_region_game_sync_frames = yes
+		}
+	}
+
+	option = {
+		name = AOR_GER_versailles.16.a
+		custom_effect_tooltip = AOR_GER_versailles.16.tt
+	}
+}
+
+# 1921.6.1 巴黎公约：但泽自由市成立，波兰的附庸
+country_event = {
+	id = AOR_GER_versailles.17
+	title = AOR_GER_versailles.17.t
+	desc = AOR_GER_versailles.17.d
+	picture = GFX_news_event_generic_sign_treaty2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { 85 = { is_owned_by = FRA } POL = { exists = yes } DNZ = { exists = no } }
+				85 = { add_core_of = DNZ }
+				85 = { remove_dynamic_modifier = { modifier = AOR_GER_entente_administration } }
+				FRA = { release = DNZ }
+				if = { limit = { DNZ = { exists = no } } DNZ = { transfer_state = 85 } }
+				POL = { puppet = DNZ }
+				85 = { set_demilitarized_zone = yes }
+			}
+		}
+	}
+
+	option = {
+		name = AOR_GER_versailles.17.a
+		custom_effect_tooltip = AOR_GER_versailles.17.tt
+	}
+}
+
+# 1923.8.7 立陶宛武装起义：梅梅尔归立陶宛。地块在 on_daily_LIT 里移交（那时德国可能已在内战），这里只通知德国
+country_event = {
+	id = AOR_GER_versailles.18
+	title = AOR_GER_versailles.18.t
+	desc = AOR_GER_versailles.18.d
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_versailles.18.a
+		custom_effect_tooltip = AOR_GER_versailles.18.tt
+	}
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 成长型内阁
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 
@@ -1658,6 +1887,778 @@ country_event = {
 		custom_effect_tooltip = AOR_GER_silesia_crisis.11.tt
 		hidden_effect = {
 			GER_region_silesia_apply_result = yes # 地图还没全开时先记着，全开时补做
+			GER_region_game_sync_frames = yes
+		}
+	}
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 第二次西里西亚危机
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 1921.3.25 由 common/on_actions/AOR_GER_weimar_on_actions.txt 启动（第三阶段国策开放之后），日期全部在 .12 里排好。
+# 计分、结算、地区界面的锁定见 common/scripted_effects/GER_silesia_crisis_2.txt。选项效果数值为拟定，待审。
+# 配图还没有，先借用通用新闻图。
+
+# 1921.3.25 上西里西亚公投（整条危机的日期都在这里排好）
+country_event = {
+	id = AOR_GER_silesia_crisis.12
+	title = AOR_GER_silesia_crisis.12.t
+	desc = AOR_GER_silesia_crisis.12.desc
+	picture = GFX_news_event_election_vote
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			GER_silesia2_begin = yes
+			country_event = { id = AOR_GER_silesia_crisis.13 days = 1 } # 1921.3.26
+			country_event = { id = AOR_GER_silesia_crisis.14 days = 8 } # 1921.4.2
+			country_event = { id = AOR_GER_silesia_crisis.15 days = 37 } # 1921.5.1
+			country_event = { id = AOR_GER_silesia_crisis.16 days = 38 } # 1921.5.2
+			country_event = { id = AOR_GER_silesia_crisis.17 days = 39 } # 1921.5.3
+			country_event = { id = AOR_GER_silesia_crisis.18 days = 44 } # 1921.5.8
+			country_event = { id = AOR_GER_silesia_crisis.19 days = 49 } # 1921.5.13
+			country_event = { id = AOR_GER_silesia_crisis.20 days = 51 } # 1921.5.15
+			country_event = { id = AOR_GER_silesia_crisis.23 days = 54 } # 1921.5.18
+			country_event = { id = AOR_GER_silesia_crisis.27 days = 56 } # 1921.5.20
+			country_event = { id = AOR_GER_silesia_crisis.30 days = 57 } # 1921.5.21
+			country_event = { id = AOR_GER_silesia_crisis.38 days = 95 } # 1921.6.28
+			country_event = { id = AOR_GER_silesia_crisis.43 days = 96 } # 1921.6.29
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.12.a
+		add_stability = 0.02
+		ENG = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_plebiscite } }
+	}
+}
+
+# 1921.3.26 波兰的公然挑衅
+country_event = {
+	id = AOR_GER_silesia_crisis.13
+	title = AOR_GER_silesia_crisis.13.t
+	desc = AOR_GER_silesia_crisis.13.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.13.a
+		add_war_support = 0.02
+	}
+}
+
+# 1921.4.2 英国表示担忧
+country_event = {
+	id = AOR_GER_silesia_crisis.14
+	title = AOR_GER_silesia_crisis.14.t
+	desc = AOR_GER_silesia_crisis.14.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.14.a
+		ENG = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_concern } }
+	}
+}
+
+# 1921.5.1 小道消息
+country_event = {
+	id = AOR_GER_silesia_crisis.15
+	title = AOR_GER_silesia_crisis.15.t
+	desc = AOR_GER_silesia_crisis.15.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.15.a
+		add_political_power = 15
+	}
+}
+
+# 1921.5.2 波兰裔矿工大罢工
+country_event = {
+	id = AOR_GER_silesia_crisis.16
+	title = AOR_GER_silesia_crisis.16.t
+	desc = AOR_GER_silesia_crisis.16.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.16.a
+		add_stability = -0.02
+	}
+}
+
+# 1921.5.3 暴动：危机正式开始，西里西亚的其他决议从这一刻起不能点
+country_event = {
+	id = AOR_GER_silesia_crisis.17
+	title = AOR_GER_silesia_crisis.17.t
+	desc = AOR_GER_silesia_crisis.17.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.17.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.17.tt
+		add_stability = -0.03
+		hidden_effect = {
+			GER_silesia2_open_phase = yes
+		}
+	}
+}
+
+# 1921.5.8 组建自由军团：秘密支持 / 呼吁和平
+country_event = {
+	id = AOR_GER_silesia_crisis.18
+	title = AOR_GER_silesia_crisis.18.t
+	desc = AOR_GER_silesia_crisis.18.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.18.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.18.a.tt
+		add_war_support = 0.03
+		FRA = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_freikorps } }
+		hidden_effect = {
+			set_country_flag = GER_silesia2_secret
+			clr_country_flag = GER_silesia2_peace
+			add_to_variable = { GER_SPD_right_support = 2 }
+			GER_SPD_refresh_support_effect = yes
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.18.b
+		custom_effect_tooltip = AOR_GER_silesia_crisis.18.b.tt
+		ENG = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_restraint } }
+		FRA = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_restraint } }
+		hidden_effect = {
+			set_country_flag = GER_silesia2_peace
+			clr_country_flag = GER_silesia2_secret
+			add_to_variable = { GER_SPD_left_support = 2 }
+			GER_SPD_refresh_support_effect = yes
+		}
+	}
+}
+
+# 1921.5.13 英法裂隙
+country_event = {
+	id = AOR_GER_silesia_crisis.19
+	title = AOR_GER_silesia_crisis.19.t
+	desc = AOR_GER_silesia_crisis.19.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.19.a
+		ENG = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_rift } }
+	}
+}
+
+# 1921.5.15（隐藏）按 5.8 的选择分支：秘密支持 → 罗斯巴赫旅到达；呼吁和平 → 罗斯巴赫旅独走
+country_event = {
+	id = AOR_GER_silesia_crisis.20
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = GER_silesia2_secret }
+			country_event = { id = AOR_GER_silesia_crisis.22 }
+		}
+		else = {
+			set_country_flag = GER_silesia2_peace
+			country_event = { id = AOR_GER_silesia_crisis.21 }
+		}
+	}
+}
+
+# 1921.5.15 罗斯巴赫旅独走（呼吁和平）
+country_event = {
+	id = AOR_GER_silesia_crisis.21
+	title = AOR_GER_silesia_crisis.21.t
+	desc = AOR_GER_silesia_crisis.21.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.21.a
+		add_stability = -0.02
+		FRA = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_freikorps } }
+	}
+}
+
+# 1921.5.15 罗斯巴赫旅到达（秘密支持）：允许 / 不允许
+country_event = {
+	id = AOR_GER_silesia_crisis.22
+	title = AOR_GER_silesia_crisis.22.t
+	desc = AOR_GER_silesia_crisis.22.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.22.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.22.a.tt
+		army_experience = 5
+		FRA = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_intervention } }
+		hidden_effect = {
+			set_country_flag = GER_silesia2_allowed
+			add_to_variable = { GER_SPD_unity = -5 }
+			GER_SPD_refresh_unity_effect = yes
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.22.b
+		custom_effect_tooltip = AOR_GER_silesia_crisis.22.b.tt
+		add_political_power = -15
+	}
+}
+
+# 1921.5.18（隐藏）80% 波兰军烧杀抢掠：和平 +2 / 不允许 +1 / 允许 0
+country_event = {
+	id = AOR_GER_silesia_crisis.23
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			80 = {
+				if = { limit = { has_country_flag = GER_silesia2_peace } country_event = { id = AOR_GER_silesia_crisis.24 } }
+				else_if = { limit = { has_country_flag = GER_silesia2_allowed } country_event = { id = AOR_GER_silesia_crisis.26 } }
+				else = { country_event = { id = AOR_GER_silesia_crisis.25 } }
+			}
+			20 = { }
+		}
+	}
+}
+
+# 向协约国递交报告（和平）
+country_event = {
+	id = AOR_GER_silesia_crisis.24
+	title = AOR_GER_silesia_crisis.24.t
+	desc = AOR_GER_silesia_crisis.24.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 2 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.24.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.24.tt
+		ENG = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_report } }
+	}
+}
+
+# 自由军团阻止暴行（不允许其他军团参加）
+country_event = {
+	id = AOR_GER_silesia_crisis.25
+	title = AOR_GER_silesia_crisis.25.t
+	desc = AOR_GER_silesia_crisis.25.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.25.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.25.tt
+		add_war_support = 0.02
+	}
+}
+
+# 自由军团亦涉暴行（允许其他军团参加）
+country_event = {
+	id = AOR_GER_silesia_crisis.26
+	title = AOR_GER_silesia_crisis.26.t
+	desc = AOR_GER_silesia_crisis.26.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.26.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.26.tt
+		add_stability = -0.01
+		ENG = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_atrocity } }
+	}
+}
+
+# 1921.5.20（隐藏）50% 波兰装甲列车：允许 → 击退 +1；不允许或和平 → 无人可敌 0
+country_event = {
+	id = AOR_GER_silesia_crisis.27
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			50 = {
+				if = { limit = { has_country_flag = GER_silesia2_allowed } country_event = { id = AOR_GER_silesia_crisis.28 } }
+				else = { country_event = { id = AOR_GER_silesia_crisis.29 } }
+			}
+			50 = { }
+		}
+	}
+}
+
+# 装甲列车被击退
+country_event = {
+	id = AOR_GER_silesia_crisis.28
+	title = AOR_GER_silesia_crisis.28.t
+	desc = AOR_GER_silesia_crisis.28.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.28.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.28.tt
+		army_experience = 5
+	}
+}
+
+# 装甲列车无人可敌
+country_event = {
+	id = AOR_GER_silesia_crisis.29
+	title = AOR_GER_silesia_crisis.29.t
+	desc = AOR_GER_silesia_crisis.29.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.29.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.29.tt
+		add_war_support = -0.02
+	}
+}
+
+# 1921.5.21（隐藏）圣安娜山：和平 → 自由军团独走 0；秘密支持 → 柏林宣布进攻 +1
+country_event = {
+	id = AOR_GER_silesia_crisis.30
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = GER_silesia2_secret }
+			country_event = { id = AOR_GER_silesia_crisis.32 }
+		}
+		else = { country_event = { id = AOR_GER_silesia_crisis.31 } }
+	}
+}
+
+# 自由军团独走：战果随机
+country_event = {
+	id = AOR_GER_silesia_crisis.31
+	title = AOR_GER_silesia_crisis.31.t
+	desc = AOR_GER_silesia_crisis.31.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.31.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.31.tt
+		add_political_power = -15
+		hidden_effect = {
+			random_list = {
+				1 = { country_event = { id = AOR_GER_silesia_crisis.33 days = 2 } }
+				1 = { country_event = { id = AOR_GER_silesia_crisis.34 days = 2 } }
+				1 = { country_event = { id = AOR_GER_silesia_crisis.35 days = 2 } }
+			}
+		}
+	}
+}
+
+# 柏林宣布进攻：三面包抄 +2 / 正面猛攻 +1 / 侧后偷袭 0，两天后出结果
+country_event = {
+	id = AOR_GER_silesia_crisis.32
+	title = AOR_GER_silesia_crisis.32.t
+	desc = AOR_GER_silesia_crisis.32.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.32.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.32.a.tt
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 2 }
+			country_event = { id = AOR_GER_silesia_crisis.33 days = 2 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.32.b
+		custom_effect_tooltip = AOR_GER_silesia_crisis.32.b.tt
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 1 }
+			country_event = { id = AOR_GER_silesia_crisis.34 days = 2 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.32.c
+		custom_effect_tooltip = AOR_GER_silesia_crisis.32.c.tt
+		hidden_effect = {
+			country_event = { id = AOR_GER_silesia_crisis.35 days = 2 }
+		}
+	}
+}
+
+# 圣安娜山：大获全胜
+country_event = {
+	id = AOR_GER_silesia_crisis.33
+	title = AOR_GER_silesia_crisis.33.t
+	desc = AOR_GER_silesia_crisis.33.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.33.a
+		add_war_support = 0.05
+		army_experience = 5
+		add_manpower = -200
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = GER_silesia2_secret
+					NOT = { has_country_flag = GER_silesia2_allowed }
+				}
+				country_event = { id = AOR_GER_silesia_crisis.36 days = 5 }
+			}
+			else = { country_event = { id = AOR_GER_silesia_crisis.37 days = 5 } }
+		}
+	}
+}
+
+# 圣安娜山：惨胜
+country_event = {
+	id = AOR_GER_silesia_crisis.34
+	title = AOR_GER_silesia_crisis.34.t
+	desc = AOR_GER_silesia_crisis.34.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.34.a
+		add_war_support = 0.02
+		add_manpower = -1000
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = GER_silesia2_secret
+					NOT = { has_country_flag = GER_silesia2_allowed }
+				}
+				country_event = { id = AOR_GER_silesia_crisis.36 days = 5 }
+			}
+			else = { country_event = { id = AOR_GER_silesia_crisis.37 days = 5 } }
+		}
+	}
+}
+
+# 圣安娜山：苦战
+country_event = {
+	id = AOR_GER_silesia_crisis.35
+	title = AOR_GER_silesia_crisis.35.t
+	desc = AOR_GER_silesia_crisis.35.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.35.a
+		add_war_support = -0.02
+		add_manpower = -600
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = GER_silesia2_secret
+					NOT = { has_country_flag = GER_silesia2_allowed }
+				}
+				country_event = { id = AOR_GER_silesia_crisis.36 days = 5 }
+			}
+			else = { country_event = { id = AOR_GER_silesia_crisis.37 days = 5 } }
+		}
+	}
+}
+
+# 升旗：共和国旗（不允许其他军团参加）
+country_event = {
+	id = AOR_GER_silesia_crisis.36
+	title = AOR_GER_silesia_crisis.36.t
+	desc = AOR_GER_silesia_crisis.36.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.36.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.36.tt
+		add_stability = 0.02
+		hidden_effect = {
+			add_to_variable = { GER_SPD_unity = 3 }
+			GER_SPD_refresh_unity_effect = yes
+		}
+	}
+}
+
+# 升旗：帝国旗（和平，或允许其他军团参加）
+country_event = {
+	id = AOR_GER_silesia_crisis.37
+	title = AOR_GER_silesia_crisis.37.t
+	desc = AOR_GER_silesia_crisis.37.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.37.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.37.tt
+		add_stability = -0.02
+		add_popularity = { ideology = Absolutism popularity = 0.01 }
+		hidden_effect = {
+			add_to_variable = { GER_SPD_unity = -5 }
+			GER_SPD_refresh_unity_effect = yes
+		}
+	}
+}
+
+# 1921.6.28（隐藏）协约国要求解散自由军团：和平 → 中央党好感（联盟凝聚力 < 60）低则布劳恩失败 -1，否则霍费尔成功 +2；不允许 → 搪塞 0；允许 → 暴动 -1
+country_event = {
+	id = AOR_GER_silesia_crisis.38
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = GER_silesia2_peace }
+			if = { limit = { check_variable = { GER_yihui_cohesion < 60 } } country_event = { id = AOR_GER_silesia_crisis.39 } }
+			else = { country_event = { id = AOR_GER_silesia_crisis.40 } }
+		}
+		else_if = { limit = { has_country_flag = GER_silesia2_allowed } country_event = { id = AOR_GER_silesia_crisis.42 } }
+		else = { country_event = { id = AOR_GER_silesia_crisis.41 } }
+	}
+}
+
+# 布劳恩调停失败
+country_event = {
+	id = AOR_GER_silesia_crisis.39
+	title = AOR_GER_silesia_crisis.39.t
+	desc = AOR_GER_silesia_crisis.39.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = -1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.39.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.39.tt
+		add_stability = -0.02
+		hidden_effect = {
+			add_to_variable = { GER_yihui_cohesion = -5 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+		}
+	}
+}
+
+# 霍费尔调停成功
+country_event = {
+	id = AOR_GER_silesia_crisis.40
+	title = AOR_GER_silesia_crisis.40.t
+	desc = AOR_GER_silesia_crisis.40.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = 2 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.40.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.40.tt
+		add_stability = 0.02
+		hidden_effect = {
+			add_to_variable = { GER_yihui_cohesion = 10 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+		}
+	}
+}
+
+# 搪塞协约
+country_event = {
+	id = AOR_GER_silesia_crisis.41
+	title = AOR_GER_silesia_crisis.41.t
+	desc = AOR_GER_silesia_crisis.41.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.41.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.41.tt
+		FRA = { add_opinion_modifier = { target = GER modifier = AOR_GER_silesia2_evasion } }
+	}
+}
+
+# 自由军团暴动
+country_event = {
+	id = AOR_GER_silesia_crisis.42
+	title = AOR_GER_silesia_crisis.42.t
+	desc = AOR_GER_silesia_crisis.42.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_to_variable = { GER_silesia2_score = -1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_silesia_crisis.42.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.42.tt
+		add_stability = -0.05
+		add_war_support = -0.03
+		add_popularity = { ideology = Absolutism popularity = 0.02 }
+	}
+}
+
+# 1921.6.29（隐藏）裁决：小于 0 波兰胜利 / 0-4 法国方案 / 5-9 英国方案 / 10 以上 自治
+country_event = {
+	id = AOR_GER_silesia_crisis.43
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		GER_silesia2_settle = yes
+	}
+}
+
+# 结局 1 波兰胜利：上西里西亚、卡托维茨、格莱维茨全部归波兰
+country_event = {
+	id = AOR_GER_silesia_crisis.44
+	title = AOR_GER_silesia_crisis.44.t
+	desc = AOR_GER_silesia_crisis.44.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.44.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.44.tt
+		add_stability = -0.10
+		add_war_support = -0.05
+		add_popularity = { ideology = Absolutism popularity = 0.05 }
+		if = { limit = { POL = { exists = yes } } POL = { transfer_state = 762 transfer_state = 1134 } }
+		hidden_effect = {
+			add_to_variable = { GER_SPD_unity = -20 }
+			GER_SPD_refresh_unity_effect = yes
+			add_to_variable = { GER_yihui_cohesion = -20 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			GER_silesia2_apply_result = yes
+			GER_region_game_sync_frames = yes
+		}
+	}
+}
+
+# 结局 2 法国方案：卡托维茨、格莱维茨归波兰（地图盖板 A）
+country_event = {
+	id = AOR_GER_silesia_crisis.45
+	title = AOR_GER_silesia_crisis.45.t
+	desc = AOR_GER_silesia_crisis.45.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.45.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.45.tt
+		add_stability = -0.05
+		add_popularity = { ideology = Absolutism popularity = 0.03 }
+		if = { limit = { POL = { exists = yes } } POL = { transfer_state = 762 transfer_state = 1134 } }
+		hidden_effect = {
+			add_to_variable = { GER_SPD_unity = -10 }
+			GER_SPD_refresh_unity_effect = yes
+			add_to_variable = { GER_yihui_cohesion = -10 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			GER_silesia2_apply_result = yes
+			GER_region_game_sync_frames = yes
+		}
+	}
+}
+
+# 结局 3 英国方案：卡托维茨归波兰（地图盖板 B）
+country_event = {
+	id = AOR_GER_silesia_crisis.46
+	title = AOR_GER_silesia_crisis.46.t
+	desc = AOR_GER_silesia_crisis.46.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.46.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.46.tt
+		add_stability = 0.03
+		add_political_power = 50
+		add_popularity = { ideology = Absolutism popularity = 0.02 }
+		if = { limit = { POL = { exists = yes } } POL = { transfer_state = 762 } }
+		GER = { transfer_state = 1134 }
+		hidden_effect = {
+			add_to_variable = { GER_SPD_unity = 5 }
+			GER_SPD_refresh_unity_effect = yes
+			add_to_variable = { GER_yihui_cohesion = 5 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			GER_silesia2_apply_result = yes
+			GER_region_game_sync_frames = yes
+		}
+	}
+}
+
+# 结局 4 自治：全部留在德国
+country_event = {
+	id = AOR_GER_silesia_crisis.47
+	title = AOR_GER_silesia_crisis.47.t
+	desc = AOR_GER_silesia_crisis.47.desc
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_silesia_crisis.47.a
+		custom_effect_tooltip = AOR_GER_silesia_crisis.47.tt
+		add_stability = 0.05
+		add_political_power = 100
+		GER = { transfer_state = 762 }
+		GER = { transfer_state = 1134 }
+		hidden_effect = {
+			add_to_variable = { GER_SPD_unity = 10 }
+			GER_SPD_refresh_unity_effect = yes
+			add_to_variable = { GER_yihui_cohesion = 10 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			GER_silesia2_apply_result = yes
 			GER_region_game_sync_frames = yes
 		}
 	}

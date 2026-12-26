@@ -1,0 +1,114 @@
+# 第二次西里西亚危机。事件链：events/AOR_GER_events.txt 的 AOR_GER_silesia_crisis.12 - .47；启动：common/on_actions/AOR_GER_weimar_on_actions.txt
+#   GER_silesia2_score    总分（只在结算时比较）
+#   GER_silesia2_peace    5.8 呼吁和平；GER_silesia2_secret 5.8 秘密支持；GER_silesia2_allowed 5.15 允许其他军团参加
+#   GER_silesia2_phase    5.3 - 6.29 进行中：西里西亚(7)的其他决议不出现、也不能点（判断见 GER_silesia2_region_locked）
+#   GER_silesia2_settled  已结束（国策“等待第二次西里西亚事件的结束”用；1921.8.28 国会选举可以用 has_country_flag 的 days > 44 判断）
+#   GER_silesia2_result   1 波兰胜利 / 2 法国方案 / 3 英国方案 / 4 自治
+
+# 3.25：清零，并计入第一次危机的结果（成功 0，失败 -1）
+GER_silesia2_begin = {
+    GER_silesia2_reset = yes
+    set_country_flag = AOR_GER_silesia2_started
+    set_variable = { GER_silesia2_score = 0 }
+    if = {
+        limit = { check_variable = { GER_region_silesia_result = 2 } }
+        add_to_variable = { GER_silesia2_score = -1 }
+    }
+}
+
+# 5.3 暴动的按钮：打开国中之国并选中西里西亚。进行中的反革命行动先停掉，危机期间也不再出现
+GER_silesia2_open_phase = {
+    if = {
+        limit = { NOT = { has_country_flag = GER_silesia2_settled } }
+        set_country_flag = GER_silesia2_phase
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R07_open = 1 } } }
+            set_variable = { GER_region_R07_open = 1 }
+            set_variable = { GER_region_R07_state = 2 }
+            set_variable = { GER_region_R07_support = 15 }
+            set_variable = { GER_region_R07_control = 5 }
+            set_variable = { GER_region_R07_leader = 11 }
+        }
+        set_variable = { GER_region_R07_cr_days = 0 }
+        set_variable = { GER_region_R07_cr_mark = 0 }
+        set_variable = { GER_region_R07_cr_block = 90 }
+        set_variable = { GER_region_selected = 7 }
+        set_country_flag = GER_region_game_open
+        GER_region_game_sync_frames = yes
+    }
+}
+
+# 6.29 裁决
+GER_silesia2_settle = {
+    if = {
+        limit = { NOT = { has_country_flag = GER_silesia2_settled } }
+        set_country_flag = GER_silesia2_settled
+        clr_country_flag = GER_silesia2_phase
+        set_variable = { GER_region_R07_cr_block = 0 }
+        if = { limit = { GER_silesia2_entente_friendly = yes } add_to_variable = { GER_silesia2_score = 3 } }
+        if = { limit = { GER_silesia2_party_united = yes } add_to_variable = { GER_silesia2_score = 1 } }
+        if = { limit = { GER_silesia2_parliament_support = yes } add_to_variable = { GER_silesia2_score = 1 } }
+        else = { add_to_variable = { GER_silesia2_score = -1 } }
+        if = {
+            limit = { check_variable = { GER_silesia2_score > 9 } }
+            set_variable = { GER_silesia2_result = 4 }
+            country_event = { id = AOR_GER_silesia_crisis.47 }
+        }
+        else_if = {
+            limit = { check_variable = { GER_silesia2_score > 4 } }
+            set_variable = { GER_silesia2_result = 3 }
+            country_event = { id = AOR_GER_silesia_crisis.46 }
+        }
+        else_if = {
+            limit = { check_variable = { GER_silesia2_score > -1 } }
+            set_variable = { GER_silesia2_result = 2 }
+            country_event = { id = AOR_GER_silesia_crisis.45 }
+        }
+        else = {
+            set_variable = { GER_silesia2_result = 1 }
+            country_event = { id = AOR_GER_silesia_crisis.44 }
+        }
+        GER_region_game_sync_frames = yes
+    }
+}
+
+# 上西里西亚(67)始终留在德国，只有卡托维茨(762)、格莱维茨(1134)会割让
+# 结局对地区博弈的影响（结局按钮、以及地图全开时调用，可重复执行）
+GER_silesia2_apply_result = {
+    if = {
+        limit = { has_country_flag = GER_silesia2_settled }
+        762 = { remove_core_of = SIL }
+        1134 = { remove_core_of = SIL }
+        # 判给波兰的地块由波兰获得核心
+        if = { limit = { 762 = { is_owned_by = POL } } 762 = { add_core_of = POL } }
+        if = { limit = { 1134 = { is_owned_by = POL } } 1134 = { add_core_of = POL } }
+        if = {
+            limit = { check_variable = { GER_silesia2_result < 3 } }
+            set_variable = { GER_region_R07_state = 4 }
+            set_variable = { GER_region_R07_support = 0 }
+            set_variable = { GER_region_R07_control = 0 }
+            set_variable = { GER_region_OV_SIL_planA_1134_762_shown = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { GER_silesia2_result < 4 } }
+            set_variable = { GER_region_R07_state = 9 }
+            set_variable = { GER_region_OV_SIL_planB_762_shown = 1 }
+        }
+        else = {
+            set_variable = { GER_region_R07_state = 8 }
+            set_variable = { GER_region_R07_support = 60 }
+            set_variable = { GER_region_R07_control = 60 }
+            set_country_flag = GER_silesia_autonomy
+        }
+    }
+}
+
+GER_silesia2_reset = {
+    clr_country_flag = GER_silesia2_peace
+    clr_country_flag = GER_silesia2_secret
+    clr_country_flag = GER_silesia2_allowed
+    clr_country_flag = GER_silesia2_phase
+    clr_country_flag = GER_silesia2_settled
+    clear_variable = GER_silesia2_score
+    clear_variable = GER_silesia2_result
+}

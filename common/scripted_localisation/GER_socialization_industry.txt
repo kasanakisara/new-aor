@@ -44,11 +44,13 @@ defined_text = {
 defined_text = {
     name = GER_socialization_progress_tooltip_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 12 } } localization_key = GER_socialization_progress_tooltip_finished }
+    text = { trigger = { GER_soc_agri_is_waiting = yes } localization_key = GER_socialization_progress_tooltip_waiting }
     text = { localization_key = GER_socialization_progress_tooltip_running }
 }
 defined_text = {
     name = GER_socialization_timer_display
     text = { trigger = { check_variable = { GER_socialization_active_industry = 12 } } localization_key = GER_socialization_timer_finished }
+    text = { trigger = { GER_soc_agri_is_waiting = yes } localization_key = GER_socialization_timer_waiting }
     text = { localization_key = GER_socialization_timer_running }
 }
 defined_text = {
@@ -64,7 +66,7 @@ defined_text = {
     text = { trigger = { check_variable = { GER_socialization_active_industry = 2 } } localization_key = GER_socialization_power_reward_tt }
     text = { trigger = { check_variable = { GER_socialization_active_industry = 1 } } localization_key = GER_socialization_mining_reward_tt }
     text = { trigger = { check_variable = { GER_socialization_active_industry = 0 } } localization_key = GER_socialization_railway_reward_tt }
-    text = { localization_key = GER_socialization_agriculture_tt }
+    text = { localization_key = GER_socialization_agriculture_reward_tt }
 }
 
 defined_text = {
@@ -157,6 +159,7 @@ defined_text = {
 
 defined_text = {
     name = GER_socialization_agriculture_status_text
+    text = { trigger = { GER_soc_agri_is_waiting = yes } localization_key = GER_socialization_status_locked }
     text = { trigger = { check_variable = { GER_socialization_active_industry = 11 } } localization_key = GER_socialization_status_active }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 11 } check_variable = { GER_socialization_agriculture_points = 1000 } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 11 } } localization_key = GER_socialization_status_failed }

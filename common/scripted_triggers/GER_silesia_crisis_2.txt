@@ -1,0 +1,16 @@
+# 第二次西里西亚危机进行中，且选中的是西里西亚：其他决议不出现、不能点
+GER_silesia2_region_locked = {
+    has_country_flag = GER_silesia2_phase
+    check_variable = { GER_region_selected = 7 }
+}
+# 结算加分（设计图：英法高好感 +3；左右翼撕裂低 +1；议会支持度高 +1、低 -1）
+GER_silesia2_entente_friendly = {
+    ENG = { has_opinion = { target = GER value > 0 } }
+    FRA = { has_opinion = { target = GER value > -25 } }
+}
+GER_silesia2_party_united = {
+    check_variable = { GER_SPD_unity > 59.99 }
+}
+GER_silesia2_parliament_support = {
+    check_variable = { GER_yihui_gov_pct > 50 }
+}

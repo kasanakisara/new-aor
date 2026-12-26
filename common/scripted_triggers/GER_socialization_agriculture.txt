@@ -1,0 +1,12 @@
+# 农业社会化正在进行
+GER_soc_agri_is_running = {
+    has_country_flag = GER_soc_agri_started
+    check_variable = { GER_socialization_active_industry > 10 }
+    check_variable = { GER_socialization_active_industry < 12 }
+}
+# 十一个工商业项目已经结束，但农业还没有由国策解锁
+GER_soc_agri_is_waiting = {
+    NOT = { has_country_flag = GER_soc_agri_started }
+    check_variable = { GER_socialization_active_industry > 10 }
+    check_variable = { GER_socialization_active_industry < 12 }
+}

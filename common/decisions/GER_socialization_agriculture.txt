@@ -1,0 +1,552 @@
+# 农业初步社会化（社会化第二阶段）。由国策“农业社会化法案”完成时调用 GER_socialization_unlock_agriculture = yes 开启。
+# 十一个工商业项目结束前不会开始；数值出自《社会化最终版》第二阶段。时间与花费在 GER_soc_agri_refresh_decisions 里算。
+GER_socialization_category = {
+    GER_soc_agri_train_cadres = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_train_cadres
+        days_remove = GER_soc_agri_days_train_cadres
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_train_cadres_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 30 }
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_distribute_land = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_distribute_land
+        days_remove = GER_soc_agri_days_distribute_land
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = { custom_effect_tooltip = GER_soc_agri_distribute_land_running_tt }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_distribute_land_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 15 }
+                    GER_soc_agri_extend_counter_5 = yes
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_support_bureaus = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_support_bureaus
+        days_remove = GER_soc_agri_days_support_bureaus
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_support_bureaus_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 30 }
+                    add_to_variable = { GER_socialization_organization = 8 }
+                    subtract_from_variable = { GER_socialization_counterrevolution = 30 }
+                    set_country_flag = GER_soc_agri_bureau_supported
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_seize_estates = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_seize_estates
+        days_remove = GER_soc_agri_days_seize_estates
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_seize_estates_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 60 }
+                    add_popularity = { ideology = Marxism popularity = 0.005 }
+                    GER_soc_agri_extend_counter_5 = yes
+                    set_country_flag = GER_soc_agri_estates_seized
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_state_farms = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_state_farms
+        days_remove = GER_soc_agri_days_state_farms
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_state_farms_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 50 }
+                    subtract_from_variable = { GER_socialization_counterrevolution = 10 }
+                    add_to_variable = { GER_socialization_radicalism_base = 6 }
+                    GER_soc_agri_extend_counter_8 = yes
+                    set_country_flag = GER_soc_agri_state_farm_built
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_cooperatives = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_cooperatives
+        days_remove = GER_soc_agri_days_cooperatives
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_cooperatives_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 50 }
+                    add_popularity = { ideology = Marxism popularity = 0.003 }
+                    set_country_flag = GER_soc_agri_coop_built
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_rural_soviets = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes NOT = { has_country_flag = GER_soc_agri_rural_soviets_done } }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_rural_soviets
+        days_remove = GER_soc_agri_days_rural_soviets
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_rural_soviets_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_organization = 12 }
+                    set_country_flag = GER_soc_agri_soviets_built
+                    add_ideas = GER_soc_agri_soviets_idea
+                    set_country_flag = GER_soc_agri_rural_soviets_done
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_reform_committee = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes NOT = { has_country_flag = GER_soc_agri_reform_committee_done } }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_reform_committee
+        days_remove = GER_soc_agri_days_reform_committee
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_reform_committee_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_radicalism_base = 5 }
+                    GER_soc_agri_extend_counter_4 = yes
+                    set_country_flag = GER_soc_agri_committee_built
+                    add_ideas = GER_soc_agri_committee_idea
+                    set_country_flag = GER_soc_agri_reform_committee_done
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_national_company = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes NOT = { has_country_flag = GER_soc_agri_national_company_done } }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_national_company
+        days_remove = GER_soc_agri_days_national_company
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_national_company_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_organization = 10 }
+                    subtract_from_variable = { GER_socialization_counterrevolution = 10 }
+                    set_country_flag = GER_soc_agri_company_built
+                    add_ideas = GER_soc_agri_company_idea
+                    set_country_flag = GER_soc_agri_national_company_done
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_workers_to_village = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_workers_to_village
+        days_remove = GER_soc_agri_days_workers_to_village
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_workers_to_village_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 25 }
+                    set_country_flag = GER_soc_agri_workers_sent
+                    add_ideas = GER_soc_agri_workers_idea
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_machine_stations = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_machine_stations
+        days_remove = GER_soc_agri_days_machine_stations
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_machine_stations_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 35 }
+                    subtract_from_variable = { GER_socialization_counterrevolution = 15 }
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+    GER_soc_agri_red_guards = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        visible = { tag = GER GER_soc_agri_is_running = yes }
+        available = { GER_soc_agri_is_running = yes }
+        cost = GER_soc_agri_cost_red_guards
+        days_remove = GER_soc_agri_days_red_guards
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            custom_effect_tooltip = GER_soc_agri_red_guards_effect_tt
+            hidden_effect = {
+                if = {
+                    limit = { GER_soc_agri_is_running = yes }
+                    add_to_variable = { GER_socialization_points_pool = 25 }
+                    add_to_variable = { GER_socialization_organization = 8 }
+                    subtract_from_variable = { GER_socialization_counterrevolution = 10 }
+                    GER_socialization_refresh_bars = yes
+                }
+            }
+        }
+    }
+
+    # 反革命自走行动：由 GER_soc_agri_start_counter_one 抽取；支付政治点数即执行对应的反制
+    GER_soc_agri_counter_delay_decree = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 25
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 30
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_delay_decree_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_delay_days = 0 }
+                set_variable = { GER_soc_agri_counter_delay_decree_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_delay_decree_stop_effect_tt
+            hidden_effect = {
+                add_to_variable = { GER_socialization_days_remaining = 10 }
+                set_variable = { GER_soc_agri_delay_days = 0 }
+                set_variable = { GER_soc_agri_counter_delay_decree_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_move_assets = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 20
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 21
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_move_assets_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_auto_points_loss = 25 }
+                GER_soc_auto_remove_points = yes
+                set_variable = { GER_soc_agri_counter_move_assets_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_move_assets_stop_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_counter_move_assets_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_intimidate_farmers = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 15
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 14
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_intimidate_farmers_effect_tt
+            hidden_effect = {
+                set_country_flag = GER_soc_agri_intimidated
+                if = { limit = { has_decision = GER_soc_agri_rural_soviets } add_days_remove = { decision = GER_soc_agri_rural_soviets days = 10 } }
+                if = { limit = { has_decision = GER_soc_agri_reform_committee } add_days_remove = { decision = GER_soc_agri_reform_committee days = 10 } }
+                if = { limit = { has_decision = GER_soc_agri_national_company } add_days_remove = { decision = GER_soc_agri_national_company days = 10 } }
+                set_variable = { GER_soc_agri_counter_intimidate_farmers_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_intimidate_farmers_stop_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_counter_intimidate_farmers_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_soviet_rumors = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 10
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 14
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_soviet_rumors_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_auto_points_loss = 25 }
+                GER_soc_auto_remove_points = yes
+                add_to_variable = { GER_socialization_counterrevolution = 20 }
+                set_variable = { GER_soc_agri_counter_soviet_rumors_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_soviet_rumors_stop_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_counter_soviet_rumors_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_persecute_cadres = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 30
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 21
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_persecute_cadres_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_auto_points_loss = 25 }
+                GER_soc_auto_remove_points = yes
+                subtract_from_variable = { GER_socialization_organization = 5 }
+                set_country_flag = GER_soc_agri_cadres_persecuted
+                set_variable = { GER_soc_agri_counter_persecute_cadres_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_persecute_cadres_stop_effect_tt
+            hidden_effect = {
+                set_country_flag = GER_soc_agri_cadres_escorted
+                set_variable = { GER_soc_agri_counter_persecute_cadres_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_raid_state_farms = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 35
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 21
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_raid_state_farms_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_auto_points_loss = 30 }
+                GER_soc_auto_remove_points = yes
+                add_to_variable = { GER_socialization_counterrevolution = 15 }
+                set_variable = { GER_soc_agri_counter_raid_state_farms_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_raid_state_farms_stop_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_counter_raid_state_farms_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_bribe_cooperatives = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 20
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 30
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_bribe_cooperatives_effect_tt
+            hidden_effect = {
+                add_to_variable = { GER_socialization_counterrevolution = 20 }
+                set_variable = { GER_soc_agri_counter_bribe_cooperatives_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_bribe_cooperatives_stop_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_counter_bribe_cooperatives_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_counter_white_militia = {
+        icon = generic_political_actions
+        allowed = { tag = GER }
+        activation = { always = no }
+        available = { always = yes }
+        selectable_mission = yes
+        cost = 45
+        ai_will_do = { factor = 0 }
+        is_good = no
+        days_mission_timeout = 30
+        fire_only_once = no
+        timeout_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_white_militia_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_auto_points_loss = 50 }
+                GER_soc_auto_remove_points = yes
+                add_stability = -0.05
+                add_to_variable = { GER_socialization_counterrevolution = 20 }
+                set_variable = { GER_soc_agri_counter_white_militia_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = GER_soc_agri_counter_white_militia_stop_effect_tt
+            hidden_effect = {
+                set_variable = { GER_soc_agri_counter_white_militia_cooldown = 14 }
+                GER_socialization_refresh_bars = yes
+            }
+        }
+    }
+    GER_soc_agri_debug_skip_industries = {
+        visible = { tag = GER is_debug = yes }
+        cost = 0
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_country_flag = GER_socialization_law_passed
+            GER_socialization_initialize = yes
+            GER_socialization_reset_industry_points = yes
+            GER_socialization_refresh_targets = yes
+            set_variable = { GER_socialization_railway_points = 150 }
+            set_variable = { GER_socialization_mining_points = 200 }
+            set_variable = { GER_socialization_power_points = 250 }
+            set_variable = { GER_socialization_banking_points = 100 }
+            set_variable = { GER_socialization_armaments_points = 100 }
+            set_variable = { GER_socialization_metalworking_points = GER_soc_target_metalworking }
+            set_variable = { GER_socialization_chemicals_points = GER_soc_target_chemicals }
+            set_variable = { GER_socialization_electrical_points = GER_soc_target_electrical }
+            set_variable = { GER_socialization_light_industry_points = 400 }
+            set_variable = { GER_socialization_handicrafts_points = GER_soc_target_handicrafts }
+            set_variable = { GER_socialization_shipbuilding_points = 150 }
+            GER_socialization_refresh_bars = yes
+        }
+    }
+    GER_soc_agri_debug_unlock = {
+        visible = { tag = GER is_debug = yes }
+        cost = 0
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            GER_socialization_unlock_agriculture = yes
+        }
+    }
+    GER_soc_agri_debug_add_250 = {
+        visible = { tag = GER is_debug = yes }
+        cost = 0
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            add_to_variable = { GER_socialization_points_pool = 250 }
+            GER_socialization_refresh_bars = yes
+        }
+    }
+}

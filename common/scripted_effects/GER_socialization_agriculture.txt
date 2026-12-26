@@ -1,0 +1,438 @@
+# 农业初步社会化。入口：GER_socialization_unlock_agriculture（GER 作用域）。
+# 注意：GER_socialization_refresh_bars 会经 advance_industry 调到 GER_soc_agri_try_start / finish，这两个里不能再调 refresh_bars。
+
+# 国策解锁。十一个工商业项目还没结束时只记旗标，结束后自动开始
+GER_socialization_unlock_agriculture = {
+    set_country_flag = GER_soc_agri_unlocked
+    GER_soc_agri_try_start = yes
+    GER_socialization_refresh_bars = yes
+}
+
+GER_soc_agri_try_start = {
+    if = {
+        limit = { GER_soc_agri_is_waiting = yes has_country_flag = GER_soc_agri_unlocked }
+        set_country_flag = GER_soc_agri_started
+        set_variable = { GER_socialization_days_remaining = 206 }
+        # 农业领域的反革命力量单独计算：500 点
+        set_variable = { GER_socialization_counterrevolution = 500 }
+        set_variable = { GER_soc_agri_week = 0 }
+        set_variable = { GER_soc_agri_delay_days = 0 }
+        set_variable = { GER_soc_agri_counter_cooldown = 14 }
+        # 工商业社会化累计点数的奖励：800 点 +80，1200 点 +120
+        set_temp_variable = { GER_soc_agri_industry_total = 0 }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_railway_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_mining_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_power_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_banking_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_armaments_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_metalworking_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_chemicals_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_electrical_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_light_industry_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_handicrafts_points }
+        add_to_temp_variable = { GER_soc_agri_industry_total = GER_socialization_shipbuilding_points }
+        if = {
+            limit = { check_variable = { GER_soc_agri_industry_total > 1199 } }
+            set_variable = { GER_socialization_agriculture_points = 120 }
+        }
+        else_if = {
+            limit = { check_variable = { GER_soc_agri_industry_total > 799 } }
+            set_variable = { GER_socialization_agriculture_points = 80 }
+        }
+        # 农业社会化一开始，反革命力量就会拖延法令
+        if = {
+            limit = { check_variable = { GER_prf_counter_lock < 1 } }
+            subtract_from_variable = { GER_socialization_days_remaining = 10 }
+            set_variable = { GER_soc_agri_delay_days = 1 }
+            activate_mission = GER_soc_agri_counter_delay_decree
+        }
+    }
+}
+
+# 农业结束（完成或到期）：撤掉还在进行的决议、行动和每周效果
+GER_soc_agri_finish = {
+    if = { limit = { has_decision = GER_soc_agri_train_cadres } remove_decision = GER_soc_agri_train_cadres }
+    if = { limit = { has_decision = GER_soc_agri_distribute_land } remove_decision = GER_soc_agri_distribute_land }
+    if = { limit = { has_decision = GER_soc_agri_support_bureaus } remove_decision = GER_soc_agri_support_bureaus }
+    if = { limit = { has_decision = GER_soc_agri_seize_estates } remove_decision = GER_soc_agri_seize_estates }
+    if = { limit = { has_decision = GER_soc_agri_state_farms } remove_decision = GER_soc_agri_state_farms }
+    if = { limit = { has_decision = GER_soc_agri_cooperatives } remove_decision = GER_soc_agri_cooperatives }
+    if = { limit = { has_decision = GER_soc_agri_rural_soviets } remove_decision = GER_soc_agri_rural_soviets }
+    if = { limit = { has_decision = GER_soc_agri_reform_committee } remove_decision = GER_soc_agri_reform_committee }
+    if = { limit = { has_decision = GER_soc_agri_national_company } remove_decision = GER_soc_agri_national_company }
+    if = { limit = { has_decision = GER_soc_agri_workers_to_village } remove_decision = GER_soc_agri_workers_to_village }
+    if = { limit = { has_decision = GER_soc_agri_machine_stations } remove_decision = GER_soc_agri_machine_stations }
+    if = { limit = { has_decision = GER_soc_agri_red_guards } remove_decision = GER_soc_agri_red_guards }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } remove_mission = GER_soc_agri_counter_delay_decree }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_move_assets } remove_mission = GER_soc_agri_counter_move_assets }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_intimidate_farmers } remove_mission = GER_soc_agri_counter_intimidate_farmers }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_soviet_rumors } remove_mission = GER_soc_agri_counter_soviet_rumors }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_persecute_cadres } remove_mission = GER_soc_agri_counter_persecute_cadres }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_raid_state_farms } remove_mission = GER_soc_agri_counter_raid_state_farms }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } remove_mission = GER_soc_agri_counter_bribe_cooperatives }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } remove_mission = GER_soc_agri_counter_white_militia }
+    remove_ideas = GER_soc_agri_soviets_idea
+    remove_ideas = GER_soc_agri_committee_idea
+    remove_ideas = GER_soc_agri_company_idea
+    remove_ideas = GER_soc_agri_workers_idea
+    set_variable = { GER_soc_agri_delay_days = 0 }
+}
+
+# 测试重置时调用
+GER_soc_agri_reset = {
+    GER_soc_agri_finish = yes
+    clr_country_flag = GER_soc_agri_unlocked
+    clr_country_flag = GER_soc_agri_started
+    clr_country_flag = GER_soc_agri_half_done
+    clr_country_flag = GER_soc_agri_three_quarters_done
+    clr_country_flag = GER_soc_agri_bureau_supported
+    clr_country_flag = GER_soc_agri_estates_seized
+    clr_country_flag = GER_soc_agri_state_farm_built
+    clr_country_flag = GER_soc_agri_coop_built
+    clr_country_flag = GER_soc_agri_soviets_built
+    clr_country_flag = GER_soc_agri_committee_built
+    clr_country_flag = GER_soc_agri_company_built
+    clr_country_flag = GER_soc_agri_workers_sent
+    clr_country_flag = GER_soc_agri_intimidated
+    clr_country_flag = GER_soc_agri_cadres_persecuted
+    clr_country_flag = GER_soc_agri_cadres_escorted
+    clr_country_flag = GER_soc_agri_rural_soviets_done
+    clr_country_flag = GER_soc_agri_reform_committee_done
+    clr_country_flag = GER_soc_agri_national_company_done
+    set_variable = { GER_soc_agri_counter_delay_decree_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_move_assets_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_intimidate_farmers_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_soviet_rumors_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_persecute_cadres_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_raid_state_farms_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_bribe_cooperatives_cooldown = 0 }
+    set_variable = { GER_soc_agri_counter_white_militia_cooldown = 0 }
+}
+
+# 每日结算（GER_socialization_daily_tick 调用）
+GER_soc_agri_daily_tick = {
+    if = {
+        limit = { GER_soc_agri_is_running = yes }
+        # 进度达到 50% / 75%：反革命力量一次性 -20% / -40%
+        if = {
+            limit = { check_variable = { GER_socialization_agriculture_points > 499 } NOT = { has_country_flag = GER_soc_agri_half_done } }
+            set_country_flag = GER_soc_agri_half_done
+            subtract_from_variable = { GER_socialization_counterrevolution = 100 }
+        }
+        if = {
+            limit = { check_variable = { GER_socialization_agriculture_points > 749 } NOT = { has_country_flag = GER_soc_agri_three_quarters_done } }
+            set_country_flag = GER_soc_agri_three_quarters_done
+            subtract_from_variable = { GER_socialization_counterrevolution = 200 }
+        }
+        # 拖延农业法令：15 天内没有应对，再扣 15 点
+        if = {
+            limit = { has_active_mission = GER_soc_agri_counter_delay_decree }
+            add_to_variable = { GER_soc_agri_delay_days = 1 }
+            if = {
+                limit = { check_variable = { GER_soc_agri_delay_days > 15 } check_variable = { GER_soc_agri_delay_days < 17 } }
+                set_variable = { GER_soc_auto_points_loss = 15 }
+                GER_soc_auto_remove_points = yes
+            }
+        }
+        add_to_variable = { GER_soc_agri_week = 1 }
+        if = {
+            limit = { check_variable = { GER_soc_agri_week > 6 } }
+            set_variable = { GER_soc_agri_week = 0 }
+            GER_soc_agri_weekly_tick = yes
+        }
+        GER_soc_agri_counter_tick = yes
+        GER_socialization_refresh_bars = yes
+    }
+}
+
+GER_soc_agri_weekly_tick = {
+    set_variable = { GER_soc_agri_weekly_points = 0 }
+    if = { limit = { has_decision = GER_soc_agri_distribute_land } add_to_variable = { GER_soc_agri_weekly_points = 10 } }
+    if = { limit = { has_country_flag = GER_soc_agri_soviets_built } add_to_variable = { GER_soc_agri_weekly_points = 10 } }
+    if = {
+        limit = { has_country_flag = GER_soc_agri_committee_built }
+        add_to_variable = { GER_soc_agri_weekly_points = 8 }
+        subtract_from_variable = { GER_socialization_counterrevolution = 10 }
+    }
+    if = { limit = { has_country_flag = GER_soc_agri_company_built } add_to_variable = { GER_soc_agri_weekly_points = 8 } }
+    if = { limit = { has_country_flag = GER_soc_agri_workers_sent } subtract_from_variable = { GER_socialization_counterrevolution = 10 } }
+    # 党改革国策“着手建立与农民的联盟”：农业社会化进度每周 +3
+    if = { limit = { has_country_flag = GER_prf_done_F20 } add_to_variable = { GER_soc_agri_weekly_points = 3 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } subtract_from_variable = { GER_soc_agri_weekly_points = 3 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } subtract_from_variable = { GER_soc_agri_weekly_points = 5 } }
+    if = {
+        limit = { check_variable = { GER_soc_agri_weekly_points > 0 } }
+        add_to_variable = { GER_socialization_points_pool = GER_soc_agri_weekly_points }
+    }
+    else_if = {
+        limit = { check_variable = { GER_soc_agri_weekly_points < 0 } }
+        set_variable = { GER_soc_auto_points_loss = GER_soc_agri_weekly_points }
+        multiply_variable = { GER_soc_auto_points_loss = -1 }
+        GER_soc_auto_remove_points = yes
+    }
+}
+
+# 反革命行动：没有进行中的行动且冷却结束后，抽 1-2 项；全部结束后再冷却 7 天
+GER_soc_agri_counter_tick = {
+    set_variable = { GER_soc_agri_active_count = 0 }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_delay_decree_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_delay_decree_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_move_assets } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_move_assets_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_move_assets_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_intimidate_farmers } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_intimidate_farmers_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_intimidate_farmers_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_soviet_rumors } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_soviet_rumors_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_soviet_rumors_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_persecute_cadres } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_persecute_cadres_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_persecute_cadres_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_raid_state_farms } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_raid_state_farms_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_raid_state_farms_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_bribe_cooperatives_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_bribe_cooperatives_cooldown = 1 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } add_to_variable = { GER_soc_agri_active_count = 1 } }
+    if = { limit = { check_variable = { GER_soc_agri_counter_white_militia_cooldown > 0 } } subtract_from_variable = { GER_soc_agri_counter_white_militia_cooldown = 1 } }
+    if = {
+        limit = { check_variable = { GER_soc_agri_active_count < 1 } }
+        if = {
+            limit = { check_variable = { GER_soc_agri_counter_cooldown > 0 } }
+            subtract_from_variable = { GER_soc_agri_counter_cooldown = 1 }
+        }
+        else = {
+            set_variable = { GER_soc_agri_counter_cooldown = 7 }
+            GER_soc_agri_start_counter_one = yes
+            random_list = {
+                50 = { GER_soc_agri_start_counter_one = yes }
+                50 = { }
+            }
+        }
+    }
+}
+
+GER_soc_agri_start_counter_one = {
+    if = {
+        limit = { check_variable = { GER_prf_counter_lock < 1 } }
+        random_list = {
+            seed = random
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_move_assets
+                        check_variable = { GER_soc_agri_counter_move_assets_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 25 }
+                        NOT = { OR = { has_country_flag = GER_soc_agri_estates_seized has_country_flag = GER_soc_agri_state_farm_built } }
+                    }
+                }
+                activate_mission = GER_soc_agri_counter_move_assets
+            }
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_intimidate_farmers
+                        check_variable = { GER_soc_agri_counter_intimidate_farmers_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 50 }
+                        OR = { has_country_flag = GER_soc_agri_intimidated AND = { has_country_flag = GER_soc_agri_soviets_built has_country_flag = GER_soc_agri_committee_built has_country_flag = GER_soc_agri_company_built } }
+                    }
+                }
+                activate_mission = GER_soc_agri_counter_intimidate_farmers
+            }
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_soviet_rumors
+                        check_variable = { GER_soc_agri_counter_soviet_rumors_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 75 }
+                    }
+                }
+                modifier = { factor = 1.5 check_variable = { GER_socialization_organization_level > 1 } }
+                modifier = { factor = 1.5 check_variable = { GER_socialization_organization_level > 2 } }
+                activate_mission = GER_soc_agri_counter_soviet_rumors
+            }
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_persecute_cadres
+                        check_variable = { GER_soc_agri_counter_persecute_cadres_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 125 }
+                    }
+                }
+                modifier = { factor = 2 has_country_flag = GER_soc_agri_workers_sent }
+                modifier = { factor = 0.5 has_country_flag = GER_soc_agri_cadres_escorted }
+                activate_mission = GER_soc_agri_counter_persecute_cadres
+            }
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_raid_state_farms
+                        check_variable = { GER_soc_agri_counter_raid_state_farms_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 175 }
+                        NOT = { has_country_flag = GER_soc_agri_state_farm_built }
+                    }
+                }
+                activate_mission = GER_soc_agri_counter_raid_state_farms
+            }
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_bribe_cooperatives
+                        check_variable = { GER_soc_agri_counter_bribe_cooperatives_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 75 }
+                        NOT = { has_country_flag = GER_soc_agri_coop_built }
+                    }
+                }
+                activate_mission = GER_soc_agri_counter_bribe_cooperatives
+            }
+            100 = {
+                modifier = {
+                    factor = 0
+                    OR = {
+                        has_active_mission = GER_soc_agri_counter_white_militia
+                        check_variable = { GER_soc_agri_counter_white_militia_cooldown > 0 }
+                        check_variable = { GER_socialization_counterrevolution < 225 }
+                        check_variable = { GER_socialization_agriculture_points < 401 }
+                    }
+                }
+                activate_mission = GER_soc_agri_counter_white_militia
+            }
+        }
+    }
+}
+
+GER_soc_agri_extend_counter_4 = {
+    if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } add_days_mission_timeout = { mission = GER_soc_agri_counter_delay_decree days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_move_assets } add_days_mission_timeout = { mission = GER_soc_agri_counter_move_assets days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_intimidate_farmers } add_days_mission_timeout = { mission = GER_soc_agri_counter_intimidate_farmers days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_soviet_rumors } add_days_mission_timeout = { mission = GER_soc_agri_counter_soviet_rumors days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_persecute_cadres } add_days_mission_timeout = { mission = GER_soc_agri_counter_persecute_cadres days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_raid_state_farms } add_days_mission_timeout = { mission = GER_soc_agri_counter_raid_state_farms days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } add_days_mission_timeout = { mission = GER_soc_agri_counter_bribe_cooperatives days = 4 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } add_days_mission_timeout = { mission = GER_soc_agri_counter_white_militia days = 4 } }
+}
+
+GER_soc_agri_extend_counter_5 = {
+    if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } add_days_mission_timeout = { mission = GER_soc_agri_counter_delay_decree days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_move_assets } add_days_mission_timeout = { mission = GER_soc_agri_counter_move_assets days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_intimidate_farmers } add_days_mission_timeout = { mission = GER_soc_agri_counter_intimidate_farmers days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_soviet_rumors } add_days_mission_timeout = { mission = GER_soc_agri_counter_soviet_rumors days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_persecute_cadres } add_days_mission_timeout = { mission = GER_soc_agri_counter_persecute_cadres days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_raid_state_farms } add_days_mission_timeout = { mission = GER_soc_agri_counter_raid_state_farms days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } add_days_mission_timeout = { mission = GER_soc_agri_counter_bribe_cooperatives days = 5 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } add_days_mission_timeout = { mission = GER_soc_agri_counter_white_militia days = 5 } }
+}
+
+GER_soc_agri_extend_counter_8 = {
+    if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } add_days_mission_timeout = { mission = GER_soc_agri_counter_delay_decree days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_move_assets } add_days_mission_timeout = { mission = GER_soc_agri_counter_move_assets days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_intimidate_farmers } add_days_mission_timeout = { mission = GER_soc_agri_counter_intimidate_farmers days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_soviet_rumors } add_days_mission_timeout = { mission = GER_soc_agri_counter_soviet_rumors days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_persecute_cadres } add_days_mission_timeout = { mission = GER_soc_agri_counter_persecute_cadres days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_raid_state_farms } add_days_mission_timeout = { mission = GER_soc_agri_counter_raid_state_farms days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } add_days_mission_timeout = { mission = GER_soc_agri_counter_bribe_cooperatives days = 8 } }
+    if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } add_days_mission_timeout = { mission = GER_soc_agri_counter_white_militia days = 8 } }
+}
+
+# 农业决议的花费与天数（GER_socialization_refresh_bars 调用；GER_soc_effective_cost_mult 是那里算好的全局倍率）
+GER_soc_agri_refresh_decisions = {
+    set_temp_variable = { GER_soc_agri_cost_mult = GER_soc_effective_cost_mult }
+    if = { limit = { has_country_flag = GER_soc_agri_bureau_supported } multiply_temp_variable = { GER_soc_agri_cost_mult = 0.9 } }
+    if = { limit = { has_country_flag = GER_soc_agri_coop_built } multiply_temp_variable = { GER_soc_agri_cost_mult = 0.95 } }
+    set_temp_variable = { GER_soc_agri_days_mult = 1 }
+    if = { limit = { has_country_flag = GER_soc_agri_soviets_built } set_temp_variable = { GER_soc_agri_days_mult = 0.9 } }
+    # 党改革国策“着手建立与农民的联盟”：农业决议 -3 天
+    set_temp_variable = { GER_soc_agri_days_cut = 0 }
+    if = { limit = { has_country_flag = GER_prf_done_F20 } set_temp_variable = { GER_soc_agri_days_cut = 3 } }
+    set_variable = { GER_soc_agri_cost_train_cadres = 40 }
+    multiply_variable = { GER_soc_agri_cost_train_cadres = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_train_cadres
+    set_variable = { GER_soc_agri_days_train_cadres = 21 }
+    multiply_variable = { GER_soc_agri_days_train_cadres = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_train_cadres = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_train_cadres
+    set_variable = { GER_soc_agri_cost_distribute_land = 20 }
+    multiply_variable = { GER_soc_agri_cost_distribute_land = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_distribute_land
+    set_variable = { GER_soc_agri_days_distribute_land = 14 }
+    multiply_variable = { GER_soc_agri_days_distribute_land = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_distribute_land = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_distribute_land
+    set_variable = { GER_soc_agri_cost_support_bureaus = 20 }
+    multiply_variable = { GER_soc_agri_cost_support_bureaus = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_support_bureaus
+    set_variable = { GER_soc_agri_days_support_bureaus = 14 }
+    multiply_variable = { GER_soc_agri_days_support_bureaus = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_support_bureaus = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_support_bureaus
+    set_variable = { GER_soc_agri_cost_seize_estates = 40 }
+    multiply_variable = { GER_soc_agri_cost_seize_estates = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_seize_estates
+    set_variable = { GER_soc_agri_days_seize_estates = 21 }
+    multiply_variable = { GER_soc_agri_days_seize_estates = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_seize_estates = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_seize_estates
+    set_variable = { GER_soc_agri_cost_state_farms = 40 }
+    multiply_variable = { GER_soc_agri_cost_state_farms = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_state_farms
+    set_variable = { GER_soc_agri_days_state_farms = 21 }
+    multiply_variable = { GER_soc_agri_days_state_farms = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_state_farms = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_state_farms
+    set_variable = { GER_soc_agri_cost_cooperatives = 35 }
+    multiply_variable = { GER_soc_agri_cost_cooperatives = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_cooperatives
+    set_variable = { GER_soc_agri_days_cooperatives = 14 }
+    multiply_variable = { GER_soc_agri_days_cooperatives = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_cooperatives = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_cooperatives
+    set_variable = { GER_soc_agri_cost_rural_soviets = 50 }
+    multiply_variable = { GER_soc_agri_cost_rural_soviets = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_rural_soviets
+    set_variable = { GER_soc_agri_days_rural_soviets = 45 }
+    multiply_variable = { GER_soc_agri_days_rural_soviets = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_rural_soviets = GER_soc_agri_days_cut }
+    if = { limit = { has_country_flag = GER_soc_agri_intimidated } add_to_variable = { GER_soc_agri_days_rural_soviets = 10 } }
+    round_variable = GER_soc_agri_days_rural_soviets
+    set_variable = { GER_soc_agri_cost_reform_committee = 40 }
+    multiply_variable = { GER_soc_agri_cost_reform_committee = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_reform_committee
+    set_variable = { GER_soc_agri_days_reform_committee = 45 }
+    multiply_variable = { GER_soc_agri_days_reform_committee = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_reform_committee = GER_soc_agri_days_cut }
+    if = { limit = { has_country_flag = GER_soc_agri_intimidated } add_to_variable = { GER_soc_agri_days_reform_committee = 10 } }
+    round_variable = GER_soc_agri_days_reform_committee
+    set_variable = { GER_soc_agri_cost_national_company = 40 }
+    multiply_variable = { GER_soc_agri_cost_national_company = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_national_company
+    set_variable = { GER_soc_agri_days_national_company = 30 }
+    multiply_variable = { GER_soc_agri_days_national_company = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_national_company = GER_soc_agri_days_cut }
+    if = { limit = { has_country_flag = GER_soc_agri_intimidated } add_to_variable = { GER_soc_agri_days_national_company = 10 } }
+    round_variable = GER_soc_agri_days_national_company
+    set_variable = { GER_soc_agri_cost_workers_to_village = 30 }
+    multiply_variable = { GER_soc_agri_cost_workers_to_village = GER_soc_agri_cost_mult }
+    if = { limit = { has_country_flag = GER_soc_agri_cadres_persecuted } multiply_variable = { GER_soc_agri_cost_workers_to_village = 1.15 } }
+    round_variable = GER_soc_agri_cost_workers_to_village
+    set_variable = { GER_soc_agri_days_workers_to_village = 14 }
+    multiply_variable = { GER_soc_agri_days_workers_to_village = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_workers_to_village = GER_soc_agri_days_cut }
+    if = { limit = { has_country_flag = GER_soc_agri_cadres_persecuted } add_to_variable = { GER_soc_agri_days_workers_to_village = 10 } }
+    round_variable = GER_soc_agri_days_workers_to_village
+    set_variable = { GER_soc_agri_cost_machine_stations = 35 }
+    multiply_variable = { GER_soc_agri_cost_machine_stations = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_machine_stations
+    set_variable = { GER_soc_agri_days_machine_stations = 21 }
+    multiply_variable = { GER_soc_agri_days_machine_stations = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_machine_stations = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_machine_stations
+    set_variable = { GER_soc_agri_cost_red_guards = 15 }
+    multiply_variable = { GER_soc_agri_cost_red_guards = GER_soc_agri_cost_mult }
+    round_variable = GER_soc_agri_cost_red_guards
+    set_variable = { GER_soc_agri_days_red_guards = 14 }
+    multiply_variable = { GER_soc_agri_days_red_guards = GER_soc_agri_days_mult }
+    subtract_from_variable = { GER_soc_agri_days_red_guards = GER_soc_agri_days_cut }
+    round_variable = GER_soc_agri_days_red_guards
+}

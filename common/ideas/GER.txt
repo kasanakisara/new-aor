@@ -170,6 +170,9 @@ ideas = {
 			allowed = {
 				original_tag = GER
 			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_chemicals }
+			}
 			
 			research_bonus = {
 				industry = 0.05
@@ -190,6 +193,9 @@ ideas = {
 			
 			allowed = {
 				original_tag = GER
+			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_power }
 			}
 			
 			research_bonus = {
@@ -216,6 +222,9 @@ ideas = {
 			allowed = {
 				original_tag = GER
 			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_metalworking }
+			}
 			
 			research_bonus = {
 				industry = 0.10
@@ -236,6 +245,9 @@ ideas = {
 			
 			allowed = {
 				original_tag = GER
+			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_banking }
 			}
 			
 			research_bonus = {
@@ -260,6 +272,9 @@ ideas = {
 			
 			allowed = {
 				original_tag = GER
+			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_light_industry }
 			}
 			
 			research_bonus = {
@@ -286,6 +301,9 @@ ideas = {
 			allowed = {
 				original_tag = GER
 			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_mining }
+			}
 			
 			research_bonus = {
 				excavation_tech = 0.15
@@ -308,6 +326,9 @@ ideas = {
 			allowed = {
 				original_tag = GER
 			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_armaments }
+			}
 			
 			research_bonus = {
 				industry = 0.15
@@ -325,12 +346,268 @@ ideas = {
 			allowed = {
 				original_tag = GER
 			}
+			visible = {
+				NOT = { has_country_flag = GER_socialization_reward_electrical }
+			}
 			
 			research_bonus = {
 				electronics = 0.15
 			}
 			
 			traits = { electronics_concern }
+		}
+
+		# Socialized companies: swapped in by GER_soc_company_sync (common/scripted_effects/GER_socialization_rewards.txt)
+		GER_soc_company_mining = {
+			
+			picture = GER_gbag
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_mining
+			}
+			
+			research_bonus = {
+				excavation_tech = 0.15
+				industry = 0.05
+			}
+			
+			modifier = {
+				local_resources_factor = 0.10
+			}
+			
+			traits = { AOR_GER_mining_concern }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_power = {
+			
+			picture = GER_rwe
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_power
+			}
+			
+			research_bonus = {
+				construction_tech = 0.15
+				industry = 0.05
+			}
+			
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				production_speed_industrial_complex_factor = 0.05
+			}
+			
+			traits = { AOR_GER_power_concern }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_banking = {
+			
+			picture = GER_deutsche_bank
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_banking
+			}
+			
+			research_bonus = {
+				industry = 0.05
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				trade_opinion_factor = 0.15
+			}
+			
+			traits = { AOR_GER_banking_concern }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_armaments = {
+			picture = krupp
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_armaments
+			}
+			
+			research_bonus = {
+				industry = 0.15
+				
+			}
+			ai_will_do = {
+				factor = 2
+			}
+			
+			traits = { industrial_concern }
+		}
+
+		GER_soc_company_metalworking = {
+			
+			picture = GER_ghh
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_metalworking
+			}
+			
+			research_bonus = {
+				industry = 0.10
+				excavation_tech = 0.15
+				construction_tech = 0.10
+			}
+			
+			traits = { industrial_concern }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_chemicals = {
+			
+			picture = GER_bayer
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_chemicals
+			}
+			
+			research_bonus = {
+				industry = 0.05
+				synth_resources = 0.15
+				aor_chemical_tech = 0.15
+			}
+			
+			traits = { refinery_concern }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_electrical = {
+			picture = siemens
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_electrical
+			}
+			
+			research_bonus = {
+				electronics = 0.15
+			}
+			
+			traits = { electronics_concern }
+		}
+
+		GER_soc_company_light_industry = {
+			
+			picture = GER_oetker
+			
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_light_industry
+			}
+			
+			research_bonus = {
+				industry = 0.05
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.03
+				stability_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+			
+			traits = { AOR_GER_light_industry_concern }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_railway = {
+			picture = GER_deutsche_reichsbahn
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_railway
+			}
+			modifier = {
+				supply_consumption_factor = -0.10
+				army_speed_factor = 0.05
+			}
+			traits = { AOR_GER_railway_concern }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_handicrafts = {
+			picture = ARG_construction_guilds
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_socialization_reward_handicrafts
+			}
+			modifier = {
+				political_power_factor = 0.05
+				industrial_capacity_factory = 0.10
+			}
+			traits = { AOR_GER_handicrafts_concern }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		GER_soc_company_agriculture = {
+			picture = gre_agricultural_communes
+			allowed = {
+				original_tag = GER
+			}
+			visible = {
+				has_country_flag = GER_soc_company_agriculture_ready
+			}
+			modifier = {
+				stability_factor = -0.03
+				consumer_goods_factor = -0.05
+				war_support_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+			traits = { AOR_GER_agriculture_concern }
+			ai_will_do = {
+				factor = 1
+			}
 		}
 	}
 	

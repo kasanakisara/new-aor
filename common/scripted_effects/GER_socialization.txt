@@ -11,6 +11,7 @@ GER_socialization_refresh_bars = {
         limit = { has_idea = GER_tarot_daeumig_council }
         multiply_temp_variable = { GER_soc_effective_cost_mult = 0.85 }
     }
+    GER_soc_agri_refresh_decisions = yes
     set_variable = { GER_soc_cost_guard = 15 }
     multiply_variable = { GER_soc_cost_guard = GER_soc_effective_cost_mult }
     round_variable = GER_soc_cost_guard
@@ -93,18 +94,22 @@ GER_socialization_refresh_bars = {
     set_variable = { GER_socialization_radicalism_last_displayed = GER_socialization_radicalism }
     set_variable = { GER_socialization_organization_fill = GER_socialization_organization }
     clamp_variable = { var = GER_socialization_organization_fill min = 0 max = 100 }
-    clamp_variable = { var = GER_socialization_counterrevolution min = 0 max = 1200 }
+    # 工商业阶段满值 1200，农业阶段满值 500
+    set_variable = { GER_socialization_counterrevolution_max = 1200 }
+    if = { limit = { has_country_flag = GER_soc_agri_started } set_variable = { GER_socialization_counterrevolution_max = 500 } }
+    clamp_variable = { var = GER_socialization_counterrevolution min = 0 max = GER_socialization_counterrevolution_max }
     set_variable = { GER_socialization_counterrevolution_fill = GER_socialization_counterrevolution }
-    divide_variable = { GER_socialization_counterrevolution_fill = 12 }
+    multiply_variable = { GER_socialization_counterrevolution_fill = 100 }
+    divide_variable = { GER_socialization_counterrevolution_fill = GER_socialization_counterrevolution_max }
     clamp_variable = { var = GER_socialization_counterrevolution_fill min = 0 max = 100 }
     set_variable = { GER_socialization_counterrevolution_percent = GER_socialization_counterrevolution_fill }
     # The automatic-action script can gate its choices on this intensity variable.
     # 0: none; 1: <25%; 2: 25-74%; 3: 75-99%; 4: 100% (all actions).
     set_variable = { GER_socialization_counterrevolution_intensity = 0 }
     if = { limit = { check_variable = { GER_socialization_counterrevolution_percent > 0 } } set_variable = { GER_socialization_counterrevolution_intensity = 1 } }
-    if = { limit = { check_variable = { GER_socialization_counterrevolution > 299 } } set_variable = { GER_socialization_counterrevolution_intensity = 2 } }
-    if = { limit = { check_variable = { GER_socialization_counterrevolution > 899 } } set_variable = { GER_socialization_counterrevolution_intensity = 3 } }
-    if = { limit = { check_variable = { GER_socialization_counterrevolution > 1199 } } set_variable = { GER_socialization_counterrevolution_intensity = 4 } }
+    if = { limit = { check_variable = { GER_socialization_counterrevolution_percent > 24.99 } } set_variable = { GER_socialization_counterrevolution_intensity = 2 } }
+    if = { limit = { check_variable = { GER_socialization_counterrevolution_percent > 74.99 } } set_variable = { GER_socialization_counterrevolution_intensity = 3 } }
+    if = { limit = { check_variable = { GER_socialization_counterrevolution_percent > 99.99 } } set_variable = { GER_socialization_counterrevolution_intensity = 4 } }
     set_variable = { GER_socialization_radicalism_fill = GER_socialization_radicalism }
     clamp_variable = { var = GER_socialization_radicalism_fill min = 0 max = 100 }
     GER_socialization_distribute_points = yes
@@ -191,14 +196,16 @@ GER_socialization_daily_tick = {
         }
     }
     set_variable = { GER_socialization_day_start_industry = GER_socialization_active_industry }
-    if = { limit = { check_variable = { GER_socialization_day_start_industry < 12 } } add_to_variable = { GER_socialization_elapsed_days = 1 } }
+    if = { limit = { check_variable = { GER_socialization_day_start_industry < 12 } NOT = { GER_soc_agri_is_waiting = yes } } add_to_variable = { GER_socialization_elapsed_days = 1 } }
     GER_socialization_decisions_daily_tick = yes
     GER_soc_auto_daily_tick = yes
+    GER_soc_agri_daily_tick = yes
     if = {
         limit = {
             check_variable = { GER_socialization_active_industry < 12 }
             check_variable = { GER_socialization_active_industry = GER_socialization_day_start_industry }
             NOT = { check_variable = { GER_socialization_active_industry > GER_socialization_day_start_industry } }
+            NOT = { GER_soc_agri_is_waiting = yes }
         }
         subtract_from_variable = { GER_socialization_days_remaining = 1 }
         if = {
@@ -225,6 +232,7 @@ GER_socialization_advance_industry = {
     if = { limit = { check_variable = { GER_socialization_active_industry = 9 } check_variable = { GER_socialization_active_industry < 10 } check_variable = { GER_socialization_handicrafts_points < GER_soc_target_handicrafts } } set_variable = { GER_socialization_handicrafts_failed = 1 } }
     if = { limit = { check_variable = { GER_socialization_active_industry = 10 } check_variable = { GER_socialization_active_industry < 11 } check_variable = { GER_socialization_shipbuilding_points < 150 } } set_variable = { GER_socialization_shipbuilding_failed = 1 } }
     if = { limit = { check_variable = { GER_socialization_active_industry = 11 } check_variable = { GER_socialization_active_industry < 12 } check_variable = { GER_socialization_agriculture_points < 1000 } } set_variable = { GER_socialization_agriculture_failed = 1 } }
+    if = { limit = { GER_soc_agri_is_running = yes } GER_soc_agri_finish = yes }
     add_to_variable = { GER_socialization_active_industry = 1 }
     if = { limit = { check_variable = { GER_socialization_active_industry = 11 } } GER_socialization_clear_temporary_decision_effects = yes }
     set_variable = { GER_socialization_days_remaining = 0 }
@@ -239,6 +247,8 @@ GER_socialization_advance_industry = {
     if = { limit = { check_variable = { GER_socialization_active_industry = 9 } check_variable = { GER_socialization_active_industry < 10 } } set_variable = { GER_socialization_days_remaining = 65 } }
     if = { limit = { check_variable = { GER_socialization_active_industry = 10 } check_variable = { GER_socialization_active_industry < 11 } } set_variable = { GER_socialization_days_remaining = 65 } }
     if = { limit = { check_variable = { GER_socialization_active_industry = 11 } check_variable = { GER_socialization_active_industry < 12 } } set_variable = { GER_socialization_days_remaining = 206 } }
+    # 农业要等国策解锁：没解锁时停在这里，计时与加点都暂停
+    GER_soc_agri_try_start = yes
     if = { limit = { check_variable = { GER_socialization_active_industry = 12 } } set_country_flag = GER_socialization_finished }
 }
 
@@ -438,7 +448,7 @@ GER_socialization_distribute_points = {
     if = { limit = { NOT = { has_variable = GER_socialization_agriculture_points } } set_variable = { GER_socialization_agriculture_points = 0 } }
     clamp_variable = { var = GER_socialization_agriculture_points min = 0 max = 1000 }
     if = {
-        limit = { check_variable = { GER_socialization_active_industry = 11 } check_variable = { GER_socialization_active_industry < 12 } }
+        limit = { GER_soc_agri_is_running = yes }
         if = {
             limit = { check_variable = { GER_socialization_points_pool > 0 } check_variable = { GER_socialization_agriculture_points < 1000 } }
             add_to_variable = { var = GER_socialization_agriculture_points value = GER_socialization_points_pool }
@@ -577,11 +587,13 @@ GER_socialization_refresh_selected_industry = {
             check_variable = { GER_socialization_selected < GER_socialization_active_industry_next }
         }
         set_variable = { GER_socialization_selected_status = 3 }
+        if = { limit = { GER_soc_agri_is_waiting = yes } set_variable = { GER_socialization_selected_status = 0 } }
     }
 }
 
 GER_socialization_reset_industry_points = {
     GER_soc_auto_reset_industry = yes
+    GER_soc_agri_reset = yes
     GER_socialization_clear_temporary_decision_effects = yes
     set_variable = { GER_socialization_bank_bonus_days = 0 }
     clr_country_flag = GER_socialization_reward_railway
