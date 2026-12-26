@@ -478,6 +478,10 @@ GER_region_bavaria_apply_result = {
 GER_region_on_open_map = {
     GER_region_bavaria_apply_result = yes
     GER_region_silesia_apply_result = yes
+    if = {
+        limit = { has_country_flag = GER_region_silesia_focus_done }
+        GER_region_silesia_focus_bonus = yes
+    }
     GER_silesia2_apply_result = yes
     AOR_tarot_apply_pending_region_bonuses = yes
 }
@@ -524,6 +528,17 @@ GER_region_actions_on_reset = {
 # 结局：成功后西里西亚控制度 -5（促进自治，旗标 GER_silesia_autonomy）；失败后西里西亚转换为右派控制区（帧 9）。
 # 地图还没全开时结局也直接生效；之后地图全开会把西里西亚改回开局值，所以 GER_region_on_open_map 里再补一次（幂等）。
 
+# 国策《奥德河畔之风波》：支持度、控制度各 +5。地图全开会把西里西亚改回开局值，所以 GER_region_on_open_map 里按旗标补一次
+GER_region_silesia_focus_bonus = {
+    set_country_flag = GER_region_silesia_focus_done
+    set_temp_variable = { GER_region_force = 1 }
+    set_temp_variable = { GER_region_delta = 5 }
+    GER_region_R07_add_support = yes
+    GER_region_R07_add_control = yes
+    set_temp_variable = { GER_region_force = 0 }
+    GER_region_game_sync_frames = yes
+}
+
 # ======== 23 派遣正规军（5cp，立即，一次）：该地区控制度 +3（西里西亚是冻结地区，先打开 force）
 GER_region_action_23 = {
     set_temp_variable = { GER_region_force = 1 }
@@ -561,6 +576,14 @@ GER_region_silesia_on_start = {
     clr_country_flag = GER_silesia_backed_bdo
     clr_country_flag = GER_silesia_crisis_settled
     clr_country_flag = GER_region_silesia_result_applied
+    # 地图没全开时，这里刚把西里西亚设成开局值：补回国策《奥德河畔之风波》的 +5 / +5
+    if = {
+        limit = {
+            has_country_flag = GER_region_silesia_focus_done
+            NOT = { has_country_flag = GER_region_map_opened }
+        }
+        GER_region_silesia_focus_bonus = yes
+    }
 }
 # 阶段结束：没有还在生效的修正要撤，留一句占位（scripted_effect 不能是空的）
 GER_region_silesia_on_end = {
@@ -641,5 +664,209 @@ GER_region_silesia_apply_result = {
             limit = { check_variable = { GER_region_silesia_result = 2 } }
             set_variable = { GER_region_R07_state = 9 }
         }
+    }
+}
+
+# ======== 国策《普鲁士邦的最终拆解》：全图开放，保留已有数值（游戏流程用这个；GER_region_game_open_map 会重设成开局值，只给测试决议用）
+# 已经开放的地区（巴伐利亚、西里西亚、国防法危机开过的地区等）：类型、支持度、控制度、领导人原样不动
+# 还没开放的地区：开局值 + 开放之前后台累计的增减
+GER_region_open_map_keep_values = {
+    if = {
+        limit = { NOT = { has_country_flag = GER_region_map_opened } }
+        GER_region_game_bavaria_end = yes   # 阶段博弈还没结束的话先结束（里面自己判断旗标）
+        GER_region_game_silesia_end = yes
+        # 威悉-埃姆斯
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R01_open = 1 } } }
+            set_variable = { GER_region_R01_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R01_state > 0 } } } set_variable = { GER_region_R01_state = 2 } }
+            add_to_variable = { GER_region_R01_support = 43 }
+            clamp_variable = { var = GER_region_R01_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R01_control = 60 }
+            clamp_variable = { var = GER_region_R01_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R01_leader > 0 } } } set_variable = { GER_region_R01_leader = 3 } }
+        # 汉诺威
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R02_open = 1 } } }
+            set_variable = { GER_region_R02_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R02_state > 0 } } } set_variable = { GER_region_R02_state = 4 } }
+            add_to_variable = { GER_region_R02_support = 0 }
+            clamp_variable = { var = GER_region_R02_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R02_control = 0 }
+            clamp_variable = { var = GER_region_R02_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R02_leader > 0 } } } set_variable = { GER_region_R02_leader = 5 } }
+        # 汉堡-石荷
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R03_open = 1 } } }
+            set_variable = { GER_region_R03_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R03_state > 0 } } } set_variable = { GER_region_R03_state = 3 } }
+            add_to_variable = { GER_region_R03_support = 100 }
+            clamp_variable = { var = GER_region_R03_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R03_control = 100 }
+            clamp_variable = { var = GER_region_R03_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R03_leader > 0 } } } set_variable = { GER_region_R03_leader = 7 } }
+        # 梅克伦堡
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R04_open = 1 } } }
+            set_variable = { GER_region_R04_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R04_state > 0 } } } set_variable = { GER_region_R04_state = 2 } }
+            add_to_variable = { GER_region_R04_support = 45 }
+            clamp_variable = { var = GER_region_R04_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R04_control = 20 }
+            clamp_variable = { var = GER_region_R04_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R04_leader > 0 } } } set_variable = { GER_region_R04_leader = 9 } }
+        # 波美拉尼亚
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R05_open = 1 } } }
+            set_variable = { GER_region_R05_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R05_state > 0 } } } set_variable = { GER_region_R05_state = 4 } }
+            add_to_variable = { GER_region_R05_support = 0 }
+            clamp_variable = { var = GER_region_R05_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R05_control = 0 }
+            clamp_variable = { var = GER_region_R05_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R05_leader > 0 } } } set_variable = { GER_region_R05_leader = 9 } }
+        # 勃兰登堡
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R06_open = 1 } } }
+            set_variable = { GER_region_R06_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R06_state > 0 } } } set_variable = { GER_region_R06_state = 2 } }
+            add_to_variable = { GER_region_R06_support = 51 }
+            clamp_variable = { var = GER_region_R06_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R06_control = 30 }
+            clamp_variable = { var = GER_region_R06_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R06_leader > 0 } } } set_variable = { GER_region_R06_leader = 9 } }
+        # 西里西亚
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R07_open = 1 } } }
+            set_variable = { GER_region_R07_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R07_state > 0 } } } set_variable = { GER_region_R07_state = 2 } }
+            add_to_variable = { GER_region_R07_support = 15 }
+            clamp_variable = { var = GER_region_R07_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R07_control = 5 }
+            clamp_variable = { var = GER_region_R07_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R07_leader > 0 } } } set_variable = { GER_region_R07_leader = 11 } }
+        # 图林根-萨克森
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R08_open = 1 } } }
+            set_variable = { GER_region_R08_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R08_state > 0 } } } set_variable = { GER_region_R08_state = 3 } }
+            add_to_variable = { GER_region_R08_support = 100 }
+            clamp_variable = { var = GER_region_R08_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R08_control = 100 }
+            clamp_variable = { var = GER_region_R08_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R08_leader > 0 } } } set_variable = { GER_region_R08_leader = 5 } }
+        # 巴伐利亚
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R09_open = 1 } } }
+            set_variable = { GER_region_R09_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R09_state > 0 } } } set_variable = { GER_region_R09_state = 4 } }
+            add_to_variable = { GER_region_R09_support = 0 }
+            clamp_variable = { var = GER_region_R09_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R09_control = 0 }
+            clamp_variable = { var = GER_region_R09_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R09_leader > 0 } } } set_variable = { GER_region_R09_leader = 13 } }
+        # 巴登-符腾堡
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R10_open = 1 } } }
+            set_variable = { GER_region_R10_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R10_state > 0 } } } set_variable = { GER_region_R10_state = 5 } }
+            add_to_variable = { GER_region_R10_support = 25 }
+            clamp_variable = { var = GER_region_R10_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R10_control = 25 }
+            clamp_variable = { var = GER_region_R10_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R10_leader > 0 } } } set_variable = { GER_region_R10_leader = 10 } }
+        # 黑森
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R11_open = 1 } } }
+            set_variable = { GER_region_R11_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R11_state > 0 } } } set_variable = { GER_region_R11_state = 2 } }
+            add_to_variable = { GER_region_R11_support = 46 }
+            clamp_variable = { var = GER_region_R11_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R11_control = 35 }
+            clamp_variable = { var = GER_region_R11_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R11_leader > 0 } } } set_variable = { GER_region_R11_leader = 2 } }
+        # 莱茵兰
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R12_open = 1 } } }
+            set_variable = { GER_region_R12_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R12_state > 0 } } } set_variable = { GER_region_R12_state = 6 } }
+            add_to_variable = { GER_region_R12_support = 25 }
+            clamp_variable = { var = GER_region_R12_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R12_control = 25 }
+            clamp_variable = { var = GER_region_R12_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R12_leader > 0 } } } set_variable = { GER_region_R12_leader = 15 } }
+        # 东普鲁士
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R13_open = 1 } } }
+            set_variable = { GER_region_R13_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R13_state > 0 } } } set_variable = { GER_region_R13_state = 4 } }
+            add_to_variable = { GER_region_R13_support = 0 }
+            clamp_variable = { var = GER_region_R13_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R13_control = 0 }
+            clamp_variable = { var = GER_region_R13_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R13_leader > 0 } } } set_variable = { GER_region_R13_leader = 14 } }
+        # 鲁尔
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R14_open = 1 } } }
+            set_variable = { GER_region_R14_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R14_state > 0 } } } set_variable = { GER_region_R14_state = 3 } }
+            add_to_variable = { GER_region_R14_support = 100 }
+            clamp_variable = { var = GER_region_R14_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R14_control = 100 }
+            clamp_variable = { var = GER_region_R14_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R14_leader > 0 } } } set_variable = { GER_region_R14_leader = 6 } }
+        # 威斯特法伦
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R15_open = 1 } } }
+            set_variable = { GER_region_R15_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R15_state > 0 } } } set_variable = { GER_region_R15_state = 2 } }
+            add_to_variable = { GER_region_R15_support = 39 }
+            clamp_variable = { var = GER_region_R15_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R15_control = 35 }
+            clamp_variable = { var = GER_region_R15_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R15_leader > 0 } } } set_variable = { GER_region_R15_leader = 5 } }
+        # 大柏林
+        if = {
+            limit = { NOT = { check_variable = { GER_region_R16_open = 1 } } }
+            set_variable = { GER_region_R16_open = 1 }
+            if = { limit = { NOT = { check_variable = { GER_region_R16_state > 0 } } } set_variable = { GER_region_R16_state = 2 } }
+            add_to_variable = { GER_region_R16_support = 60 }
+            clamp_variable = { var = GER_region_R16_support min = 0 max = 100 }
+            add_to_variable = { GER_region_R16_control = 75 }
+            clamp_variable = { var = GER_region_R16_control min = 0 max = 100 }
+        }
+        if = { limit = { NOT = { check_variable = { GER_region_R16_leader > 0 } } } set_variable = { GER_region_R16_leader = 1 } }
+        # 割让地区的覆盖层（西里西亚的两块由西里西亚危机自己管）
+        set_variable = { GER_region_OV_SAAR_bump_A_shown = 1 }
+        set_variable = { GER_region_OV_SAAR_bump_B_shown = 1 }
+        set_variable = { GER_region_OV_EUPEN_MALMEDY_shown = 1 }
+        set_variable = { GER_region_OV_POSEN_WPRUSSIA_shown = 1 }
+        set_variable = { GER_region_OV_MEMEL_shown = 1 }
+        set_country_flag = GER_region_map_opened
+        # 开图前欠着的影响：巴伐利亚危机结局对周边地区（只做一次）、西里西亚危机结局（没结算过才做）、塔罗牌存着的加成
+        GER_region_bavaria_apply_result = yes
+        if = {
+            limit = { NOT = { has_country_flag = GER_region_silesia_result_applied } }
+            GER_region_silesia_apply_result = yes
+        }
+        AOR_tarot_apply_pending_region_bonuses = yes
+        set_variable = { GER_region_selected = 0 }
+        set_country_flag = GER_region_game_open   # 直接弹出地区博弈界面
+        GER_region_game_sync_frames = yes
     }
 }

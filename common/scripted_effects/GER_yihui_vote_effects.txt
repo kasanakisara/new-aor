@@ -29,6 +29,7 @@ GER_yihui_vote_party_odds = {
 	else_if = { limit = { check_variable = { yh_party = 5 } } set_temp_variable = { yh_py = 0.30 } set_temp_variable = { yh_pn = 0.50 } }	# DDP
 	else_if = { limit = { check_variable = { yh_party = 6 } } set_temp_variable = { yh_py = 0.08 } set_temp_variable = { yh_pn = 0.80 } }	# DVP
 	else_if = { limit = { check_variable = { yh_party = 7 } } set_temp_variable = { yh_py = 0.02 } set_temp_variable = { yh_pn = 0.95 } }	# DNVP
+	else_if = { limit = { check_variable = { GER_reichstag_bvp_seats > 0 } } set_temp_variable = { yh_py = 0.15 } set_temp_variable = { yh_pn = 0.65 } }	# 其他（巴伐利亚人民党分出之后，更倾向反对）
 	else = { set_temp_variable = { yh_py = 0.25 } set_temp_variable = { yh_pn = 0.45 } }	# 其他
 }
 
@@ -63,6 +64,14 @@ GER_yihui_vote_major = {
 		set_temp_variable = { yh_margin = 10 }
 		GER_yihui_vote_ensure_pass = yes
 	}
+	GER_yihui_vote_check_passed = yes
+}
+
+# 法案 #6《社会主义宪法》：按审议期赞成 / 反对率掷骰，执政联盟的票保证过半（LX：一定会通过）
+GER_yihui_vote_constitution = {
+	GER_yihui_vote_roll_live = yes
+	set_temp_variable = { yh_margin = 10 }
+	GER_yihui_vote_ensure_pass = yes
 	GER_yihui_vote_check_passed = yes
 }
 
@@ -122,13 +131,12 @@ GER_yihui_vote_versailles = {
 		else_if = {
 			limit = { check_variable = { yh_party = 4 } }
 			set_temp_variable = { yh_n = GER_reichstag_dzp_seats }
-			add_to_temp_variable = { yh_n = GER_reichstag_bvp_seats }
 			set_temp_variable = { yh_ny = 64 } set_temp_variable = { yh_nn = 21 }
 		}
 		else_if = { limit = { check_variable = { yh_party = 5 } } set_temp_variable = { yh_n = GER_reichstag_ddp_seats } set_temp_variable = { yh_ny = 6 } set_temp_variable = { yh_nn = 12 } }
 		else_if = { limit = { check_variable = { yh_party = 6 } } set_temp_variable = { yh_n = GER_reichstag_dvp_seats } set_temp_variable = { yh_ny = 0 } set_temp_variable = { yh_nn = 54 } }
 		else_if = { limit = { check_variable = { yh_party = 7 } } set_temp_variable = { yh_n = GER_reichstag_dnvp_seats } set_temp_variable = { yh_ny = 0 } set_temp_variable = { yh_nn = 67 } }
-		else = { set_temp_variable = { yh_n = GER_reichstag_other_seats } set_temp_variable = { yh_ny = 6 } set_temp_variable = { yh_nn = 7 } }
+		else = { set_temp_variable = { yh_n = GER_reichstag_other_seats } add_to_temp_variable = { yh_n = GER_reichstag_bvp_seats } set_temp_variable = { yh_ny = 6 } set_temp_variable = { yh_nn = 7 } }
 		set_temp_variable = { yh_j = yh_seat }
 		subtract_from_temp_variable = { yh_j = yh_start }
 		multiply_temp_variable = { yh_j = 37 }
@@ -143,7 +151,7 @@ GER_yihui_vote_versailles = {
 }
 
 # 社会化法案表决：每个议席按党团赞成 / 反对率各自掷骰（同审议期显示的 GER_yihui_bill_py / pn），必定通过且赞成不少于 270 票
-# 党团概率在 GER_yihui_bill_socialization_set_odds；按 1920 年议席，掷骰期望赞成约 285 票、上下浮动约 ±6
+# 党团概率在 GER_yihui_bill_socialization_set_odds；按 1920 年 1 月巴伐利亚人民党分出后的议席，掷骰期望赞成约 271 票、上下浮动约 ±6
 # 保底：掷完赞成不足 270 时，从执政联盟（党团 1~4）的反对 / 弃权票里按打散顺序改投赞成，直到 270
 GER_yihui_vote_socialization = {
 	GER_yihui_bill_socialization_set_odds = yes
@@ -287,12 +295,11 @@ GER_yihui_bill_recalc_est = {
 		else_if = {
 			limit = { check_variable = { yh_party = 4 } }
 			set_temp_variable = { yh_s = GER_reichstag_dzp_seats }
-			add_to_temp_variable = { yh_s = GER_reichstag_bvp_seats }
 		}
 		else_if = { limit = { check_variable = { yh_party = 5 } } set_temp_variable = { yh_s = GER_reichstag_ddp_seats } }
 		else_if = { limit = { check_variable = { yh_party = 6 } } set_temp_variable = { yh_s = GER_reichstag_dvp_seats } }
 		else_if = { limit = { check_variable = { yh_party = 7 } } set_temp_variable = { yh_s = GER_reichstag_dnvp_seats } }
-		else = { set_temp_variable = { yh_s = GER_reichstag_other_seats } }
+		else = { set_temp_variable = { yh_s = GER_reichstag_other_seats } add_to_temp_variable = { yh_s = GER_reichstag_bvp_seats } }
 		set_temp_variable = { yh_ey = yh_s }
 		multiply_temp_variable = { yh_ey = GER_yihui_bill_py^yh_party }
 		divide_temp_variable = { yh_ey = 100 }
@@ -337,12 +344,11 @@ GER_yihui_bill_sim_party_delta = {
 	else_if = {
 		limit = { check_variable = { yh_p = 4 } }
 		set_temp_variable = { yh_s = GER_reichstag_dzp_seats }
-		add_to_temp_variable = { yh_s = GER_reichstag_bvp_seats }
 	}
 	else_if = { limit = { check_variable = { yh_p = 5 } } set_temp_variable = { yh_s = GER_reichstag_ddp_seats } }
 	else_if = { limit = { check_variable = { yh_p = 6 } } set_temp_variable = { yh_s = GER_reichstag_dvp_seats } }
 	else_if = { limit = { check_variable = { yh_p = 7 } } set_temp_variable = { yh_s = GER_reichstag_dnvp_seats } }
-	else = { set_temp_variable = { yh_s = GER_reichstag_other_seats } }
+	else = { set_temp_variable = { yh_s = GER_reichstag_other_seats } add_to_temp_variable = { yh_s = GER_reichstag_bvp_seats } }
 	set_temp_variable = { yh_old_py = GER_yihui_bill_py^yh_p }
 	set_temp_variable = { yh_new_py = yh_old_py }
 	add_to_temp_variable = { yh_new_py = yh_dy }

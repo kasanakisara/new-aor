@@ -783,9 +783,13 @@ GER_adv_cabinet_periodic_effects = {
 				GER_socialization_refresh_bars = yes
 			}
 			if = {
-				limit = { has_country_flag = GER_region_map_opened }
+				limit = { check_variable = { GER_region_R06_open = 1 } }
 				set_temp_variable = { GER_region_delta = 0.5 }
 				GER_region_R06_add_control = yes
+			}
+			if = {
+				limit = { check_variable = { GER_region_R16_open = 1 } }
+				set_temp_variable = { GER_region_delta = 0.5 }
 				GER_region_R16_add_control = yes
 			}
 		}

@@ -31,6 +31,7 @@ add_namespace = AOR_GER_socialization_law
 add_namespace = AOR_GER_tarot_liebknecht
 add_namespace = AOR_GER_bochum_congress
 add_namespace = AOR_GER_after_victory
+add_namespace = AOR_GER_halle_congress
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 第二届苏维埃代表大会
@@ -1298,6 +1299,8 @@ country_event = {
 
 	option = {
 		name = AOR_GER_bavaria_crisis.2.a
+		custom_effect_tooltip = AOR_GER_bavaria_crisis.2.tt
+		hidden_effect = { GER_Reichstag_split_bvp = yes }
 	}
 }
 
@@ -4355,7 +4358,14 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	immediate = {
-		# TODO: 国中之国追加效果（适役人口+5%、堑壕上限-10%）
+		# 国中之国追加效果：适役人口 +5%、堑壕上限 -10%（《迈向力和美的王国》已经移除它的话不做）
+		if = {
+			limit = { has_idea = GER_state_within_a_state }
+			swap_ideas = {
+				remove_idea = GER_state_within_a_state
+				add_idea = GER_state_within_a_state_2
+			}
+		}
 	}
 	option = { name = AOR_GER_after_victory.4.a }
 }
@@ -4367,8 +4377,11 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	immediate = {
-		add_to_variable = { GER_region_R06_support = 3 }
-		add_to_variable = { GER_region_R06_control = 5 }
+		set_temp_variable = { GER_region_delta = 3 }
+		GER_region_R06_add_support = yes
+		set_temp_variable = { GER_region_delta = 5 }
+		GER_region_R06_add_control = yes
+		GER_region_game_sync_frames = yes
 	}
 	option = { name = AOR_GER_after_victory.5.a }
 }
@@ -4383,6 +4396,25 @@ country_event = {
 		add_political_power = 15
 	}
 	option = { name = AOR_GER_after_victory.6.a }
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 第四阶段：哈勒代表大会（AOR_GER_halle_congress）
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 党中异样：LX 只写了标题，正文待补。点掉之后《第一部社会主义宪法》及以下国策才显示
+country_event = {
+	id = AOR_GER_halle_congress.1
+	title = AOR_GER_halle_congress.1.t
+	desc = AOR_GER_halle_congress.1.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = AOR_GER_halle_congress.1.a
+		hidden_effect = {
+			set_country_flag = AOR_GER_halle_congress_settled
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
 }
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●

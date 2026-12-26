@@ -103,6 +103,8 @@ scripted_gui = {
 			GER_yihui_agenda_entry_selected_7_visible = { check_variable = { v = 7 } check_variable = { GER_yihui_selected_agenda = v } }
 			GER_yihui_agenda_entry_selected_8_visible = { check_variable = { v = 8 } check_variable = { GER_yihui_selected_agenda = v } }
 			GER_yihui_agenda_entry_selected_9_visible = { check_variable = { v = 9 } check_variable = { GER_yihui_selected_agenda = v } }
+			GER_yihui_agenda_entry_selected_10_visible = { check_variable = { v = 10 } check_variable = { GER_yihui_selected_agenda = v } }
+			GER_yihui_agenda_entry_selected_11_visible = { check_variable = { v = 11 } check_variable = { GER_yihui_selected_agenda = v } }
 			# 议程状态数组 GER_yihui_ag_state 按议程编号下标：0 未解锁 / 1 可处理 / 2 处理中
 			# 图片按钮一项一张：只显示 v 对应的那张；未解锁的不能点（也没有悬停）
 			GER_yihui_agenda_entry_button_1_visible = { check_variable = { v = 1 } }
@@ -123,6 +125,10 @@ scripted_gui = {
 			GER_yihui_agenda_entry_button_8_click_enabled = { check_variable = { GER_yihui_ag_state^v > 0 } }
 			GER_yihui_agenda_entry_button_9_visible = { check_variable = { v = 9 } }
 			GER_yihui_agenda_entry_button_9_click_enabled = { check_variable = { GER_yihui_ag_state^v > 0 } }
+			GER_yihui_agenda_entry_button_10_visible = { check_variable = { v = 10 } }
+			GER_yihui_agenda_entry_button_10_click_enabled = { check_variable = { GER_yihui_ag_state^v > 0 } }
+			GER_yihui_agenda_entry_button_11_visible = { check_variable = { v = 11 } }
+			GER_yihui_agenda_entry_button_11_click_enabled = { check_variable = { GER_yihui_ag_state^v > 0 } }
 			GER_yihui_agenda_entry_prog_visible = { check_variable = { GER_yihui_ag_state^v = 2 } }
 			# 党派方块（v = 党派编号）：选中 = 在 GER_yihui_view_picks 里；只有选中「可处理」的议程时能点
 			GER_yihui_party_entry_selected_visible = { is_in_array = { array = GER_yihui_view_picks value = v } }
@@ -242,6 +248,22 @@ scripted_gui = {
 				GER_yihui_sync = yes
 			}
 			GER_yihui_agenda_entry_button_9_click = {
+				if = {
+					limit = { NOT = { check_variable = { GER_yihui_selected_agenda = v } } }
+					set_variable = { GER_yihui_selected_agenda = v }
+					GER_yihui_clear_picks = yes
+				}
+				GER_yihui_sync = yes
+			}
+			GER_yihui_agenda_entry_button_10_click = {
+				if = {
+					limit = { NOT = { check_variable = { GER_yihui_selected_agenda = v } } }
+					set_variable = { GER_yihui_selected_agenda = v }
+					GER_yihui_clear_picks = yes
+				}
+				GER_yihui_sync = yes
+			}
+			GER_yihui_agenda_entry_button_11_click = {
 				if = {
 					limit = { NOT = { check_variable = { GER_yihui_selected_agenda = v } } }
 					set_variable = { GER_yihui_selected_agenda = v }

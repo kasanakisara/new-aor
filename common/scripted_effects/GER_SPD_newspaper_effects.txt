@@ -112,3 +112,17 @@ GER_SPD_refresh_support_effect = {
 	set_variable = { GER_SPD_right_last_support = GER_SPD_right_support }
 	add_to_variable = { GER_SPD_gui_revision = 1 }
 }
+
+# Right wing +0.3% every two weeks. Support is stored in whole percents, so the growth is banked and paid out 1% at a time.
+GER_SPD_right_natural_growth = {
+	if = {
+		limit = { has_country_flag = GER_SPD_support_initialized }
+		add_to_variable = { GER_SPD_right_growth_bank = 0.15 }
+		if = {
+			limit = { check_variable = { GER_SPD_right_growth_bank > 0.999 } }
+			subtract_from_variable = { GER_SPD_right_growth_bank = 1 }
+			add_to_variable = { GER_SPD_right_support = 1 }
+			GER_SPD_refresh_support_effect = yes
+		}
+	}
+}

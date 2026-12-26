@@ -22,14 +22,14 @@ GER_prf_add_reparations_relief = {
 }
 
 # 《不满蔓延》：在任意一个基建 < 4 的州挂上地区 debuff
-# 州级修饰器为整数百分比：建造速度 -10%、最大工厂槽 -45%
+# 州级修饰器写小数（0.10 = 10%）：建造速度 -10%、最大工厂槽 -45%
 GER_prf_apply_discontent_debuff = {
 	random_owned_state = {
 		limit = { infrastructure < 4 }
 		add_state_modifier = {
 			modifier = {
-				state_production_speed_buildings_factor = -10
-				local_building_slots_factor = -45
+				state_production_speed_buildings_factor = -0.10
+				local_building_slots_factor = -0.45
 			}
 		}
 		set_state_flag = GER_prf_discontent_state
@@ -42,9 +42,9 @@ GER_prf_discontent_agri_aid = {
 		limit = { has_state_flag = GER_prf_discontent_state }
 		add_state_modifier = {
 			modifier = {
-				local_building_slots_factor = 35
-				local_manpower = 10
-				state_resources_factor = 5
+				local_building_slots_factor = 0.35
+				local_manpower = 0.10
+				state_resources_factor = 0.05
 			}
 		}
 	}
@@ -56,9 +56,9 @@ GER_prf_discontent_rescue = {
 		limit = { has_state_flag = GER_prf_discontent_state }
 		add_state_modifier = {
 			modifier = {
-				state_production_speed_buildings_factor = 10
-				local_building_slots_factor = 10
-				local_manpower = 15
+				state_production_speed_buildings_factor = 0.10
+				local_building_slots_factor = 0.10
+				local_manpower = 0.15
 			}
 		}
 	}
@@ -156,13 +156,21 @@ GER_prf_worker_cooldown_1 = {
 	}
 }
 
-# 控制度最低的地区：控制度 +5、支持度 +2（16 个地区逐个比较取最小）
+# 控制度最低的地区：控制度 +5、支持度 +2（在已开放的地区里逐个比较取最小；左右派核心区、魏玛联盟核心区、特殊区不算）
 GER_prf_boost_lowest_control_region = {
 	set_variable = { GER_prf_min_ctrl = 999 }
 	set_variable = { GER_prf_min_idx = 0 }
 	if = {
 		limit = {
-			has_variable = GER_region_R01_control
+			check_variable = { GER_region_R01_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R01_state = 3 }
+					check_variable = { GER_region_R01_state = 4 }
+					check_variable = { GER_region_R01_state = 5 }
+					check_variable = { GER_region_R01_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R01_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R01_control }
@@ -170,7 +178,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R02_control
+			check_variable = { GER_region_R02_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R02_state = 3 }
+					check_variable = { GER_region_R02_state = 4 }
+					check_variable = { GER_region_R02_state = 5 }
+					check_variable = { GER_region_R02_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R02_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R02_control }
@@ -178,7 +194,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R03_control
+			check_variable = { GER_region_R03_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R03_state = 3 }
+					check_variable = { GER_region_R03_state = 4 }
+					check_variable = { GER_region_R03_state = 5 }
+					check_variable = { GER_region_R03_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R03_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R03_control }
@@ -186,7 +210,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R04_control
+			check_variable = { GER_region_R04_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R04_state = 3 }
+					check_variable = { GER_region_R04_state = 4 }
+					check_variable = { GER_region_R04_state = 5 }
+					check_variable = { GER_region_R04_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R04_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R04_control }
@@ -194,7 +226,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R05_control
+			check_variable = { GER_region_R05_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R05_state = 3 }
+					check_variable = { GER_region_R05_state = 4 }
+					check_variable = { GER_region_R05_state = 5 }
+					check_variable = { GER_region_R05_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R05_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R05_control }
@@ -202,7 +242,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R06_control
+			check_variable = { GER_region_R06_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R06_state = 3 }
+					check_variable = { GER_region_R06_state = 4 }
+					check_variable = { GER_region_R06_state = 5 }
+					check_variable = { GER_region_R06_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R06_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R06_control }
@@ -210,7 +258,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R07_control
+			check_variable = { GER_region_R07_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R07_state = 3 }
+					check_variable = { GER_region_R07_state = 4 }
+					check_variable = { GER_region_R07_state = 5 }
+					check_variable = { GER_region_R07_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R07_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R07_control }
@@ -218,7 +274,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R08_control
+			check_variable = { GER_region_R08_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R08_state = 3 }
+					check_variable = { GER_region_R08_state = 4 }
+					check_variable = { GER_region_R08_state = 5 }
+					check_variable = { GER_region_R08_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R08_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R08_control }
@@ -226,7 +290,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R09_control
+			check_variable = { GER_region_R09_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R09_state = 3 }
+					check_variable = { GER_region_R09_state = 4 }
+					check_variable = { GER_region_R09_state = 5 }
+					check_variable = { GER_region_R09_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R09_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R09_control }
@@ -234,7 +306,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R10_control
+			check_variable = { GER_region_R10_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R10_state = 3 }
+					check_variable = { GER_region_R10_state = 4 }
+					check_variable = { GER_region_R10_state = 5 }
+					check_variable = { GER_region_R10_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R10_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R10_control }
@@ -242,7 +322,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R11_control
+			check_variable = { GER_region_R11_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R11_state = 3 }
+					check_variable = { GER_region_R11_state = 4 }
+					check_variable = { GER_region_R11_state = 5 }
+					check_variable = { GER_region_R11_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R11_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R11_control }
@@ -250,7 +338,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R12_control
+			check_variable = { GER_region_R12_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R12_state = 3 }
+					check_variable = { GER_region_R12_state = 4 }
+					check_variable = { GER_region_R12_state = 5 }
+					check_variable = { GER_region_R12_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R12_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R12_control }
@@ -258,7 +354,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R13_control
+			check_variable = { GER_region_R13_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R13_state = 3 }
+					check_variable = { GER_region_R13_state = 4 }
+					check_variable = { GER_region_R13_state = 5 }
+					check_variable = { GER_region_R13_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R13_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R13_control }
@@ -266,7 +370,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R14_control
+			check_variable = { GER_region_R14_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R14_state = 3 }
+					check_variable = { GER_region_R14_state = 4 }
+					check_variable = { GER_region_R14_state = 5 }
+					check_variable = { GER_region_R14_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R14_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R14_control }
@@ -274,7 +386,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R15_control
+			check_variable = { GER_region_R15_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R15_state = 3 }
+					check_variable = { GER_region_R15_state = 4 }
+					check_variable = { GER_region_R15_state = 5 }
+					check_variable = { GER_region_R15_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R15_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R15_control }
@@ -282,7 +402,15 @@ GER_prf_boost_lowest_control_region = {
 	}
 	if = {
 		limit = {
-			has_variable = GER_region_R16_control
+			check_variable = { GER_region_R16_open = 1 }
+			NOT = {
+				OR = {
+					check_variable = { GER_region_R16_state = 3 }
+					check_variable = { GER_region_R16_state = 4 }
+					check_variable = { GER_region_R16_state = 5 }
+					check_variable = { GER_region_R16_state = 6 }
+				}
+			}
 			check_variable = { GER_region_R16_control < GER_prf_min_ctrl }
 		}
 		set_variable = { GER_prf_min_ctrl = GER_region_R16_control }
@@ -371,27 +499,80 @@ GER_prf_boost_lowest_control_region = {
 	set_variable = { GER_prf_min_ctrl = 0 }
 	set_variable = { GER_prf_min_idx = 0 }
 }
-# 反革命封锁：45 天（稳定西南）
-GER_prf_lock_counters_45 = {
-	set_variable = { GER_prf_counter_lock = 45 }
-	GER_adv_stop_counter_action = yes
+# 国策《进一步的工作》：社会化（含农业）中正在进行的反革命活动全部暂停 21 天
+GER_soc_extend_all_counters_21 = {
+	if = { limit = { has_active_mission = GER_soc_auto_counter_withdraw_assets } add_days_mission_timeout = { mission = GER_soc_auto_counter_withdraw_assets days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_sabotage_assets } add_days_mission_timeout = { mission = GER_soc_auto_counter_sabotage_assets days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_manipulate_local_offices } add_days_mission_timeout = { mission = GER_soc_auto_counter_manipulate_local_offices days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_divide_workers } add_days_mission_timeout = { mission = GER_soc_auto_counter_divide_workers days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_soviet_failure_rumors } add_days_mission_timeout = { mission = GER_soc_auto_counter_soviet_failure_rumors days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_recruit_thugs } add_days_mission_timeout = { mission = GER_soc_auto_counter_recruit_thugs days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_promote_private_property } add_days_mission_timeout = { mission = GER_soc_auto_counter_promote_private_property days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_inflation_agitation } add_days_mission_timeout = { mission = GER_soc_auto_counter_inflation_agitation days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_assassinate_organizers } add_days_mission_timeout = { mission = GER_soc_auto_counter_assassinate_organizers days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_far_right_groups } add_days_mission_timeout = { mission = GER_soc_auto_counter_far_right_groups days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_foreign_contacts } add_days_mission_timeout = { mission = GER_soc_auto_counter_foreign_contacts days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_fund_party_right } add_days_mission_timeout = { mission = GER_soc_auto_counter_fund_party_right days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_auto_counter_domestic_capital } add_days_mission_timeout = { mission = GER_soc_auto_counter_domestic_capital days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_bribe_cooperatives } add_days_mission_timeout = { mission = GER_soc_agri_counter_bribe_cooperatives days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_delay_decree } add_days_mission_timeout = { mission = GER_soc_agri_counter_delay_decree days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_intimidate_farmers } add_days_mission_timeout = { mission = GER_soc_agri_counter_intimidate_farmers days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_move_assets } add_days_mission_timeout = { mission = GER_soc_agri_counter_move_assets days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_persecute_cadres } add_days_mission_timeout = { mission = GER_soc_agri_counter_persecute_cadres days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_raid_state_farms } add_days_mission_timeout = { mission = GER_soc_agri_counter_raid_state_farms days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_soviet_rumors } add_days_mission_timeout = { mission = GER_soc_agri_counter_soviet_rumors days = 21 } }
+	if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } add_days_mission_timeout = { mission = GER_soc_agri_counter_white_militia days = 21 } }
 }
 
-# 反革命封锁：70 天（守望莱茵）
-GER_prf_lock_counters_70 = {
-	set_variable = { GER_prf_counter_lock = 70 }
+# 反革命封锁：45 天（稳定西南）。地区博弈里西南 = 巴登-符腾堡 R10、黑森 R11
+GER_prf_lock_counters_45 = {
+	if = {
+		limit = { check_variable = { GER_prf_counter_lock < 45 } }
+		set_variable = { GER_prf_counter_lock = 45 }
+	}
 	GER_adv_stop_counter_action = yes
+	set_variable = { GER_region_R10_cr_days = 0 }
+	set_variable = { GER_region_R10_cr_mark = 0 }
+	if = {
+		limit = { check_variable = { GER_region_R10_cr_block < 45 } }
+		set_variable = { GER_region_R10_cr_block = 45 }
+	}
+	set_variable = { GER_region_R11_cr_days = 0 }
+	set_variable = { GER_region_R11_cr_mark = 0 }
+	if = {
+		limit = { check_variable = { GER_region_R11_cr_block < 45 } }
+		set_variable = { GER_region_R11_cr_block = 45 }
+	}
+	GER_region_game_sync_frames = yes
+}
+
+# 反革命封锁：70 天（守望莱茵）。地区博弈里 = 莱茵兰 R12
+GER_prf_lock_counters_70 = {
+	if = {
+		limit = { check_variable = { GER_prf_counter_lock < 70 } }
+		set_variable = { GER_prf_counter_lock = 70 }
+	}
+	GER_adv_stop_counter_action = yes
+	set_variable = { GER_region_R12_cr_days = 0 }
+	set_variable = { GER_region_R12_cr_mark = 0 }
+	if = {
+		limit = { check_variable = { GER_region_R12_cr_block < 70 } }
+		set_variable = { GER_region_R12_cr_block = 70 }
+	}
+	GER_region_game_sync_frames = yes
 }
 
 # 滨海城市的扩张：不来梅 R01、梅克伦堡 R04，支持 +1、控制 +2
 GER_prf_bremen_mecklenburg = {
-	add_to_variable = { GER_region_R01_support = 1 }
-	add_to_variable = { GER_region_R01_control = 2 }
-	add_to_variable = { GER_region_R04_support = 1 }
-	add_to_variable = { GER_region_R04_control = 2 }
+	set_temp_variable = { GER_region_delta = 1 }
+	GER_region_R01_add_support = yes
+	GER_region_R04_add_support = yes
+	set_temp_variable = { GER_region_delta = 2 }
+	GER_region_R01_add_control = yes
+	GER_region_R04_add_control = yes
+	GER_region_game_sync_frames = yes
 }
 # 安抚巴伐利亚人：巴伐利亚各州建造速度 +20%
-# TODO: 生效期 100 天（add_state_modifier 无时限，需另做到期清除）
 GER_prf_bavaria_buff = {
 	every_owned_state = {
 		limit = {

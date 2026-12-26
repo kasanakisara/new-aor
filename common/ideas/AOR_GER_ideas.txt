@@ -597,7 +597,7 @@ ideas = {
 
 		# ===== 胜利之后的问题 =====
 		GER_prf_trust_idea = {
-			picture = generic_industry
+			picture = generic_improved_industries
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -605,6 +605,56 @@ ideas = {
 				production_factory_max_efficiency_factor = 0.10
 				production_factory_efficiency_gain_factor = 0.10
 				line_change_production_efficiency_factor = 0.15
+			}
+		}
+		# 行政焦点《社会化法案修正案》完成后，100 天
+		GER_socialization_amendment_idea = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_weekly = 0.005
+				political_power_factor = 0.15
+				line_change_production_efficiency_factor = 0.20
+				research_speed_factor = 0.15
+			}
+		}
+		# 行政焦点《农业复苏计划》完成后，70 天
+		GER_green_fields_idea = {
+			picture = generic_agrarian_society
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.50
+				consumer_goods_factor = -0.15
+			}
+		}
+
+		# ===== 第四阶段 =====
+		GER_green_fields_revival_idea = {
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.15
+				industrial_capacity_factory = 0.20
+			}
+		}
+		GER_rapallo_treaty_idea = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			research_bonus = {
+				industry = -0.10
+			}
+			modifier = {
+				research_speed_factor = -0.05
+				consumer_goods_factor = -0.20
+				global_building_slots_factor = 0.15
 			}
 		}
 }

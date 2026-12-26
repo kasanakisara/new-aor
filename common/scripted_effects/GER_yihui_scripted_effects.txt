@@ -968,9 +968,7 @@ GER_Reichstag_refresh = {
 	add_to_temp_variable = { spd_right_end = GER_reichstag_spd_right_seats }
 	set_temp_variable = { dzp_end = spd_right_end }
 	add_to_temp_variable = { dzp_end = GER_reichstag_dzp_seats }
-	set_temp_variable = { bvp_end = dzp_end }
-	add_to_temp_variable = { bvp_end = GER_reichstag_bvp_seats }
-	set_temp_variable = { ddp_end = bvp_end }
+	set_temp_variable = { ddp_end = dzp_end }
 	add_to_temp_variable = { ddp_end = GER_reichstag_ddp_seats }
 	set_temp_variable = { dvp_end = ddp_end }
 	add_to_temp_variable = { dvp_end = GER_reichstag_dvp_seats }
@@ -978,13 +976,13 @@ GER_Reichstag_refresh = {
 	add_to_temp_variable = { dnvp_end = GER_reichstag_dnvp_seats }
 	set_temp_variable = { other_end = dnvp_end }
 	add_to_temp_variable = { other_end = GER_reichstag_other_seats }
+	add_to_temp_variable = { other_end = GER_reichstag_bvp_seats }	# 巴伐利亚人民党并入「其他党派」显示和投票
 
 	clear_array = GER_Reichstag_seat_frame
 	resize_array = { array = GER_Reichstag_seat_frame value = 1 size = spd_left_end }
 	resize_array = { array = GER_Reichstag_seat_frame value = 2 size = spd_center_left_end }
 	resize_array = { array = GER_Reichstag_seat_frame value = 3 size = spd_right_end }
 	resize_array = { array = GER_Reichstag_seat_frame value = 4 size = dzp_end }
-	resize_array = { array = GER_Reichstag_seat_frame value = 4 size = bvp_end } # BVP 暂与中央党同色(0席)
 	resize_array = { array = GER_Reichstag_seat_frame value = 5 size = ddp_end }
 	resize_array = { array = GER_Reichstag_seat_frame value = 6 size = dvp_end }
 	resize_array = { array = GER_Reichstag_seat_frame value = 7 size = dnvp_end }
@@ -1010,6 +1008,9 @@ GER_Reichstag_refresh = {
 	add_to_variable = { GER_yihui_opposition_seats = GER_reichstag_dnvp_seats }
 	add_to_variable = { GER_yihui_opposition_seats = GER_reichstag_other_seats }
 	add_to_variable = { GER_yihui_opposition_seats = GER_reichstag_bvp_seats }
+	# 「其他党派」方块显示的席位（含巴伐利亚人民党）
+	set_variable = { GER_yihui_other_total_seats = GER_reichstag_other_seats }
+	add_to_variable = { GER_yihui_other_total_seats = GER_reichstag_bvp_seats }
 	# 执政席位占比（议会界面「执政席位」条，帧 0-100）
 	set_variable = { GER_yihui_gov_pct = 0 }
 	if = {
@@ -1017,6 +1018,21 @@ GER_Reichstag_refresh = {
 		set_variable = { GER_yihui_gov_pct = GER_yihui_government_seats }
 		multiply_variable = { GER_yihui_gov_pct = 100 }
 		divide_variable = { GER_yihui_gov_pct = GER_yihui_total_seats }
+	}
+}
+
+# 1920.1.19 巴伐利亚人民党脱离中央党：1919 年巴伐利亚四个选区当选的中央党名单议员共 18 人，全部转出。只做一次
+GER_Reichstag_split_bvp = {
+	GER_Reichstag_initialize = yes
+	if = {
+		limit = {
+			check_variable = { GER_reichstag_bvp_seats < 1 }
+			check_variable = { GER_reichstag_dzp_seats > 17 }
+		}
+		subtract_from_variable = { GER_reichstag_dzp_seats = 18 }
+		set_variable = { GER_reichstag_bvp_seats = 18 }
+		GER_Reichstag_refresh = yes
+		GER_yihui_sync = yes
 	}
 }
 

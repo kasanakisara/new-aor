@@ -643,9 +643,14 @@ GER_yihui_bill_finalize_vote = {
 		set_variable = { GER_yihui_bill_delib_days = 0 }
 		set_variable = { GER_yihui_bill_days = 30 }
 		GER_Reichstag_initialize = yes
-		GER_yihui_vote_roll_live = yes
+		if = {
+			limit = { check_variable = { GER_yihui_bill_id = 6 } }
+			GER_yihui_vote_constitution = yes
+		}
+		else = { GER_yihui_vote_roll_live = yes }
 		GER_yihui_bill_build = yes
 		GER_yihui_bill_open = yes
+		GER_yihui_bill_on_result = yes
 	}
 }
 
@@ -798,6 +803,10 @@ GER_yihui_bill_socialization_set_odds = {
 	set_variable = { GER_yihui_bill_py^6 = 5 } set_variable = { GER_yihui_bill_pn^6 = 88 }	# DVP
 	set_variable = { GER_yihui_bill_py^7 = 2 } set_variable = { GER_yihui_bill_pn^7 = 95 }	# DNVP
 	set_variable = { GER_yihui_bill_py^8 = 15 } set_variable = { GER_yihui_bill_pn^8 = 72 }	# 其他
+	if = {
+		limit = { check_variable = { GER_reichstag_bvp_seats > 0 } }
+		set_variable = { GER_yihui_bill_py^8 = 10 } set_variable = { GER_yihui_bill_pn^8 = 82 }	# 巴伐利亚人民党分出之后
+	}
 }
 
 GER_yihui_bill_socialization_start = {
@@ -825,4 +834,51 @@ GER_yihui_bill_socialization_vote = {
 	GER_yihui_vote_socialization = yes
 	GER_yihui_bill_build = yes
 	GER_yihui_bill_open = yes
+}
+
+# ==== 第四阶段两部法案：审议 28 天，到期自动逐席表决，结果在 GER_yihui_bill_on_result ====
+# 法案 #5《农业社会化法案》（国策《农业社会化法案》调用）：按普通重大立法的倾向投票，可能不过
+GER_yihui_bill_agriculture_start = {
+	set_temp_variable = { yh_bill = 5 }
+	set_temp_variable = { yh_delib_days = 28 }
+	set_temp_variable = { yh_integrity = 100 }
+	GER_yihui_bill_start_deliberation = yes
+	GER_yihui_bill_open = yes
+	add_to_variable = { GER_yihui_bill_dirty = 1 }
+}
+
+# 法案 #6《社会主义宪法》（国策《第一部社会主义宪法》调用）：执政联盟票数保证通过，各党团倾向同《社会化法案》
+GER_yihui_bill_constitution_start = {
+	set_temp_variable = { yh_bill = 6 }
+	set_temp_variable = { yh_delib_days = 28 }
+	set_temp_variable = { yh_integrity = 100 }
+	GER_yihui_bill_start_deliberation = yes
+	GER_yihui_bill_socialization_set_odds = yes
+	GER_yihui_bill_recalc_est = yes
+	GER_yihui_bill_open = yes
+	add_to_variable = { GER_yihui_bill_dirty = 1 }
+}
+
+# 表决结果
+GER_yihui_bill_on_result = {
+	if = {
+		limit = { check_variable = { GER_yihui_bill_id = 5 } }
+		if = {
+			limit = { check_variable = { GER_yihui_vote_passed = 1 } }
+			set_country_flag = GER_agriculture_socialization_law_passed
+			GER_socialization_unlock_agriculture = yes  # 开启农业社会化；工商业项目没结束时只记旗标，结束后自动开始
+			add_timed_idea = { idea = GER_green_fields_revival_idea days = 250 }
+		}
+		else = {
+			add_stability = -0.20
+			add_war_support = -0.15
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { GER_yihui_bill_id = 6 }
+			check_variable = { GER_yihui_vote_passed = 1 }
+		}
+		set_country_flag = GER_socialist_constitution_passed
+	}
 }

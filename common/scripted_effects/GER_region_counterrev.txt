@@ -9,9 +9,9 @@
 #   激进度读社会化系统的 GER_socialization_radicalism_level
 #   GER_region_sel_cr_days / _pct / _cost  选中地区的倒计时，面板读这些
 
-# 在 GER_region_target 指向的地区发起反革命行动（倒计时 GER_region_cr_duration 日，没设就是 14）
+# 在 GER_region_target 指向的地区发起反革命行动（倒计时 GER_region_cr_duration 日，没设就是 28 = 四周）
 GER_region_cr_start_target = {
-    if = { limit = { NOT = { check_variable = { GER_region_cr_duration > 0 } } } set_variable = { GER_region_cr_duration = 14 } }
+    if = { limit = { NOT = { check_variable = { GER_region_cr_duration > 0 } } } set_variable = { GER_region_cr_duration = 28 } }
     if = {
         limit = { check_variable = { GER_region_target = 1 } }
         set_variable = { GER_region_R01_cr_days = GER_region_cr_duration }
