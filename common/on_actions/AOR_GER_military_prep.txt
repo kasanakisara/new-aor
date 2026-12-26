@@ -1,0 +1,17 @@
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = AOR_GER_military_report_sent }
+					NOT = { has_country_flag = AOR_GER_military_prep_unlocked }
+					has_focus_tree = GER_intermediate
+					date > 1922.2.27
+					has_country_flag = GER_socialist_constitution_passed
+				}
+				set_country_flag = AOR_GER_military_report_sent
+				country_event = { id = AOR_GER_military_prep.25 }
+			}
+		}
+	}
+}

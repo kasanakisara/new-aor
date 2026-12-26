@@ -1,0 +1,25 @@
+add_namespace = AOR_GER_military_prep
+
+country_event = {
+	id = AOR_GER_military_prep.25
+	title = AOR_GER_military_prep.25.t
+	desc = AOR_GER_military_prep.25.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_military_prep.25.a
+		hidden_effect = {
+			# Freeze the cost variant so completed focuses never disappear.
+			if = {
+				limit = {
+					has_country_flag = GER_prf_done_F09
+					has_country_flag = GER_prf_done_F11
+				}
+				set_country_flag = AOR_GER_military_prep_accelerated
+			}
+			set_country_flag = AOR_GER_military_prep_unlocked
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+}
