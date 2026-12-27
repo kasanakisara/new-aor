@@ -809,6 +809,23 @@ GER_yihui_bill_socialization_set_odds = {
 	}
 }
 
+# 法案 #6《社会主义宪法》：SPD右翼大量弃权 / 反对，中央党和民主党偶尔有一两票赞成，右边各党没有赞成票
+GER_yihui_bill_constitution_set_odds = {
+	GER_yihui_bill_ensure_party_arrays = yes
+	set_variable = { GER_yihui_bill_py^1 = 100 } set_variable = { GER_yihui_bill_pn^1 = 0 }	# SPD左翼
+	set_variable = { GER_yihui_bill_py^2 = 95 } set_variable = { GER_yihui_bill_pn^2 = 0 }	# SPD中派
+	set_variable = { GER_yihui_bill_py^3 = 45 } set_variable = { GER_yihui_bill_pn^3 = 22 }	# SPD右翼
+	set_variable = { GER_yihui_bill_py^4 = 2 } set_variable = { GER_yihui_bill_pn^4 = 60 }	# 中央党
+	set_variable = { GER_yihui_bill_py^5 = 3 } set_variable = { GER_yihui_bill_pn^5 = 80 }	# DDP
+	set_variable = { GER_yihui_bill_py^6 = 0 } set_variable = { GER_yihui_bill_pn^6 = 96 }	# DVP
+	set_variable = { GER_yihui_bill_py^7 = 0 } set_variable = { GER_yihui_bill_pn^7 = 100 }	# DNVP
+	set_variable = { GER_yihui_bill_py^8 = 0 } set_variable = { GER_yihui_bill_pn^8 = 75 }	# 其他
+	if = {
+		limit = { check_variable = { GER_reichstag_bvp_seats > 0 } }
+		set_variable = { GER_yihui_bill_py^8 = 0 } set_variable = { GER_yihui_bill_pn^8 = 90 }	# 巴伐利亚人民党分出之后
+	}
+}
+
 GER_yihui_bill_socialization_start = {
 	set_temp_variable = { yh_bill = 4 }
 	set_temp_variable = { yh_delib_days = 7 }
@@ -847,13 +864,13 @@ GER_yihui_bill_agriculture_start = {
 	add_to_variable = { GER_yihui_bill_dirty = 1 }
 }
 
-# 法案 #6《社会主义宪法》（国策《第一部社会主义宪法》调用）：执政联盟票数保证通过，各党团倾向同《社会化法案》
+# 法案 #6《社会主义宪法》（国策《第一部社会主义宪法》调用）：要三分之二赞成，通不过（见 GER_yihui_vote_constitution）；各党团倾向见 GER_yihui_bill_constitution_set_odds
 GER_yihui_bill_constitution_start = {
 	set_temp_variable = { yh_bill = 6 }
 	set_temp_variable = { yh_delib_days = 28 }
 	set_temp_variable = { yh_integrity = 100 }
 	GER_yihui_bill_start_deliberation = yes
-	GER_yihui_bill_socialization_set_odds = yes
+	GER_yihui_bill_constitution_set_odds = yes
 	GER_yihui_bill_recalc_est = yes
 	GER_yihui_bill_open = yes
 	add_to_variable = { GER_yihui_bill_dirty = 1 }

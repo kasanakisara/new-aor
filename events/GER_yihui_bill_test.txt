@@ -1,0 +1,29 @@
+# 重大立法投票界面的控制台测试事件，测完整个文件删掉即可（决议版见 common/decisions/GER_yihui_bill_test.txt）
+# 用法：event GER_yihui_test.5 = 《农业社会化法案》开始审议；event GER_yihui_test.6 = 《社会主义宪法》开始审议；event GER_yihui_test.9 = 立即表决
+add_namespace = GER_yihui_test
+
+country_event = {
+	id = GER_yihui_test.5
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { GER_yihui_bill_agriculture_start = yes }
+}
+
+country_event = {
+	id = GER_yihui_test.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { GER_yihui_bill_constitution_start = yes }
+}
+
+country_event = {
+	id = GER_yihui_test.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { check_variable = { GER_yihui_bill_stage = 1 } }
+			GER_yihui_bill_finalize_vote = yes
+		}
+	}
+}

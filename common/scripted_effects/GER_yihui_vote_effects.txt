@@ -67,12 +67,21 @@ GER_yihui_vote_major = {
 	GER_yihui_vote_check_passed = yes
 }
 
-# 法案 #6《社会主义宪法》：按审议期赞成 / 反对率掷骰，执政联盟的票保证过半（LX：一定会通过）
+# 法案 #6《社会主义宪法》：要三分之二议席赞成才通过（SPD + 中央党全票也不够），没通过才有 1922 危机
+# 各党团倾向见 GER_yihui_bill_constitution_set_odds；审议期的行动会抬高赞成率，表决前压回去：中央党偶尔两三票、民主党偶尔一票赞成，右边一票都没有，多出来的赞成算弃权
 GER_yihui_vote_constitution = {
+	set_variable = { GER_yihui_bill_py^4 = 2 }
+	set_variable = { GER_yihui_bill_py^5 = 3 }
+	set_variable = { GER_yihui_bill_py^6 = 0 }
+	set_variable = { GER_yihui_bill_py^7 = 0 }
+	set_variable = { GER_yihui_bill_py^8 = 0 }
 	GER_yihui_vote_roll_live = yes
-	set_temp_variable = { yh_margin = 10 }
-	GER_yihui_vote_ensure_pass = yes
-	GER_yihui_vote_check_passed = yes
+	set_temp_variable = { yh_need = GER_yihui_vote^num }
+	multiply_temp_variable = { yh_need = 2 }
+	set_temp_variable = { yh_got = GER_yihui_vote_yes }
+	multiply_temp_variable = { yh_got = 3 }
+	set_variable = { GER_yihui_vote_passed = 0 }
+	if = { limit = { NOT = { check_variable = { yh_got < yh_need } } } set_variable = { GER_yihui_vote_passed = 1 } }
 }
 
 GER_yihui_vote_check_passed = {
@@ -324,6 +333,21 @@ GER_yihui_bill_recalc_est = {
 	if = {
 		limit = { NOT = { check_variable = { yh_chk > GER_yihui_total_seats } } }
 		add_to_variable = { GER_yihui_bill_majority = 1 }
+	}
+	# 法案 #6《社会主义宪法》要三分之二
+	if = {
+		limit = { check_variable = { GER_yihui_bill_id = 6 } }
+		set_temp_variable = { yh_need = GER_yihui_total_seats }
+		multiply_temp_variable = { yh_need = 2 }
+		set_variable = { GER_yihui_bill_majority = yh_need }
+		divide_variable = { GER_yihui_bill_majority = 3 }
+		round_variable = GER_yihui_bill_majority
+		set_temp_variable = { yh_chk = GER_yihui_bill_majority }
+		multiply_temp_variable = { yh_chk = 3 }
+		if = {
+			limit = { check_variable = { yh_chk < yh_need } }
+			add_to_variable = { GER_yihui_bill_majority = 1 }
+		}
 	}
 	# 立法成功率（0..100%）：以过半线为 50%，每偏离 1 席变化 2%
 	set_variable = { GER_yihui_bill_pass_rate = GER_yihui_bill_est_yes }
