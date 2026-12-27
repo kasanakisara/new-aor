@@ -236,14 +236,18 @@ GER_region_cr_spawn = {
 
 # 行动发起（倒计时走完，没被阻止）：GER_region_target 指向的地区
 #   50%：支持度 -2，控制度 -5；20%：-1 / -2；30%：-4 / -7
-#   第一次发起时触发事件《反革命扩大了影响》—— 事件还没写，先只立 flag：GER_region_cr_first_fired
+#   第一次发起时触发事件《反革命扩大了影响》（AOR_GER_region_game.1）
 GER_region_cr_fire_target = {
     random_list = {
         50 = { set_temp_variable = { GER_region_delta = -2 } GER_region_target_add_support = yes set_temp_variable = { GER_region_delta = -5 } GER_region_target_add_control = yes }
         20 = { set_temp_variable = { GER_region_delta = -1 } GER_region_target_add_support = yes set_temp_variable = { GER_region_delta = -2 } GER_region_target_add_control = yes }
         30 = { set_temp_variable = { GER_region_delta = -4 } GER_region_target_add_support = yes set_temp_variable = { GER_region_delta = -7 } GER_region_target_add_control = yes }
     }
-    if = { limit = { NOT = { has_country_flag = GER_region_cr_first_fired } } set_country_flag = GER_region_cr_first_fired }
+    if = {
+        limit = { NOT = { has_country_flag = GER_region_cr_first_fired } }
+        set_country_flag = GER_region_cr_first_fired
+        country_event = { id = AOR_GER_region_game.1 }
+    }
 }
 
 # 每日：免疫期、倒计时、到点结算，再按激进度计时发起新行动

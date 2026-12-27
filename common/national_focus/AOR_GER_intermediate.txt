@@ -16,7 +16,7 @@ focus_tree = {
 	# 第二国际：独立于1919八月政治分支，保持同一行，位于奥古斯特右侧八格。
 	focus = {
 		id = GER_rebuild_second_international
-		icon = GFX_goal_generic_alliance
+		icon = GFX_GER_rebuild_second_international
 		relative_position_id = GER_1919_august
 		x = 8
 		y = 0
@@ -521,11 +521,11 @@ focus_tree = {
 		allow_branch = { AOR_GER_1920_economy_visible = yes }
 		completion_reward = {
 			# 解锁议会焦点「紧急财产税」：焦点通过后启动 70 天限时任务
-			#   期间（紧急收税策略）：稳定 -10%、战争支持 -15%、消费品 -20%、每月人口 +70%、动员速度 +65%、产出 +5%
-			# TODO(议会焦点)：议程 GUI 目前固定 5 槽（4「司法部隐蔽阻碍」、5「小农补贴」已占），扩展议程槽位后
-			#   在该议程的完成效果里调用 GER_1920_start_emergency_tax_mission = yes。
 			custom_effect_tooltip = GER_1920_agenda_emergency_tax_tt
-			set_country_flag = GER_1920_agenda_emergency_tax_pending
+			hidden_effect = {
+				set_temp_variable = { yh_agenda = 12 }
+				GER_yihui_add_agenda = yes
+			}
 		}
 	}
 
@@ -578,11 +578,11 @@ focus_tree = {
 		allow_branch = { AOR_GER_1920_economy_visible = yes }
 		completion_reward = {
 			# 解锁议会焦点「经济部门'标准化'」：焦点通过后启动 100 天限时任务
-			#   期间（筛选工作）：生活消费品 +10%
-			#   结束后「经济重建成效」追加：科研 +5%、建造 +5%、工厂产出 +5%；随机两项反革命行动被削弱
-			# TODO(议会焦点)：同「紧急财产税」，议程扩展后在完成效果里调用 GER_1920_start_econ_dept_mission = yes。
 			custom_effect_tooltip = GER_1920_agenda_econ_dept_tt
-			set_country_flag = GER_1920_agenda_econ_dept_pending
+			hidden_effect = {
+				set_temp_variable = { yh_agenda = 13 }
+				GER_yihui_add_agenda = yes
+			}
 		}
 	}
 
@@ -722,6 +722,7 @@ focus_tree = {
 		prerequisite = { focus = GER_watch_far_right }
 		completion_reward = {
 			custom_effect_tooltip = GER_av_tt_07
+			country_event = { id = AOR_GER_socialization_amendment.1 }
 			hidden_effect = {
 				set_temp_variable = { yh_agenda = 10 }  # 行政焦点《社会化法案修正案》
 				GER_yihui_unlock_agenda = yes
@@ -1131,7 +1132,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_p4_tt_05
-			hidden_effect = { GER_yihui_bill_constitution_start = yes }
+			hidden_effect = {
+				GER_yihui_bill_constitution_start = yes
+				if = {
+					limit = { NOT = { has_country_flag = AOR_GER_1922_xushi_fired } }
+					set_country_flag = AOR_GER_1922_xushi_fired
+					country_event = { id = AOR_GER_1922_crisis.3 }
+				}
+			}
 		}
 	}
 
@@ -1738,6 +1746,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_prf_tt_F13
+			country_event = { id = AOR_GER_bochum_congress.19 }
 		}
 	}
 
@@ -1806,6 +1815,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_prf_tt_F15
+			country_event = { id = AOR_GER_bochum_congress.20 }
 		}
 	}
 

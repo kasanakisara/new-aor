@@ -70,8 +70,29 @@ GER_fc_movement_recalc_strike_costs = {
 # 启动 42 天大规模社会运动（1919.12.6 → 1920.1.17，严格早于 1920.2.1 社会化法案）
 GER_fc_movement_start = {
 	set_country_flag = GER_fc_movement_active
+	clr_country_flag = GER_fc_movement_for_amendment
 	clr_country_flag = GER_fc_mov_bebel_used
 	set_variable = { GER_fc_mov_days = 42 }
+	set_variable = { GER_fc_mov_elapsed = 0 }
+	set_variable = { GER_fc_mov_progress = 0 }
+	set_variable = { GER_fc_mov_enthusiasm = 50 }
+	set_variable = { GER_fc_mov_strike_tier = 0 }
+	set_variable = { GER_fc_mov_week_tick = 0 }
+	set_variable = { GER_fc_mov_sab_cd = 3 }
+	remove_ideas = {
+		GER_fc_strike_tier_1
+		GER_fc_strike_tier_2
+		GER_fc_strike_tier_3
+	}
+	GER_fc_movement_recalc_strike_costs = yes
+}
+
+# 启动《社会化法案修正案》65 天大规模社会运动（复用群众运动 9 项决议与 5 项反革命破坏）
+GER_sa_movement_start = {
+	set_country_flag = GER_fc_movement_active
+	set_country_flag = GER_fc_movement_for_amendment
+	clr_country_flag = GER_fc_mov_bebel_used
+	set_variable = { GER_fc_mov_days = 65 }
 	set_variable = { GER_fc_mov_elapsed = 0 }
 	set_variable = { GER_fc_mov_progress = 0 }
 	set_variable = { GER_fc_mov_enthusiasm = 50 }
@@ -89,6 +110,7 @@ GER_fc_movement_start = {
 # 结束并清理社会运动状态与罢工减益
 GER_fc_movement_cleanup = {
 	clr_country_flag = GER_fc_movement_active
+	clr_country_flag = GER_fc_movement_for_amendment
 	set_variable = { GER_fc_mov_days = 0 }
 	set_variable = { GER_fc_mov_strike_tier = 0 }
 	remove_ideas = {
@@ -98,7 +120,7 @@ GER_fc_movement_cleanup = {
 	}
 }
 
-# 胜负结算判定：热情归 0 立即败；进度达 100% 立即胜；42 天到期 >=75% 且热情 >0 胜，否则败
+# 胜负结算判定：热情归 0 立即败；进度达 100% 立即胜；到期 >=75% 且热情 >0 胜，否则败
 GER_fc_movement_check_end = {
 	if = {
 		limit = { has_country_flag = GER_fc_movement_active }
@@ -106,13 +128,27 @@ GER_fc_movement_check_end = {
 		clamp_variable = { var = GER_fc_mov_enthusiasm min = 0 max = 100 }
 		if = {
 			limit = { check_variable = { GER_fc_mov_enthusiasm < 1 } }
-			GER_fc_movement_cleanup = yes
-			country_event = { id = AOR_GER_factory_council.26 }
+			if = {
+				limit = { has_country_flag = GER_fc_movement_for_amendment }
+				GER_fc_movement_cleanup = yes
+				country_event = { id = AOR_GER_socialization_amendment.19 }
+			}
+			else = {
+				GER_fc_movement_cleanup = yes
+				country_event = { id = AOR_GER_factory_council.26 }
+			}
 		}
 		else_if = {
 			limit = { NOT = { check_variable = { GER_fc_mov_progress < 100 } } }
-			GER_fc_movement_cleanup = yes
-			country_event = { id = AOR_GER_factory_council.25 }
+			if = {
+				limit = { has_country_flag = GER_fc_movement_for_amendment }
+				GER_fc_movement_cleanup = yes
+				country_event = { id = AOR_GER_socialization_amendment.18 }
+			}
+			else = {
+				GER_fc_movement_cleanup = yes
+				country_event = { id = AOR_GER_factory_council.25 }
+			}
 		}
 		else_if = {
 			limit = { check_variable = { GER_fc_mov_days < 1 } }
@@ -121,12 +157,26 @@ GER_fc_movement_check_end = {
 					NOT = { check_variable = { GER_fc_mov_progress < 75 } }
 					check_variable = { GER_fc_mov_enthusiasm > 0 }
 				}
-				GER_fc_movement_cleanup = yes
-				country_event = { id = AOR_GER_factory_council.25 }
+				if = {
+					limit = { has_country_flag = GER_fc_movement_for_amendment }
+					GER_fc_movement_cleanup = yes
+					country_event = { id = AOR_GER_socialization_amendment.18 }
+				}
+				else = {
+					GER_fc_movement_cleanup = yes
+					country_event = { id = AOR_GER_factory_council.25 }
+				}
 			}
 			else = {
-				GER_fc_movement_cleanup = yes
-				country_event = { id = AOR_GER_factory_council.26 }
+				if = {
+					limit = { has_country_flag = GER_fc_movement_for_amendment }
+					GER_fc_movement_cleanup = yes
+					country_event = { id = AOR_GER_socialization_amendment.19 }
+				}
+				else = {
+					GER_fc_movement_cleanup = yes
+					country_event = { id = AOR_GER_factory_council.26 }
+				}
 			}
 		}
 	}
@@ -145,8 +195,23 @@ GER_fc_movement_daily_tick = {
 		if = {
 			limit = { NOT = { check_variable = { GER_fc_mov_week_tick < 7 } } }
 			set_variable = { GER_fc_mov_week_tick = 0 }
-			# 1~2 周 -10%，3~4 周 -15%，5~6 周 -20%
+			# 社会化法案修正案（65 天）：1~2 周 -10%，3~7 周 -15%，8~9 周 -20%
 			if = {
+				limit = { has_country_flag = GER_fc_movement_for_amendment }
+				if = {
+					limit = { NOT = { check_variable = { GER_fc_mov_elapsed > 14 } } }
+					subtract_from_variable = { GER_fc_mov_enthusiasm = 10 }
+				}
+				else_if = {
+					limit = { NOT = { check_variable = { GER_fc_mov_elapsed > 49 } } }
+					subtract_from_variable = { GER_fc_mov_enthusiasm = 15 }
+				}
+				else = {
+					subtract_from_variable = { GER_fc_mov_enthusiasm = 20 }
+				}
+			}
+			# 工厂委员会法（42 天）：1~2 周 -10%，3~4 周 -15%，5~6 周 -20%
+			else_if = {
 				limit = { NOT = { check_variable = { GER_fc_mov_elapsed > 14 } } }
 				subtract_from_variable = { GER_fc_mov_enthusiasm = 10 }
 			}

@@ -81,11 +81,10 @@ GER_yihui_agenda_9_result = {
 	add_political_power = 30
 }
 
-# 社会化法案修正案（国策《社会化法案修正案》解锁）
+# 社会化法案修正案（国策《社会化法案修正案》解锁；四行业降档由修正案事件链 AOR_GER_socialization_amendment 结算）
 GER_yihui_agenda_10_result = {
 	set_country_flag = GER_yihui_agenda_10_done
 	add_timed_idea = { idea = GER_socialization_amendment_idea days = 100 }
-	set_country_flag = GER_socialization_amendment_passed  # 社会化各行业目标按修正案后的数值算
 	GER_socialization_refresh_targets = yes
 }
 
@@ -93,4 +92,25 @@ GER_yihui_agenda_10_result = {
 GER_yihui_agenda_11_result = {
 	set_country_flag = GER_yihui_agenda_11_done
 	add_timed_idea = { idea = GER_green_fields_idea days = 70 }
+}
+
+# 紧急财产税（国策《一次性紧急财产摊税》解锁）
+GER_yihui_agenda_12_result = {
+	set_country_flag = GER_yihui_agenda_12_done
+	GER_1920_start_emergency_tax_mission = yes
+}
+
+# 经济部门“标准化”（国策《渗透经济管理部门》解锁）
+GER_yihui_agenda_13_result = {
+	set_country_flag = GER_yihui_agenda_13_done
+	GER_1920_start_econ_dept_mission = yes
+}
+
+# 确立五一与革命纪念日法定假日（五一劳动节 / 四月一日革命纪念日风味事件前置）
+GER_yihui_agenda_14_result = {
+	set_country_flag = GER_yihui_agenda_14_done
+	set_country_flag = GER_may_day_holiday_established
+	set_country_flag = GER_april_1_holiday_established
+	add_stability = 0.03
+	add_political_power = 25
 }

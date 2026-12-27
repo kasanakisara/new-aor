@@ -149,7 +149,12 @@ characters = {
 
 	GER_03_02_Hugo_Haase = {
 		name = GER_03_02_Hugo_Haase
-		portraits = { civilian = { small = "gfx/interface/ideas/GER/advisors/Hugo_Haase.png" } }
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GER/Hugo_Haase.png"
+				small = "gfx/interface/ideas/GER/advisors/Hugo_Haase.png"
+			}
+		}
 		advisor = {
 			slot = political_advisor
 			idea_token = GER_03_02_Hugo_Haase
@@ -212,8 +217,24 @@ characters = {
 			slot = political_advisor
 			idea_token = GER_03_05_Gustav_Noske
 			allowed = { original_tag = GER }
+			visible = {
+				NOT = { has_country_flag = GER_dl_scheuch_defense_minister }
+				NOT = { has_country_flag = GER_dl_seeckt_leads_ministry }
+			}
 			available = { always = no }
 			traits = { AOR_GER_defense_minister AORCabinetGustavNoskeLabelspdright AOR_GER_bloodhound }
+		}
+	}
+
+	GER_03_05_Heinrich_Scheuch = {
+		name = GER_03_05_Heinrich_Scheuch
+		portraits = { civilian = { small = "GFX_idea_generic_army_europe_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_03_05_Heinrich_Scheuch
+			allowed = { original_tag = GER }
+			visible = { has_country_flag = GER_dl_scheuch_defense_minister }
+			traits = { AOR_GER_defense_minister AOR_GER_nonpartisan AOR_GER_scheuch_reformer }
 		}
 	}
 

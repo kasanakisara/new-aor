@@ -95,6 +95,15 @@ on_actions = {
 			}
 			# 工厂委员会法 42 天大规模社会运动每日计时
 			GER_fc_movement_daily_tick = yes
+			# ---------- 1920.01.25 风味事件链开端：《真是酷毙了》 ----------
+			if = {
+				limit = {
+					date > 1920.1.24
+					NOT = { has_country_flag = AOR_GER_flavor_1_fired }
+				}
+				set_country_flag = AOR_GER_flavor_1_fired
+				country_event = { id = AOR_GER_flavor.1 }
+			}
 			# ---------- 1920.02.01 社会化法案立法启动 ----------
 			if = {
 				limit = {
@@ -103,6 +112,24 @@ on_actions = {
 				}
 				set_country_flag = AOR_GER_socialization_law_started
 				country_event = { id = AOR_GER_socialization_law.1 }
+			}
+			# ---------- 1922.01.03 1922 危机开端：《散散步》→ 1.4 哈勒代表大会 ----------
+			if = {
+				limit = {
+					date > 1922.1.2
+					NOT = { has_country_flag = AOR_GER_1922_crisis_started }
+				}
+				set_country_flag = AOR_GER_1922_crisis_started
+				country_event = { id = AOR_GER_1922_crisis.1 }
+			}
+			# ---------- 1922.01.11 兜底触发：《蓄势》（若国策《第一部社会主义宪法》尚未先触发） ----------
+			if = {
+				limit = {
+					date > 1922.1.10
+					NOT = { has_country_flag = AOR_GER_1922_xushi_fired }
+				}
+				set_country_flag = AOR_GER_1922_xushi_fired
+				country_event = { id = AOR_GER_1922_crisis.3 }
 			}
 		}
 	}

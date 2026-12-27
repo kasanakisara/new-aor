@@ -7,10 +7,26 @@ GER_socialization_refresh_targets = {
     set_variable = { GER_soc_target_handicrafts = 300 }
     if = {
         limit = { has_country_flag = GER_socialization_amendment_passed }
-    set_variable = { GER_soc_target_metalworking = 350 }
-    set_variable = { GER_soc_target_chemicals = 200 }
-    set_variable = { GER_soc_target_electrical = 350 }
-    set_variable = { GER_soc_target_handicrafts = 200 }
+        set_variable = { GER_soc_target_metalworking = 350 }
+        set_variable = { GER_soc_target_chemicals = 200 }
+        set_variable = { GER_soc_target_electrical = 350 }
+        set_variable = { GER_soc_target_handicrafts = 200 }
+        if = {
+            limit = { check_variable = { GER_soc_amend_exempt_metalworking > 0 } }
+            add_to_variable = { GER_soc_target_metalworking = GER_soc_amend_exempt_metalworking }
+        }
+        if = {
+            limit = { check_variable = { GER_soc_amend_exempt_chemicals > 0 } }
+            add_to_variable = { GER_soc_target_chemicals = GER_soc_amend_exempt_chemicals }
+        }
+        if = {
+            limit = { check_variable = { GER_soc_amend_exempt_electrical > 0 } }
+            add_to_variable = { GER_soc_target_electrical = GER_soc_amend_exempt_electrical }
+        }
+        if = {
+            limit = { check_variable = { GER_soc_amend_exempt_handicrafts > 0 } }
+            add_to_variable = { GER_soc_target_handicrafts = GER_soc_amend_exempt_handicrafts }
+        }
     }
 }
 

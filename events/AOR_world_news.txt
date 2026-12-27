@@ -3709,6 +3709,24 @@ news_event = {
  option = { name = AOR_news_global.6.a custom_effect_tooltip = AOR_news_global.6.future_tt }
 }
 
+# Global major news: 1922.2.26 奥古斯特·倍倍尔逝世
+news_event = {
+ id = AOR_news_global.7
+ title = AOR_news_global.7.t
+ desc = AOR_news_global.7.desc
+ picture = GFX_AOR_news_global.7_pic
+ major = yes
+ is_triggered_only = yes
+ option = {
+  name = AOR_news_global.7.a
+  trigger = { tag = GER }
+ }
+ option = {
+  name = AOR_news_global.7.b
+  trigger = { NOT = { tag = GER } }
+ }
+}
+
 # 柏林会议一败涂地
 news_event = {
  major = no
@@ -3733,6 +3751,30 @@ news_event = {
    NOT = { AOR_in_comintern_sphere = yes }
   }
  }
+}
+
+# 1919.11.10：伯尔尼会议圆满落幕
+news_event = {
+ id = AOR_news_europe.58
+ title = AOR_news_europe.58.t
+ desc = AOR_news_europe.58.desc
+ picture = GFX_AOR_news_europe.58_pic
+ major = no
+ is_triggered_only = yes
+ trigger = { AOR_news_receives_europe = yes }
+ option = { name = AOR_news_europe.58.a }
+}
+
+# 1920.8.7：共产国际第二次代表大会圆满落幕
+news_event = {
+ id = AOR_news_europe.59
+ title = AOR_news_europe.59.t
+ desc = AOR_news_europe.59.desc
+ picture = GFX_AOR_news_europe.59_pic
+ major = no
+ is_triggered_only = yes
+ trigger = { AOR_news_receives_europe = yes }
+ option = { name = AOR_news_europe.59.a }
 }
 
 # 卡尔·列金逝世，仅德国可见。

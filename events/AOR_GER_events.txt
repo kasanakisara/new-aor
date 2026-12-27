@@ -32,6 +32,9 @@ add_namespace = AOR_GER_tarot_liebknecht
 add_namespace = AOR_GER_bochum_congress
 add_namespace = AOR_GER_after_victory
 add_namespace = AOR_GER_halle_congress
+add_namespace = AOR_GER_region_game
+add_namespace = AOR_GER_socialization_amendment
+add_namespace = AOR_GER_1922_crisis
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 第二届苏维埃代表大会
@@ -3044,6 +3047,7 @@ country_event = {
 		name = AOR_GER_defense_law.19.a
 		set_country_flag = AOR_GER_post_victory_unlocked
 		add_political_power = 20
+		custom_effect_tooltip = AOR_GER_defense_law.19.personnel_tt
 		subtract_from_variable = { GER_yihui_inertia = 10 }
 		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 		hidden_effect = {
@@ -3052,11 +3056,18 @@ country_event = {
 			GER_region_R16_add_control = yes
 			GER_region_game_sync_frames = yes
 			set_country_flag = GER_dl_workers_army
+			set_country_flag = GER_dl_scheuch_defense_minister
+			set_country_flag = GER_dl_seeckt_in_command
+			set_country_flag = GER_dl_reinhardt_vs_seeckt
+			if = { limit = { NOT = { has_character = GER_03_05_Heinrich_Scheuch } } recruit_character = GER_03_05_Heinrich_Scheuch }
+			if = { limit = { has_character = GER_03_05_Gustav_Noske GER_03_05_Gustav_Noske = { is_hired_as_advisor = yes } } deactivate_advisor = GER_03_05_Gustav_Noske }
+			if = { limit = { has_character = GER_03_05_Heinrich_Scheuch NOT = { GER_03_05_Heinrich_Scheuch = { is_hired_as_advisor = yes } } } activate_advisor = GER_03_05_Heinrich_Scheuch }
 			if = { limit = { has_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } } remove_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } }
 			clr_country_flag = GER_dl_crisis_open
 			clr_country_flag = GER_dl_can_act
 			clr_country_flag = GER_dl_can_officers
 			clr_country_flag = GER_dl_can_amend
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 }
@@ -3071,12 +3082,19 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.20.a
 		set_country_flag = AOR_GER_post_victory_unlocked
+		custom_effect_tooltip = AOR_GER_defense_law.20.personnel_tt
 		hidden_effect = {
+			set_country_flag = GER_reinhardt_resigned
+			set_country_flag = GER_dl_seeckt_leads_ministry
+			if = { limit = { has_character = GER_AF_Walther_Reinhardt } retire_character = GER_AF_Walther_Reinhardt }
+			if = { limit = { has_character = GER_03_05_Gustav_Noske GER_03_05_Gustav_Noske = { is_hired_as_advisor = yes } } deactivate_advisor = GER_03_05_Gustav_Noske }
+			if = { limit = { has_character = GER_AF_Hans_von_Seeckt NOT = { has_idea = GER_AF_Hans_von_Seeckt_army_chief } } activate_advisor = GER_AF_Hans_von_Seeckt_army_chief }
 			if = { limit = { has_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } } remove_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } }
 			clr_country_flag = GER_dl_crisis_open
 			clr_country_flag = GER_dl_can_act
 			clr_country_flag = GER_dl_can_officers
 			clr_country_flag = GER_dl_can_amend
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 }
@@ -3091,14 +3109,22 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.21.a
 		set_country_flag = AOR_GER_post_victory_unlocked
+		custom_effect_tooltip = AOR_GER_defense_law.21.personnel_tt
 		subtract_from_variable = { GER_yihui_inertia = 5 }
 		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 		hidden_effect = {
+			set_country_flag = GER_reinhardt_resigned
+			set_country_flag = GER_dl_seeckt_leads_ministry
+			set_country_flag = GER_dl_army_rightward_shift
+			if = { limit = { has_character = GER_AF_Walther_Reinhardt } retire_character = GER_AF_Walther_Reinhardt }
+			if = { limit = { has_character = GER_03_05_Gustav_Noske GER_03_05_Gustav_Noske = { is_hired_as_advisor = yes } } deactivate_advisor = GER_03_05_Gustav_Noske }
+			if = { limit = { has_character = GER_AF_Hans_von_Seeckt NOT = { has_idea = GER_AF_Hans_von_Seeckt_army_chief } } activate_advisor = GER_AF_Hans_von_Seeckt_army_chief }
 			if = { limit = { has_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } } remove_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } }
 			clr_country_flag = GER_dl_crisis_open
 			clr_country_flag = GER_dl_can_act
 			clr_country_flag = GER_dl_can_officers
 			clr_country_flag = GER_dl_can_amend
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 }
@@ -3114,16 +3140,24 @@ country_event = {
 		name = AOR_GER_defense_law.22.a
 		set_country_flag = AOR_GER_post_victory_unlocked
 		custom_effect_tooltip = AOR_GER_defense_law.22.tt
+		custom_effect_tooltip = AOR_GER_defense_law.22.personnel_tt
 		hidden_effect = {
 			set_temp_variable = { GER_region_delta = -20 }
 			GER_region_R06_add_control = yes
 			GER_region_R16_add_control = yes
 			GER_region_game_sync_frames = yes
+			set_country_flag = GER_reinhardt_resigned
+			set_country_flag = GER_dl_seeckt_leads_ministry
+			set_country_flag = GER_dl_army_lost_control
+			if = { limit = { has_character = GER_AF_Walther_Reinhardt } retire_character = GER_AF_Walther_Reinhardt }
+			if = { limit = { has_character = GER_03_05_Gustav_Noske GER_03_05_Gustav_Noske = { is_hired_as_advisor = yes } } deactivate_advisor = GER_03_05_Gustav_Noske }
+			if = { limit = { has_character = GER_AF_Hans_von_Seeckt NOT = { has_idea = GER_AF_Hans_von_Seeckt_army_chief } } activate_advisor = GER_AF_Hans_von_Seeckt_army_chief }
 			if = { limit = { has_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } } remove_dynamic_modifier = { modifier = GER_defense_law_crisis_modifier } }
 			clr_country_flag = GER_dl_crisis_open
 			clr_country_flag = GER_dl_can_act
 			clr_country_flag = GER_dl_can_officers
 			clr_country_flag = GER_dl_can_amend
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 }
@@ -4141,6 +4175,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		set_country_flag = GER_party_reform_result_full
+		set_country_flag = GER_SPD_bochum_leaders_evolved
 	}
 	option = {
 		name = AOR_GER_bochum_congress.6.a
@@ -4157,6 +4192,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		set_country_flag = GER_party_reform_result_partial
+		set_country_flag = GER_SPD_bochum_leaders_evolved
 	}
 	option = {
 		name = AOR_GER_bochum_congress.7.a
@@ -4173,6 +4209,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		set_country_flag = GER_party_reform_result_fail
+		set_country_flag = GER_SPD_bochum_leaders_evolved
 	}
 	option = {
 		name = AOR_GER_bochum_congress.8.a
@@ -4325,6 +4362,47 @@ country_event = {
 		name = AOR_GER_bochum_congress.18.a
 	}
 }
+
+# 党改革国策预留事件（F13 鼓励青年组织 / F15 支持妇女组织，正文待补）
+country_event = {
+	id = AOR_GER_bochum_congress.19
+	title = AOR_GER_bochum_congress.19.t
+	desc = AOR_GER_bochum_congress.19.desc
+	picture = GFX_AOR_GER_bochum_congress_19
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = AOR_GER_bochum_congress.19.a
+	}
+}
+
+country_event = {
+	id = AOR_GER_bochum_congress.20
+	title = AOR_GER_bochum_congress.20.t
+	desc = AOR_GER_bochum_congress.20.desc
+	picture = GFX_AOR_GER_bochum_congress_20
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = AOR_GER_bochum_congress.20.a
+	}
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 国中之国 · 地区博弈事件（AOR_GER_region_game）
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 首次反革命行动倒计时结束触发：《反革命扩大了影响》（正文待补）
+country_event = {
+	id = AOR_GER_region_game.1
+	title = AOR_GER_region_game.1.t
+	desc = AOR_GER_region_game.1.desc
+	picture = GFX_AOR_GER_region_game_1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = AOR_GER_region_game.1.a
+	}
+}
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 胜利之后的问题（AOR_GER_after_victory）
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
@@ -4423,6 +4501,540 @@ country_event = {
 }
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 社会化法案修正案事件链（AOR_GER_socialization_amendment）
+# 由三阶段国策《社会化法案修正案》触发：更进一步 → 定调 → 4 行业反提案 → 中央党 → 汇报 / 65 天社会运动 → 4 结局
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+# 1. 《更进一步》
+country_event = {
+	id = AOR_GER_socialization_amendment.1
+	title = AOR_GER_socialization_amendment.1.t
+	desc = AOR_GER_socialization_amendment.1.desc
+	picture = GFX_AOR_GER_socialization_amendment_1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = GER_socialization_amendment_started
+			set_variable = { GER_sa_integrity = 60 }
+			set_variable = { GER_sa_acceptance = 50 }
+			set_variable = { GER_soc_amend_exempt_metalworking = 0 }
+			set_variable = { GER_soc_amend_exempt_chemicals = 0 }
+			set_variable = { GER_soc_amend_exempt_electrical = 0 }
+			set_variable = { GER_soc_amend_exempt_handicrafts = 0 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_socialization_amendment.1.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.1.a_tt
+		hidden_effect = {
+			country_event = { id = AOR_GER_socialization_amendment.2 days = 3 }
+		}
+	}
+}
+
+# 2. 隐藏：按反革命激进度等级定调（lv.2 及以上 → 坚决抵制；lv.2 以下 → 普遍不满）
+country_event = {
+	id = AOR_GER_socialization_amendment.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { check_variable = { GER_socialization_radicalism_level < 2 } } }
+			country_event = { id = AOR_GER_socialization_amendment.3 }
+		}
+		else = {
+			country_event = { id = AOR_GER_socialization_amendment.4 }
+		}
+	}
+}
+
+# 3. 《坚决抵制》（反革命激进度 >= lv.2，初始法案接受度 12.5% / 15% / 17.5%）
+country_event = {
+	id = AOR_GER_socialization_amendment.3
+	title = AOR_GER_socialization_amendment.3.t
+	desc = AOR_GER_socialization_amendment.3.desc
+	picture = GFX_AOR_GER_socialization_amendment_2
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				1 = { set_variable = { GER_sa_acceptance = 12.5 } }
+				1 = { set_variable = { GER_sa_acceptance = 15 } }
+				1 = { set_variable = { GER_sa_acceptance = 17.5 } }
+			}
+		}
+	}
+
+	option = {
+		name = AOR_GER_socialization_amendment.3.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.3.a_tt
+		hidden_effect = {
+			country_event = { id = AOR_GER_socialization_amendment.5 days = 3 }
+		}
+	}
+}
+
+# 4. 《普遍不满》（反革命激进度 < lv.2，初始法案接受度 25% / 30% / 35%）
+country_event = {
+	id = AOR_GER_socialization_amendment.4
+	title = AOR_GER_socialization_amendment.4.t
+	desc = AOR_GER_socialization_amendment.4.desc
+	picture = GFX_AOR_GER_socialization_amendment_3
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				1 = { set_variable = { GER_sa_acceptance = 25 } }
+				1 = { set_variable = { GER_sa_acceptance = 30 } }
+				1 = { set_variable = { GER_sa_acceptance = 35 } }
+			}
+		}
+	}
+
+	option = {
+		name = AOR_GER_socialization_amendment.4.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.4.a_tt
+		hidden_effect = {
+			country_event = { id = AOR_GER_socialization_amendment.5 days = 3 }
+		}
+	}
+}
+
+# 5. 反提案一：制造业代表请愿
+country_event = {
+	id = AOR_GER_socialization_amendment.5
+	title = AOR_GER_socialization_amendment.5.t
+	desc = AOR_GER_socialization_amendment.5.desc
+	picture = GFX_AOR_GER_socialization_amendment_4
+	is_triggered_only = yes
+
+	# 妥协：金属加工与机器制造点数降幅 -350 → -100（+250 豁免），成果保留 -5%，法案接受度 +5%
+	option = {
+		name = AOR_GER_socialization_amendment.5.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.5.a_tt
+		hidden_effect = {
+			set_variable = { GER_soc_amend_exempt_metalworking = 250 }
+			subtract_from_variable = { GER_sa_integrity = 5 }
+			add_to_variable = { GER_sa_acceptance = 5 }
+			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.6 days = 3 }
+		}
+	}
+
+	# 拒绝：PP -20，法案接受度 -5% / -7.5% / -10%
+	option = {
+		name = AOR_GER_socialization_amendment.5.b
+		add_political_power = -20
+		custom_effect_tooltip = AOR_GER_socialization_amendment.5.b_tt
+		hidden_effect = {
+			random_list = {
+				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
+			}
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.6 days = 3 }
+		}
+	}
+}
+
+# 6. 反提案二：化工巨头（巴斯夫、拜耳）游说团
+country_event = {
+	id = AOR_GER_socialization_amendment.6
+	title = AOR_GER_socialization_amendment.6.t
+	desc = AOR_GER_socialization_amendment.6.desc
+	picture = GFX_AOR_GER_socialization_amendment_5
+	is_triggered_only = yes
+
+	# 妥协：化工行业点数降幅 -200 → -50（+150 豁免），成果保留 -7.5%，法案接受度 +5%
+	option = {
+		name = AOR_GER_socialization_amendment.6.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.6.a_tt
+		hidden_effect = {
+			set_variable = { GER_soc_amend_exempt_chemicals = 150 }
+			subtract_from_variable = { GER_sa_integrity = 7.5 }
+			add_to_variable = { GER_sa_acceptance = 5 }
+			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.7 days = 3 }
+		}
+	}
+
+	# 拒绝：PP -25，法案接受度 -5% / -7.5% / -10%
+	option = {
+		name = AOR_GER_socialization_amendment.6.b
+		add_political_power = -25
+		custom_effect_tooltip = AOR_GER_socialization_amendment.6.b_tt
+		hidden_effect = {
+			random_list = {
+				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
+			}
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.7 days = 3 }
+		}
+	}
+}
+
+# 7. 反提案三：电气巨头（西门子、AEG）施压
+country_event = {
+	id = AOR_GER_socialization_amendment.7
+	title = AOR_GER_socialization_amendment.7.t
+	desc = AOR_GER_socialization_amendment.7.desc
+	picture = GFX_AOR_GER_socialization_amendment_6
+	is_triggered_only = yes
+
+	# 妥协：电气行业点数降幅 -250 → 0（+250 豁免），成果保留 -10%，法案接受度 +7%
+	option = {
+		name = AOR_GER_socialization_amendment.7.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.7.a_tt
+		hidden_effect = {
+			set_variable = { GER_soc_amend_exempt_electrical = 250 }
+			subtract_from_variable = { GER_sa_integrity = 10 }
+			add_to_variable = { GER_sa_acceptance = 7 }
+			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.8 days = 3 }
+		}
+	}
+
+	# 拒绝：PP -20，法案接受度 -5% / -7.5% / -10%
+	option = {
+		name = AOR_GER_socialization_amendment.7.b
+		add_political_power = -20
+		custom_effect_tooltip = AOR_GER_socialization_amendment.7.b_tt
+		hidden_effect = {
+			random_list = {
+				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
+			}
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.8 days = 3 }
+		}
+	}
+}
+
+# 8. 反提案四：轻工业与消费品 / 手工业利益集团抗辩
+country_event = {
+	id = AOR_GER_socialization_amendment.8
+	title = AOR_GER_socialization_amendment.8.t
+	desc = AOR_GER_socialization_amendment.8.desc
+	picture = GFX_AOR_GER_socialization_amendment_7
+	is_triggered_only = yes
+
+	# 妥协：手工业/消费品点数降幅 -100 → +100（+200 豁免），成果保留 -5%，法案接受度 +5%
+	option = {
+		name = AOR_GER_socialization_amendment.8.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.8.a_tt
+		hidden_effect = {
+			set_variable = { GER_soc_amend_exempt_handicrafts = 200 }
+			subtract_from_variable = { GER_sa_integrity = 5 }
+			add_to_variable = { GER_sa_acceptance = 5 }
+			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.9 days = 3 }
+		}
+	}
+
+	# 拒绝：PP -20，法案接受度 -5% / -7.5% / -10%
+	option = {
+		name = AOR_GER_socialization_amendment.8.b
+		add_political_power = -20
+		custom_effect_tooltip = AOR_GER_socialization_amendment.8.b_tt
+		hidden_effect = {
+			random_list = {
+				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
+			}
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.9 days = 3 }
+		}
+	}
+}
+
+# 9. 《中央党的态度》
+country_event = {
+	id = AOR_GER_socialization_amendment.9
+	title = AOR_GER_socialization_amendment.9.t
+	desc = AOR_GER_socialization_amendment.9.desc
+	picture = GFX_AOR_GER_socialization_amendment_8
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.9.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_socialization_amendment.10 days = 3 }
+		}
+	}
+}
+
+# 10. 隐藏：中央党立场判定（联盟凝聚力 >80 必忠实，<35 必叛徒，中间 (凝聚-35)*0.5+20%）
+country_event = {
+	id = AOR_GER_socialization_amendment.10
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { check_variable = { GER_yihui_cohesion > 80 } }
+			country_event = { id = AOR_GER_socialization_amendment.11 }
+		}
+		else_if = {
+			limit = { check_variable = { GER_yihui_cohesion < 35 } }
+			country_event = { id = AOR_GER_socialization_amendment.12 }
+		}
+		else = {
+			set_temp_variable = { sa_loyal_p = GER_yihui_cohesion }
+			subtract_from_temp_variable = { sa_loyal_p = 35 }
+			multiply_temp_variable = { sa_loyal_p = 0.5 }
+			add_to_temp_variable = { sa_loyal_p = 20 }
+			set_temp_variable = { sa_roll = random }
+			multiply_temp_variable = { sa_roll = 100 }
+			if = {
+				limit = { check_variable = { sa_roll < sa_loyal_p } }
+				country_event = { id = AOR_GER_socialization_amendment.11 }
+			}
+			else = {
+				country_event = { id = AOR_GER_socialization_amendment.12 }
+			}
+		}
+	}
+}
+
+# 11. 《忠实的盟友》
+country_event = {
+	id = AOR_GER_socialization_amendment.11
+	title = AOR_GER_socialization_amendment.11.t
+	desc = AOR_GER_socialization_amendment.11.desc
+	picture = GFX_AOR_GER_socialization_amendment_9
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.11.a
+		add_political_power = 10
+		custom_effect_tooltip = AOR_GER_socialization_amendment.11.a_tt
+		hidden_effect = {
+			random_list = {
+				1 = { add_to_variable = { GER_sa_acceptance = 15 } }
+				1 = { add_to_variable = { GER_sa_acceptance = 20 } }
+				1 = { add_to_variable = { GER_sa_acceptance = 25 } }
+			}
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			add_to_variable = { GER_yihui_cohesion = 10 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.13 days = 5 }
+		}
+	}
+}
+
+# 12. 《可耻的叛徒》
+country_event = {
+	id = AOR_GER_socialization_amendment.12
+	title = AOR_GER_socialization_amendment.12.t
+	desc = AOR_GER_socialization_amendment.12.desc
+	picture = GFX_AOR_GER_socialization_amendment_10
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.12.a
+		add_political_power = -20
+		custom_effect_tooltip = AOR_GER_socialization_amendment.12.a_tt
+		hidden_effect = {
+			random_list = {
+				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 12.5 } }
+				1 = { subtract_from_variable = { GER_sa_acceptance = 15 } }
+			}
+			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			random_list = {
+				1 = { subtract_from_variable = { GER_yihui_cohesion = 15 } }
+				1 = { subtract_from_variable = { GER_yihui_cohesion = 20 } }
+				1 = { subtract_from_variable = { GER_yihui_cohesion = 25 } }
+			}
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			country_event = { id = AOR_GER_socialization_amendment.13 days = 5 }
+		}
+	}
+}
+
+# 13. 隐藏：汇报分流（法案接受度 >=50 且 成果保留度 >=50 → 成功汇报；否则 → 失利二选一）
+country_event = {
+	id = AOR_GER_socialization_amendment.13
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { check_variable = { GER_sa_acceptance < 50 } }
+				NOT = { check_variable = { GER_sa_integrity < 50 } }
+			}
+			country_event = { id = AOR_GER_socialization_amendment.14 }
+		}
+		else = {
+			country_event = { id = AOR_GER_socialization_amendment.15 }
+		}
+	}
+}
+
+# 14. 《汇报》（成功版本）
+country_event = {
+	id = AOR_GER_socialization_amendment.14
+	title = AOR_GER_socialization_amendment.14.t
+	desc = AOR_GER_socialization_amendment.14.desc
+	picture = GFX_AOR_GER_socialization_amendment_11
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.14.a
+		custom_effect_tooltip = AOR_GER_socialization_amendment.14.a_tt
+		hidden_effect = {
+			country_event = { id = AOR_GER_socialization_amendment.16 days = 3 }
+		}
+	}
+}
+
+# 15. 《汇报》（失利二选一：接受失败 / 启动 65 天大规模社会运动）
+country_event = {
+	id = AOR_GER_socialization_amendment.15
+	title = AOR_GER_socialization_amendment.15.t
+	desc = AOR_GER_socialization_amendment.15.desc
+	picture = GFX_AOR_GER_socialization_amendment_12
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.15.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_socialization_amendment.17 days = 1 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_socialization_amendment.15.b
+		custom_effect_tooltip = AOR_GER_socialization_amendment.15.b_tt
+		hidden_effect = {
+			GER_sa_movement_start = yes
+		}
+	}
+}
+
+# 16. 结局①：《成功的修正案》（议会通过）
+country_event = {
+	id = AOR_GER_socialization_amendment.16
+	title = AOR_GER_socialization_amendment.16.t
+	desc = AOR_GER_socialization_amendment.16.desc
+	picture = GFX_AOR_GER_socialization_amendment_13
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.16.a
+		add_political_power = 100
+		custom_effect_tooltip = AOR_GER_socialization_amendment.16.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_SPD_center_support = 10 }
+			GER_SPD_refresh_support_effect = yes
+			add_to_variable = { GER_SPD_unity = 15 }
+			GER_SPD_refresh_unity_effect = yes
+			set_temp_variable = { yh_fc_rad = 30 }
+			GER_fc_add_radicalism = yes
+			set_country_flag = GER_socialization_amendment_passed
+			clr_country_flag = GER_socialization_amendment_failed
+			GER_socialization_refresh_targets = yes
+			GER_socialization_refresh_bars = yes
+		}
+	}
+}
+
+# 17. 结局②：《失败的修正案》（未进入社会运动）
+country_event = {
+	id = AOR_GER_socialization_amendment.17
+	title = AOR_GER_socialization_amendment.17.t
+	desc = AOR_GER_socialization_amendment.17.desc
+	picture = GFX_AOR_GER_socialization_amendment_14
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.17.a
+		add_political_power = -50
+		custom_effect_tooltip = AOR_GER_socialization_amendment.17.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_SPD_left_support = 5 }
+			subtract_from_variable = { GER_SPD_center_support = 4 }
+			subtract_from_variable = { GER_SPD_right_support = 5 }
+			GER_SPD_refresh_support_effect = yes
+			subtract_from_variable = { GER_SPD_unity = 10 }
+			GER_SPD_refresh_unity_effect = yes
+			set_country_flag = GER_socialization_amendment_failed
+			clr_country_flag = GER_socialization_amendment_passed
+		}
+	}
+}
+
+# 18. 结局③：《又一个胜利》（65 天社会运动成功）
+country_event = {
+	id = AOR_GER_socialization_amendment.18
+	title = AOR_GER_socialization_amendment.18.t
+	desc = AOR_GER_socialization_amendment.18.desc
+	picture = GFX_AOR_GER_socialization_amendment_15
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.18.a
+		add_political_power = 100
+		custom_effect_tooltip = AOR_GER_socialization_amendment.18.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_SPD_left_support = 10 }
+			subtract_from_variable = { GER_SPD_center_support = 3 }
+			subtract_from_variable = { GER_SPD_right_support = 5 }
+			GER_SPD_refresh_support_effect = yes
+			add_to_variable = { GER_SPD_unity = 15 }
+			GER_SPD_refresh_unity_effect = yes
+			set_temp_variable = { yh_fc_rad = 40 }
+			GER_fc_add_radicalism = yes
+			set_country_flag = GER_socialization_amendment_passed
+			clr_country_flag = GER_socialization_amendment_failed
+			GER_socialization_refresh_targets = yes
+			GER_socialization_refresh_bars = yes
+		}
+	}
+}
+
+# 19. 结局④：《偃旗息鼓》（65 天社会运动失败）
+country_event = {
+	id = AOR_GER_socialization_amendment.19
+	title = AOR_GER_socialization_amendment.19.t
+	desc = AOR_GER_socialization_amendment.19.desc
+	picture = GFX_AOR_GER_socialization_amendment_16
+	is_triggered_only = yes
+
+	option = {
+		name = AOR_GER_socialization_amendment.19.a
+		add_political_power = -100
+		custom_effect_tooltip = AOR_GER_socialization_amendment.19.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_SPD_left_support = 4 }
+			subtract_from_variable = { GER_SPD_center_support = 5 }
+			subtract_from_variable = { GER_SPD_right_support = 2 }
+			GER_SPD_refresh_support_effect = yes
+			subtract_from_variable = { GER_SPD_unity = 25 }
+			GER_SPD_refresh_unity_effect = yes
+			set_country_flag = GER_socialization_amendment_failed
+			clr_country_flag = GER_socialization_amendment_passed
+		}
+	}
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 第四阶段：哈勒代表大会（AOR_GER_halle_congress）
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 党中异样：LX 只写了标题，正文待补。点掉之后《第一部社会主义宪法》及以下国策才显示
@@ -4430,12 +5042,276 @@ country_event = {
 	id = AOR_GER_halle_congress.1
 	title = AOR_GER_halle_congress.1.t
 	desc = AOR_GER_halle_congress.1.desc
+	picture = GFX_AOR_GER_halle_congress_1
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
 		name = AOR_GER_halle_congress.1.a
 		hidden_effect = {
 			set_country_flag = AOR_GER_halle_congress_settled
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# 1922 危机（1922.1—2 月：哈勒大会、暗杀、联盟破裂、倍倍尔辞世与军事准备报告）
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+# 1. 1922.1.3 《散散步》（哈勒代表大会前夕）
+country_event = {
+	id = AOR_GER_1922_crisis.1
+	title = AOR_GER_1922_crisis.1.t
+	desc = AOR_GER_1922_crisis.1.desc
+	picture = GFX_AOR_GER_halle_congress_2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.1.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.2 days = 1 }
+		}
+	}
+}
+
+# 2. 1922.1.4 《哈勒代表大会》
+country_event = {
+	id = AOR_GER_1922_crisis.2
+	title = AOR_GER_1922_crisis.2.t
+	desc = AOR_GER_1922_crisis.2.desc
+	picture = GFX_AOR_GER_halle_congress_1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.2.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.2.a_tt
+		hidden_effect = {
+			set_country_flag = GER_halle_congress_constitution_decided
+		}
+	}
+}
+
+# 3. 1922.1.11 《蓄势》（由国策《第一部社会主义宪法》或 1922.1.11 兜底触发，5 天后接 1.16《开端》）
+country_event = {
+	id = AOR_GER_1922_crisis.3
+	title = AOR_GER_1922_crisis.3.t
+	desc = AOR_GER_1922_crisis.3.desc
+	picture = GFX_AOR_GER_crisis_1922_1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.3.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.3.a_tt
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.4 days = 5 }
+		}
+	}
+}
+
+# 4. 1922.1.16 《开端》（社会主义宪法递交国会，右翼退场，转入人民倡议与全民公决）
+country_event = {
+	id = AOR_GER_1922_crisis.4
+	title = AOR_GER_1922_crisis.4.t
+	desc = AOR_GER_1922_crisis.4.desc
+	picture = GFX_AOR_GER_crisis_1922_2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.4.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.4.a_tt
+		hidden_effect = {
+			set_country_flag = GER_1922_constitution_walkout
+			country_event = { id = AOR_GER_1922_crisis.5 days = 3 }
+		}
+	}
+}
+
+# 5. 1922.1.19 《牺牲者》（菲利普·谢德曼遇刺身亡）
+country_event = {
+	id = AOR_GER_1922_crisis.5
+	title = AOR_GER_1922_crisis.5.t
+	desc = AOR_GER_1922_crisis.5.desc
+	picture = GFX_AOR_GER_crisis_1922_3
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.5.a
+		add_political_power = -10
+		add_stability = -0.05
+		custom_effect_tooltip = AOR_GER_1922_crisis.5.a_tt
+		hidden_effect = {
+			set_country_flag = GER_scheidemann_assassinated
+			if = { limit = { has_character = GER_03_03_Philipp_Scheidemann } retire_character = GER_03_03_Philipp_Scheidemann }
+			if = { limit = { has_character = GER_09_06_Philipp_Scheidemann } retire_character = GER_09_06_Philipp_Scheidemann }
+			country_event = { id = AOR_GER_1922_crisis.6 days = 13 }
+		}
+	}
+}
+
+# 6. 1922.2.1 《支柱倒塌》（马蒂亚斯·埃尔茨贝格遇刺身亡）
+country_event = {
+	id = AOR_GER_1922_crisis.6
+	title = AOR_GER_1922_crisis.6.t
+	desc = AOR_GER_1922_crisis.6.desc
+	picture = GFX_AOR_GER_crisis_1922_4
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.6.a
+		add_political_power = -10
+		add_stability = -0.05
+		custom_effect_tooltip = AOR_GER_1922_crisis.6.a_tt
+		hidden_effect = {
+			set_country_flag = GER_erzberger_assassinated
+			if = { limit = { has_character = GER_03_03_Matthias_Erzberger } retire_character = GER_03_03_Matthias_Erzberger }
+			if = { limit = { has_character = GER_03_07b_Matthias_Erzberger } retire_character = GER_03_07b_Matthias_Erzberger }
+			subtract_from_variable = { GER_yihui_cohesion = 15 }
+			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			country_event = { id = AOR_GER_1922_crisis.7 days = 14 }
+		}
+	}
+}
+
+# 7. 1922.2.15 《联盟破裂》（中央党正式右转，撕毁与 SPD 的盟约，宪法转入全民公决）
+country_event = {
+	id = AOR_GER_1922_crisis.7
+	title = AOR_GER_1922_crisis.7.t
+	desc = AOR_GER_1922_crisis.7.desc
+	picture = GFX_AOR_GER_crisis_1922_5
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.7.a
+		add_stability = -0.025
+		custom_effect_tooltip = AOR_GER_1922_crisis.7.a_tt
+		hidden_effect = {
+			set_country_flag = GER_dzp_coalition_broken
+			set_variable = { GER_yihui_cohesion = 0 }
+			if = {
+				limit = { has_country_flag = GER_prf_done_F14 }
+				set_country_flag = GER_f14_dzp_split_workers_joined
+				add_to_variable = { GER_SPD_left_support = 1 }
+				add_to_variable = { GER_SPD_center_support = 1 }
+				GER_SPD_refresh_support_effect = yes
+			}
+			country_event = { id = AOR_GER_1922_crisis.8 days = 5 }
+		}
+	}
+}
+
+# 8. 1922.2.20 《最后的冲锋①》（倍倍尔签署《公投举行令》）
+country_event = {
+	id = AOR_GER_1922_crisis.8
+	title = AOR_GER_1922_crisis.8.t
+	desc = AOR_GER_1922_crisis.8.desc
+	picture = GFX_AOR_GER_crisis_1922_6
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.8.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.9 days = 1 }
+		}
+	}
+}
+
+# 9. 1922.2.21 《最后的冲锋②》（共和国广场演讲，体力不支倒地）
+country_event = {
+	id = AOR_GER_1922_crisis.9
+	title = AOR_GER_1922_crisis.9.t
+	desc = AOR_GER_1922_crisis.9.desc
+	picture = GFX_AOR_GER_crisis_1922_7
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.9.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.10 days = 4 }
+		}
+	}
+}
+
+# 10. 1922.2.25 《别了》（奥古斯特·倍倍尔辞世；胡戈·哈泽暂代国家领导人；次日全球新闻，3 日后军事准备报告，30 日后《我的一生》第四卷）
+country_event = {
+	id = AOR_GER_1922_crisis.10
+	title = AOR_GER_1922_crisis.10.t
+	desc = AOR_GER_1922_crisis.10.desc
+	picture = GFX_AOR_GER_crisis_1922_8
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.10.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.10.a_tt
+		hidden_effect = {
+			set_country_flag = GER_bebel_deceased
+			# 倍倍尔辞世后，国家领导人暂时由胡戈·哈泽接任
+			if = {
+				limit = { has_character = GER_03_02_Hugo_Haase }
+				GER_03_02_Hugo_Haase = {
+					add_country_leader_role = {
+						promote_leader = yes
+						country_leader = {
+							ideology = REV_soc
+							traits = { GER_haase_acting_president }
+							expire = "1965.1.1.1"
+						}
+					}
+					add_country_leader_role = {
+						promote_leader = yes
+						country_leader = {
+							ideology = socialism_mid
+							traits = { GER_haase_acting_president }
+							expire = "1965.1.1.1"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_character = GER_Bebel }
+				retire_character = GER_Bebel
+			}
+			# 1922.2.26 倍倍尔逝世全球新闻（major = yes）
+			news_event = { id = AOR_news_global.7 days = 1 }
+			# 1922.2.28 格尔森瑙《军事准备》报告（新闻后两天）
+			country_event = { id = AOR_GER_1922_crisis.11 days = 3 }
+			# 1922.3.25 《我的一生》第四卷正式出版（辞世后一个月）
+			country_event = { id = AOR_GER_MyLife.1 days = 30 }
+		}
+	}
+}
+
+# 11. 1922.2.28 《军事准备》（革命军事委员会成立，格尔森瑙提交军事准备报告，开启第五阶段军事准备国策）
+country_event = {
+	id = AOR_GER_1922_crisis.11
+	title = AOR_GER_1922_crisis.11.t
+	desc = AOR_GER_1922_crisis.11.desc
+	picture = GFX_AOR_GER_crisis_1922_9
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.11.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.11.a_tt
+		hidden_effect = {
+			set_country_flag = AOR_GER_military_report_sent
+			if = {
+				limit = {
+					has_country_flag = GER_prf_done_F09
+					has_country_flag = GER_prf_done_F11
+				}
+				set_country_flag = AOR_GER_military_prep_accelerated
+			}
+			set_country_flag = AOR_GER_military_prep_unlocked
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
