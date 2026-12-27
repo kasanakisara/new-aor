@@ -619,7 +619,7 @@ focus_tree = {
 	# 起点：胜利之后的问题（1920.12 - 1921.10）。布局、前置、天数、效果都按 LX_国策设计_GUI整理 第 26 页
 	# =====================================================
 	focus = {
-		id = GER_now_what #胜利之后的问题
+		id = GER_now_what #革命的“第八日”
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		x = 32
 		y = 0
@@ -772,7 +772,7 @@ focus_tree = {
 	# 分支二：外交
 	# =====================================================
 	focus = {
-		id = GER_trade_with_soviet_russia #本手，妙手，俗手
+		id = GER_trade_with_soviet_russia #过去，现在，和未来
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_now_what
 		x = 0
@@ -787,7 +787,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_traders_are_welcomed #本手
+		id = GER_traders_are_welcomed #破晓之过去…
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = -2
@@ -801,7 +801,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_handle_uk_fra #妙手
+		id = GER_handle_uk_fra #正午之现在…
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 0
@@ -815,7 +815,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_1 #俗手
+		id = GER_diplomacy_placeholder_1 #日入之未来…
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 2
@@ -829,7 +829,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_2 #表面功夫
+		id = GER_diplomacy_placeholder_2 #…不过表面功夫
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = -2
@@ -847,7 +847,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_3 #两面红旗
+		id = GER_diplomacy_placeholder_3 #…会飘扬两面红旗
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 0
@@ -861,7 +861,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_diplomacy_placeholder_4 #破冰之旅
+		id = GER_diplomacy_placeholder_4 #…也亦可能冰释前嫌
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_trade_with_soviet_russia
 		x = 2
@@ -881,7 +881,7 @@ focus_tree = {
 	# 分支三：各邦
 	# =====================================================
 	focus = {
-		id = GER_qu_pulushi #普鲁士邦的最终拆解
+		id = GER_qu_pulushi #为“迪奥多西大帝”送葬
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_now_what
 		x = 6
@@ -899,7 +899,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_coastal_city_expansion #滨海城市的扩张
+		id = GER_coastal_city_expansion #独立的“亚历山大港“
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = -2
@@ -918,7 +918,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_ruhr_coordination #鲁尔定居区委员会
+		id = GER_ruhr_coordination #为“近西班牙“组建议会
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = 0
@@ -933,7 +933,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_bavaria_reorganization #安抚巴伐利亚人
+		id = GER_bavaria_reorganization #安抚“高卢人“
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = 2
@@ -1985,6 +1985,888 @@ focus_tree = {
 		}
 	}
 
+
+	# =========================================================================
+	# 1922 夏秋季 - 1923 夏秋季：内战时期分支
+	# 由原独立国策树 GER_civil_war（AOR_GER_cival_war_national_focus_2026910.txt）并入
+	# -------------------------------------------------------------------------
+	# 并入内容：根节点「一切权力归苏维埃！」+ 经济与生产（8 条）+ 政权与国家（8 条）
+	#   + 合并节点「一切为了前线！」。
+	# 原「军事与红军」分支（人民红军一系 8 条，原树最右侧 x = 11 那枝）已删除。
+	# 显示条件：全部节点统一 allow_branch = { AOR_GER_civil_war_visible = yes }，
+	#   与 1919 / 1920 / 战后 / 议会改革各分支的做法一致；该 scripted trigger 定义在
+	#   common/scripted_triggers/AOR_GER_intermediate_triggers.txt，
+	#   实质条件为 has_country_flag = AOR_GER_civil_war_started（进内战那一刻置位）。
+	# 排版：根节点下移到 y = 16，横坐标沿用原相对布局（约 x 31~51），
+	#   避开上方 1919~1922 各分支（y 0~13）和右侧军事 shared_focus（y 0~10）。
+	# 合并节点 GER_all_for_the_front：接经济、政权两条线的全部末端，任一抵达即可。
+	# 效果仍是占位数值；所引精神均定义在 common/ideas/WGR_civil_war_ideas.txt
+	#   （带 allowed_civil_war，只在正式内战状态下生效）。
+	# =========================================================================
+
+	# -------------------------------------------------------------------------
+	# 根节点
+	# -------------------------------------------------------------------------
+	focus = {
+		id = GER_all_power_to_the_soviets			# 一切权力归苏维埃！
+		icon = GFX_AOR_Eric_new_002
+		cost = 1
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		x = 42
+		y = 7
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.10
+			add_popularity = {
+				ideology = Marxism
+				popularity = 0.05
+			}
+			custom_effect_tooltip = GER_civil_war_tree_unlocked_tt
+			# TODO: 需要时改为 set_country_flag = AOR_GER_civil_war_started
+		}
+	}
+
+	# -------------------------------------------------------------------------
+	# 分支一：经济与生产
+	# -------------------------------------------------------------------------
+
+	focus = {
+		id = GER_everything_for_the_front			# 一切为了前线！
+		icon = GFX_AOR_Eric_new_002
+		cost = 3
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_all_power_to_the_soviets
+		x = -5
+		y = 1
+		prerequisite = { focus = GER_all_power_to_the_soviets }
+		completion_reward = {
+			add_war_support = 0.10
+			add_stability = -0.05
+			add_ideas = GER_everything_for_the_front_spirit	# TODO: 军工产能↑ / 生活水平↓
+		}
+	}
+
+	focus = {
+		id = GER_regional_soviets					# 区域苏维埃
+		icon = GFX_AOR_Eric_new_002
+		cost = 4
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_everything_for_the_front
+		x = -2
+		y = 1
+		prerequisite = { focus = GER_everything_for_the_front }
+		completion_reward = {
+			add_stability = 0.05
+			# TODO: 按控制区添加区域精神（地区行政、经济体系、劳动力与燃料调配）
+		}
+	}
+
+	focus = {
+		id = GER_seize_means_of_production			# 夺取生产资料
+		icon = GFX_AOR_Eric_new_002
+		cost = 4
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_everything_for_the_front
+		x = 2
+		y = 1
+		prerequisite = { focus = GER_everything_for_the_front }
+		completion_reward = {
+			add_ideas = GER_seized_means_of_production_spirit	#   —— 工业产出↑、消费品↓、资产阶级支持度↓
+			# TODO: 未社会化的工厂、银行、铁路、船只国有化
+			# TODO: 若要逐州接管，用 every_controlled_state = { ... }（不是 transfer_owner）
+		}
+	}
+
+	focus = {
+		id = GER_master_the_logistics_system		# 掌握物流体系
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_regional_soviets
+		x = -1
+		y = 1
+		prerequisite = { focus = GER_regional_soviets }
+		completion_reward = {
+			add_ideas = GER_consumption_cooperatives
+			# TODO: 居民全员加入消费合作社、组织国营商业、打击投机倒把
+		}
+	}
+
+	focus = {
+		id = GER_organize_rural_urban_exchange		# 组织城乡交换
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_regional_soviets
+		x = 0
+		y = 2
+		prerequisite = { focus = GER_regional_soviets }
+		completion_reward = {
+			add_stability = 0.05
+			# TODO: 核心区小心维持自愿交换（粮食税 + 工业品下乡）；
+			#   非核心区城乡联系薄弱 —— 实在难以建立自愿交换时，强制征收成为可选项
+			# Decision unlock is added once GER_grain_requisition is defined.
+		}
+	}
+
+	focus = {
+		id = GER_solve_the_funding_problem			# 解决资金问题
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_seize_means_of_production
+		x = -2
+		y = 1
+		prerequisite = { focus = GER_seize_means_of_production }
+		prerequisite = { focus = GER_regional_soviets }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = GER_new_financial_system
+			# TODO: 对拒绝交出金库钥匙与重要文件的银行、财政机构采取严厉措施，
+			#   建立新财政体系，并向资产阶级征收巨额税款
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = GER_economic_accounting				# 经济核算
+		icon = GFX_AOR_Eric_new_002
+		cost = 6
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_seize_means_of_production
+		x = 0
+		y = 2
+		prerequisite = { focus = GER_seize_means_of_production }
+		completion_reward = {
+			add_ideas = GER_economic_accounting_spirit			# TODO: 各级核算单位实行严格经济核算 —— 单位产品劳动消耗量、
+			#   材料消耗量、单位产品及人均燃料消耗量
+		}
+	}
+
+	focus = {
+		id = GER_strengthen_labour_discipline		# 加强劳动纪律
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_seize_means_of_production
+		x = 1
+		y = 1
+		prerequisite = { focus = GER_seize_means_of_production }
+		completion_reward = {
+			add_stability = -0.05
+			add_ideas = GER_labour_discipline
+			# TODO: 借工厂委员会、工会与党的教育宣传机构教育政治觉悟较低的群众，
+			#   必要时采取强制手段 —— 工厂产出↑、劳动生产率↑
+		}
+	}
+
+	# -------------------------------------------------------------------------
+	# 分支二：政权与国家
+	# -------------------------------------------------------------------------
+
+	focus = {
+		id = GER_smash_the_state_machine			# 打碎国家机器
+		icon = GFX_AOR_Eric_new_002
+		cost = 3
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_all_power_to_the_soviets
+		x = 5
+		y = 1
+		prerequisite = { focus = GER_all_power_to_the_soviets }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = -0.05
+			add_ideas = GER_smashed_state_machine
+			# TODO: 打碎旧资产阶级国家机器，搭建为维护无产阶级统治的国家机器
+		}
+	}
+
+	focus = {
+		id = GER_red_terror							# 红色恐怖
+		icon = GFX_AOR_Eric_new_002
+		cost = 4
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_smash_the_state_machine
+		x = -2
+		y = 1
+		prerequisite = { focus = GER_smash_the_state_machine }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_ideas = GER_revolutionary_security_bureau
+			# TODO: 约吉希斯领导的中央警察部门整合各地分散的安全机构，
+			#   成立革命安全保卫局，由中央规定恐怖的范围、方法、程度
+		}
+	}
+
+	focus = {
+		id = GER_soviet_power_expansion				# 苏维埃政权的扩张
+		icon = GFX_AOR_Eric_new_002
+		cost = 4
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_smash_the_state_machine
+		x = 2
+		y = 1
+		prerequisite = { focus = GER_smash_the_state_machine }
+		completion_reward = {
+			add_stability = 0.05
+			# TODO: 在占领区建立稳固政权、整合当地资源、扩大政权基础
+		}
+	}
+
+	focus = {
+		id = GER_tighten_freedom_of_speech			# 收紧言论自由
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_red_terror
+		x = -1
+		y = 1
+		prerequisite = { focus = GER_red_terror }
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = GER_tightened_speech
+			# TODO: 统一指挥、统一行动 —— 收紧内部言论自由，
+			#   对外部反革命宣传实行坚决的专政措施
+		}
+	}
+
+	focus = {
+		id = GER_mobilize_newly_liberated_masses	# 发动新解放区群众
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_red_terror
+		x = 0
+		y = 2
+		prerequisite = { focus = GER_red_terror }
+		completion_reward = {
+			add_manpower = 20000
+			# TODO: 新解放区的群众动员 —— 人力、地方苏维埃基础、游击队
+		}
+	}
+
+	focus = {
+		id = GER_concentrate_power_in_the_state		# 权力向国家集中
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_soviet_power_expansion
+		x = -2
+		y = 1
+		prerequisite = { focus = GER_red_terror }
+		prerequisite = { focus = GER_soviet_power_expansion }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			# TODO: 从工厂委员会、经济苏维埃与地方政治自治组织手中收回权力；
+			#   因各地地理分割，暂无法建立统一的全国性决策中心
+		}
+	}
+
+	focus = {
+		id = GER_integrate_friendly_left			# 整合友好左翼力量
+		icon = GFX_AOR_Eric_new_002
+		cost = 4
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_soviet_power_expansion
+		x = 0
+		y = 2
+		prerequisite = { focus = GER_soviet_power_expansion }
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = Marxism
+				popularity = 0.05
+			}
+			# TODO: 整合亲布尔什维克的「国际共产主义集团」，
+			#   与友好的工团主义者、无政府主义者达成部分合作
+		}
+	}
+
+	focus = {
+		id = GER_call_back_former_comrades			# 呼唤曾经的同志
+		icon = GFX_AOR_Eric_new_002
+		cost = 5
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_soviet_power_expansion
+		x = 1
+		y = 1
+		prerequisite = { focus = GER_soviet_power_expansion }
+		completion_reward = {
+			add_popularity = {
+				ideology = Marxism
+				popularity = 0.05
+			}
+			add_stability = 0.05
+			# TODO: 呼唤原 SPD 右派立场上的同志，与抛弃分裂了党、
+			#   背叛社会民主主义的右派领导层决裂
+		}
+	}
+
+	# -------------------------------------------------------------------------
+	# 合并节点：经济线与政权线汇聚（任一末端抵达）
+	# -------------------------------------------------------------------------
+	focus = {
+		id = GER_all_for_the_front					# 一切为了前线！
+		icon = GFX_AOR_Eric_new_002
+		cost = 8
+		allow_branch = { AOR_GER_civil_war_visible = yes }
+		relative_position_id = GER_all_power_to_the_soviets
+		x = 0
+		y = 6
+		prerequisite = { focus = GER_master_the_logistics_system }
+		prerequisite = { focus = GER_organize_rural_urban_exchange }
+		prerequisite = { focus = GER_solve_the_funding_problem }
+		prerequisite = { focus = GER_economic_accounting }
+		prerequisite = { focus = GER_strengthen_labour_discipline }
+		prerequisite = { focus = GER_tighten_freedom_of_speech }
+		prerequisite = { focus = GER_mobilize_newly_liberated_masses }
+		prerequisite = { focus = GER_concentrate_power_in_the_state }
+		prerequisite = { focus = GER_integrate_friendly_left }
+		prerequisite = { focus = GER_call_back_former_comrades }
+		completion_reward = {
+			add_war_support = 0.15
+			add_stability = 0.05
+			add_ideas = GER_everything_for_the_front_final_spirit
+			custom_effect_tooltip = GER_civil_war_phase_end_tt
+			# TODO: 内战阶段收束 —— 转入 23 年秋之后的下一阶段国策树／事件链，
+			#   并使本段分支隐藏（沿用 allow_branch flag 做法）
+		}
+	}
+
 	shared_focus = GER_mil_preparations
 	shared_focus = GER_mil_fast_preparations
+}
+
+# =========================================================================
+# 德国军事国策（shared_focus）
+# 原 AOR_GER_national_focus_5.txt，已整体并入本文件，写在 focus_tree 大括号之外。
+# -------------------------------------------------------------------------
+# 共 50 条：军事准备 GER_mil_*（25 条）/ 快速军事准备 GER_mil_fast_*（25 条）。
+# 由上方 GER_intermediate 树末尾的两行引入：
+#   shared_focus = GER_mil_preparations
+#   shared_focus = GER_mil_fast_preparations
+# 两套由 allow_branch 的 AOR_GER_military_prep_visible / AOR_GER_military_prep_fast 二选一显示。
+# 坐标仍是绝对 x 48~57 / y 0~10，落在主树右侧军事区。
+# completion_reward 仍为空占位，待补效果。
+# =========================================================================
+# 军事准备
+shared_focus = {
+	id = GER_mil_preparations
+	allow_branch = { AOR_GER_military_prep_visible = yes AOR_GER_military_prep_fast = no }
+	cost = 2
+	x = 54
+	y = 0
+	completion_reward = { }
+}
+
+# 武装化贱民王国
+shared_focus = {
+	id = GER_mil_arm_republic
+	cost = 2
+	x = 51
+	y = 1
+	prerequisite = { focus = GER_mil_preparations }
+	completion_reward = { }
+}
+
+# 整合部队体系
+shared_focus = {
+	id = GER_mil_organization
+	cost = 2
+	x = 57
+	y = 1
+	prerequisite = { focus = GER_mil_preparations }
+	completion_reward = { }
+}
+
+# 秘密演习
+shared_focus = {
+	id = GER_mil_drills
+	cost = 3
+	x = 48
+	y = 2
+	prerequisite = { focus = GER_mil_arm_republic }
+	completion_reward = { }
+}
+
+# 思想动员
+shared_focus = {
+	id = GER_mil_education
+	cost = 3
+	x = 50
+	y = 2
+	prerequisite = { focus = GER_mil_arm_republic }
+	completion_reward = { }
+}
+
+# 储备物资
+shared_focus = {
+	id = GER_mil_supplies
+	cost = 3
+	x = 52
+	y = 2
+	prerequisite = { focus = GER_mil_arm_republic }
+	completion_reward = { }
+}
+
+# 动员红色水兵
+shared_focus = {
+	id = GER_mil_sailors
+	cost = 3
+	x = 56
+	y = 2
+	prerequisite = { focus = GER_mil_organization }
+	completion_reward = { }
+}
+
+# 扩充人民防卫队
+shared_focus = {
+	id = GER_mil_guards
+	cost = 3
+	x = 58
+	y = 2
+	prerequisite = { focus = GER_mil_organization }
+	completion_reward = { }
+}
+
+# 动员警察部队
+shared_focus = {
+	id = GER_mil_police
+	cost = 3
+	x = 60
+	y = 2
+	prerequisite = { focus = GER_mil_organization }
+	completion_reward = {
+		if = {
+			limit = { has_country_flag = GER_dl_workers_army }
+			add_manpower = 1000 # provisional
+		}
+	}
+}
+
+# 制定军事计划
+shared_focus = {
+	id = GER_mil_plans
+	cost = 3
+	x = 49
+	y = 3
+	prerequisite = { focus = GER_mil_drills focus = GER_mil_education }
+	completion_reward = { }
+}
+
+# 紧急军事培训
+shared_focus = {
+	id = GER_mil_training
+	cost = 3
+	x = 51
+	y = 3
+	prerequisite = { focus = GER_mil_education focus = GER_mil_supplies }
+	completion_reward = { }
+}
+
+# 训练游击武装
+shared_focus = {
+	id = GER_mil_guerrillas
+	cost = 3
+	x = 57
+	y = 3
+	prerequisite = { focus = GER_mil_sailors focus = GER_mil_guards }
+	completion_reward = { }
+}
+
+# 动员边防部队
+shared_focus = {
+	id = GER_mil_border
+	cost = 3
+	x = 59
+	y = 3
+	prerequisite = { focus = GER_mil_guards focus = GER_mil_police }
+	completion_reward = { }
+}
+
+# 调配资源
+shared_focus = {
+	id = GER_mil_resources
+	cost = 3
+	x = 54
+	y = 4
+	prerequisite = { focus = GER_mil_plans focus = GER_mil_training focus = GER_mil_guerrillas focus = GER_mil_border }
+	completion_reward = { }
+}
+
+# 内战开始后，待接入内战触发条件
+# 人民红军
+shared_focus = {
+	id = GER_mil_red_army
+	cost = 3
+	x = 54
+	y = 5
+	prerequisite = { focus = GER_mil_resources }
+	completion_reward = { }
+}
+
+# 建设军区体系
+shared_focus = {
+	id = GER_mil_districts
+	cost = 3
+	x = 54
+	y = 6
+	prerequisite = { focus = GER_mil_red_army }
+	completion_reward = { }
+}
+
+# 扩大军事产能
+shared_focus = {
+	id = GER_mil_production
+	cost = 3
+	x = 52
+	y = 7
+	prerequisite = { focus = GER_mil_districts }
+	completion_reward = { }
+}
+
+# 红军总司令部
+shared_focus = {
+	id = GER_mil_command
+	cost = 3
+	x = 54
+	y = 7
+	prerequisite = { focus = GER_mil_districts }
+	completion_reward = { }
+}
+
+# 完善后勤体系
+shared_focus = {
+	id = GER_mil_logistics
+	cost = 3
+	x = 56
+	y = 7
+	prerequisite = { focus = GER_mil_districts }
+	completion_reward = { }
+}
+
+# 实用武器开发
+shared_focus = {
+	id = GER_mil_weapons
+	cost = 3
+	x = 52
+	y = 8
+	prerequisite = { focus = GER_mil_production }
+	completion_reward = { }
+}
+
+# 改革军区部队
+shared_focus = {
+	id = GER_mil_reform
+	cost = 3
+	x = 54
+	y = 8
+	prerequisite = { focus = GER_mil_command }
+	completion_reward = { }
+}
+
+# 红军军官学校
+shared_focus = {
+	id = GER_mil_schools
+	cost = 3
+	x = 56
+	y = 8
+	prerequisite = { focus = GER_mil_logistics }
+	completion_reward = { }
+}
+
+# 强化军事纪律
+shared_focus = {
+	id = GER_mil_discipline
+	cost = 3
+	x = 53
+	y = 9
+	prerequisite = { focus = GER_mil_weapons }
+	prerequisite = { focus = GER_mil_reform }
+	completion_reward = { }
+}
+
+# 完善指挥体系
+shared_focus = {
+	id = GER_mil_chain
+	cost = 3
+	x = 55
+	y = 9
+	prerequisite = { focus = GER_mil_reform }
+	prerequisite = { focus = GER_mil_schools }
+	completion_reward = { }
+}
+
+# 革命的坚强卫士
+shared_focus = {
+	id = GER_mil_defenders
+	cost = 3
+	x = 54
+	y = 10
+	prerequisite = { focus = GER_mil_discipline }
+	prerequisite = { focus = GER_mil_chain }
+	completion_reward = { }
+}
+
+# 军事准备
+shared_focus = {
+	id = GER_mil_fast_preparations
+	allow_branch = { AOR_GER_military_prep_visible = yes AOR_GER_military_prep_fast = yes }
+	cost = 1
+	x = 54
+	y = 0
+	completion_reward = { }
+}
+
+# 武装化贱民王国
+shared_focus = {
+	id = GER_mil_fast_arm_republic
+	cost = 1
+	x = 51
+	y = 1
+	prerequisite = { focus = GER_mil_fast_preparations }
+	completion_reward = { }
+}
+
+# 整合部队体系
+shared_focus = {
+	id = GER_mil_fast_organization
+	cost = 1
+	x = 57
+	y = 1
+	prerequisite = { focus = GER_mil_fast_preparations }
+	completion_reward = { }
+}
+
+# 秘密演习
+shared_focus = {
+	id = GER_mil_fast_drills
+	cost = 2
+	x = 48
+	y = 2
+	prerequisite = { focus = GER_mil_fast_arm_republic }
+	completion_reward = { }
+}
+
+# 思想动员
+shared_focus = {
+	id = GER_mil_fast_education
+	cost = 2
+	x = 50
+	y = 2
+	prerequisite = { focus = GER_mil_fast_arm_republic }
+	completion_reward = { }
+}
+
+# 储备物资
+shared_focus = {
+	id = GER_mil_fast_supplies
+	cost = 2
+	x = 52
+	y = 2
+	prerequisite = { focus = GER_mil_fast_arm_republic }
+	completion_reward = { }
+}
+
+# 动员红色水兵
+shared_focus = {
+	id = GER_mil_fast_sailors
+	cost = 2
+	x = 56
+	y = 2
+	prerequisite = { focus = GER_mil_fast_organization }
+	completion_reward = { }
+}
+
+# 扩充人民防卫队
+shared_focus = {
+	id = GER_mil_fast_guards
+	cost = 2
+	x = 58
+	y = 2
+	prerequisite = { focus = GER_mil_fast_organization }
+	completion_reward = { }
+}
+
+# 动员警察部队
+shared_focus = {
+	id = GER_mil_fast_police
+	cost = 2
+	x = 60
+	y = 2
+	prerequisite = { focus = GER_mil_fast_organization }
+	completion_reward = {
+		if = {
+			limit = { has_country_flag = GER_dl_workers_army }
+			add_manpower = 1000 # provisional
+		}
+	}
+}
+
+# 制定军事计划
+shared_focus = {
+	id = GER_mil_fast_plans
+	cost = 2
+	x = 49
+	y = 3
+	prerequisite = { focus = GER_mil_fast_drills focus = GER_mil_fast_education }
+	completion_reward = { }
+}
+
+# 紧急军事培训
+shared_focus = {
+	id = GER_mil_fast_training
+	cost = 2
+	x = 51
+	y = 3
+	prerequisite = { focus = GER_mil_fast_education focus = GER_mil_fast_supplies }
+	completion_reward = { }
+}
+
+# 训练游击武装
+shared_focus = {
+	id = GER_mil_fast_guerrillas
+	cost = 2
+	x = 57
+	y = 3
+	prerequisite = { focus = GER_mil_fast_sailors focus = GER_mil_fast_guards }
+	completion_reward = { }
+}
+
+# 动员边防部队
+shared_focus = {
+	id = GER_mil_fast_border
+	cost = 2
+	x = 59
+	y = 3
+	prerequisite = { focus = GER_mil_fast_guards focus = GER_mil_fast_police }
+	completion_reward = { }
+}
+
+# 调配资源
+shared_focus = {
+	id = GER_mil_fast_resources
+	cost = 2
+	x = 54
+	y = 4
+	prerequisite = { focus = GER_mil_fast_plans focus = GER_mil_fast_training focus = GER_mil_fast_guerrillas focus = GER_mil_fast_border }
+	completion_reward = { }
+}
+
+# 内战开始后，待接入内战触发条件
+# 人民红军
+shared_focus = {
+	id = GER_mil_fast_red_army
+	cost = 2
+	x = 54
+	y = 5
+	prerequisite = { focus = GER_mil_fast_resources }
+	completion_reward = { }
+}
+
+# 建设军区体系
+shared_focus = {
+	id = GER_mil_fast_districts
+	cost = 2
+	x = 54
+	y = 6
+	prerequisite = { focus = GER_mil_fast_red_army }
+	completion_reward = { }
+}
+
+# 扩大军事产能
+shared_focus = {
+	id = GER_mil_fast_production
+	cost = 2
+	x = 52
+	y = 7
+	prerequisite = { focus = GER_mil_fast_districts }
+	completion_reward = { }
+}
+
+# 红军总司令部
+shared_focus = {
+	id = GER_mil_fast_command
+	cost = 2
+	x = 54
+	y = 7
+	prerequisite = { focus = GER_mil_fast_districts }
+	completion_reward = { }
+}
+
+# 完善后勤体系
+shared_focus = {
+	id = GER_mil_fast_logistics
+	cost = 2
+	x = 56
+	y = 7
+	prerequisite = { focus = GER_mil_fast_districts }
+	completion_reward = { }
+}
+
+# 实用武器开发
+shared_focus = {
+	id = GER_mil_fast_weapons
+	cost = 2
+	x = 52
+	y = 8
+	prerequisite = { focus = GER_mil_fast_production }
+	completion_reward = { }
+}
+
+# 改革军区部队
+shared_focus = {
+	id = GER_mil_fast_reform
+	cost = 2
+	x = 54
+	y = 8
+	prerequisite = { focus = GER_mil_fast_command }
+	completion_reward = { }
+}
+
+# 红军军官学校
+shared_focus = {
+	id = GER_mil_fast_schools
+	cost = 2
+	x = 56
+	y = 8
+	prerequisite = { focus = GER_mil_fast_logistics }
+	completion_reward = { }
+}
+
+# 强化军事纪律
+shared_focus = {
+	id = GER_mil_fast_discipline
+	cost = 2
+	x = 53
+	y = 9
+	prerequisite = { focus = GER_mil_fast_weapons }
+	prerequisite = { focus = GER_mil_fast_reform }
+	completion_reward = { }
+}
+
+# 完善指挥体系
+shared_focus = {
+	id = GER_mil_fast_chain
+	cost = 2
+	x = 55
+	y = 9
+	prerequisite = { focus = GER_mil_fast_reform }
+	prerequisite = { focus = GER_mil_fast_schools }
+	completion_reward = { }
+}
+
+# 革命的坚强卫士
+shared_focus = {
+	id = GER_mil_fast_defenders
+	cost = 2
+	x = 54
+	y = 10
+	prerequisite = { focus = GER_mil_fast_discipline }
+	prerequisite = { focus = GER_mil_fast_chain }
+	completion_reward = { }
 }
