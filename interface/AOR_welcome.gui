@@ -1,0 +1,758 @@
+guiTypes = {
+	# 看不见的滚动条：结构同议会的细滚动条，全部换成透明贴图，并整条移到选票右边的空隙里，不挡格子
+	extendedScrollbarType = {
+		name = "AOR_welcome_hidden_scrollbar"
+		position = { x = 24 y = 0 }
+		size = { width = 18 height = 18 }
+		startValue = 0
+		orientation = upper_right
+		origo = upper_right
+		smooth_scrolling = 0.25
+		background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+		slider = { name = "Slider" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = 0 y = 0 } }
+		track = { name = "Track" quadTextureSprite = "GFX_tiled_window_transparent" position = { x = 3 y = 0 } alwaystransparent = yes }
+		decreaseButton = { name = "Decrease" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = 1 y = 0 } }
+		increaseButton = { name = "Increase" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = -17 y = -4 } }
+	}
+
+	# 右上角圆钮：重新打开欢迎界面（scripted_gui 里挂在 top_bar 下）
+	containerWindowType = {
+		name = "AOR_welcome_reopen_window"
+		position = { x = -37 y = 89 }
+		Orientation = UPPER_RIGHT
+		size = { width = 28 height = 28 }
+		buttonType = { name = "AOR_welcome_reopen_btn" quadTextureSprite = "GFX_AOR_welcome_reopen" position = { x = 0 y = 0 } pdx_tooltip = "AOR_welcome_reopen_tt" clicksound = click_default }
+	}
+
+	# 欢迎界面。面板 1284x776，四周留 80/40 放标题、索引口和影子
+	containerWindowType = {
+		name = "AOR_welcome_window"
+		position = { x = 0 y = 0 }
+		Orientation = center
+		Origo = center
+		size = { width = 1444 height = 856 }
+		moveable = no
+		clipping = no
+		background = { name = "AOR_welcome_bg" quadTextureSprite = "GFX_AOR_welcome_window" }
+		instantTextboxType = { name = "AOR_welcome_title" position = { x = 102 y = 31 } font = "hoi_24header" text = "AOR_welcome_title" maxWidth = 260 maxHeight = 30 format = left alwaystransparent = yes }
+
+		# 右侧索引口
+		buttonType = { name = "AOR_welcome_tab_0" quadTextureSprite = "GFX_AOR_welcome_tab" position = { x = 1364 y = 84 } clicksound = click_default }
+		instantTextboxType = { name = "AOR_welcome_tab_0_text" position = { x = 1361 y = 97 } font = "hoi_24header" text = "AOR_welcome_sec_0" maxWidth = 46 maxHeight = 109 format = center alwaystransparent = yes }
+		iconType = { name = "AOR_welcome_tab_0_on" spriteType = "GFX_AOR_welcome_tab_on" position = { x = 1364 y = 76 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_tab_0_on_text" position = { x = 1361 y = 97 } font = "hoi_24header" text = "AOR_welcome_sec_0" maxWidth = 58 maxHeight = 109 format = center alwaystransparent = yes }
+		buttonType = { name = "AOR_welcome_tab_1" quadTextureSprite = "GFX_AOR_welcome_tab" position = { x = 1364 y = 216 } clicksound = click_default }
+		instantTextboxType = { name = "AOR_welcome_tab_1_text" position = { x = 1361 y = 229 } font = "hoi_24header" text = "AOR_welcome_sec_1" maxWidth = 46 maxHeight = 109 format = center alwaystransparent = yes }
+		iconType = { name = "AOR_welcome_tab_1_on" spriteType = "GFX_AOR_welcome_tab_on" position = { x = 1364 y = 208 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_tab_1_on_text" position = { x = 1361 y = 229 } font = "hoi_24header" text = "AOR_welcome_sec_1" maxWidth = 58 maxHeight = 109 format = center alwaystransparent = yes }
+		buttonType = { name = "AOR_welcome_tab_2" quadTextureSprite = "GFX_AOR_welcome_tab" position = { x = 1364 y = 348 } clicksound = click_default }
+		instantTextboxType = { name = "AOR_welcome_tab_2_text" position = { x = 1361 y = 361 } font = "hoi_24header" text = "AOR_welcome_sec_2" maxWidth = 46 maxHeight = 109 format = center alwaystransparent = yes }
+		iconType = { name = "AOR_welcome_tab_2_on" spriteType = "GFX_AOR_welcome_tab_on" position = { x = 1364 y = 340 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_tab_2_on_text" position = { x = 1361 y = 361 } font = "hoi_24header" text = "AOR_welcome_sec_2" maxWidth = 58 maxHeight = 109 format = center alwaystransparent = yes }
+		buttonType = { name = "AOR_welcome_tab_3" quadTextureSprite = "GFX_AOR_welcome_tab" position = { x = 1364 y = 480 } clicksound = click_default }
+		instantTextboxType = { name = "AOR_welcome_tab_3_text" position = { x = 1361 y = 505 } font = "hoi_24header" text = "AOR_welcome_sec_3" maxWidth = 46 maxHeight = 97 format = center alwaystransparent = yes }
+		iconType = { name = "AOR_welcome_tab_3_on" spriteType = "GFX_AOR_welcome_tab_on" position = { x = 1364 y = 472 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_tab_3_on_text" position = { x = 1361 y = 505 } font = "hoi_24header" text = "AOR_welcome_sec_3" maxWidth = 58 maxHeight = 97 format = center alwaystransparent = yes }
+
+		buttonType = { name = "AOR_welcome_close" quadTextureSprite = "GFX_AOR_fe_btn260" position = { x = 1080 y = 750 } buttonText = "AOR_welcome_enter" buttonFont = "hoi_24header" shortcut = "ESCAPE" clicksound = click_close }
+	}
+
+	# 选票：国家历史
+	containerWindowType = {
+		name = "AOR_welcome_ballot_0"
+		position = { x = 88 y = 80 }
+		size = { width = 448 height = 728 }
+		iconType = { name = "AOR_welcome_ballot_0_bg" spriteType = "GFX_AOR_welcome_ballot_11" position = { x = 0 y = 0 } alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_ballot_0_list"
+			position = { x = 19 y = 19 }
+			size = { width = 410 height = 690 }
+			clipping = yes
+			verticalScrollbar = "AOR_welcome_hidden_scrollbar"
+			vertical_scroll_step = 63
+			scroll_wheel_factor = 63
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			iconType = { name = "AOR_welcome_row_0_0_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 0 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_0" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 0 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_0_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 0 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_0_num" position = { x = 0 y = 18 } font = "hoi_24header" text = "1" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_0_name" position = { x = 74 y = 18 } font = "hoi_24header" text = "AOR_welcome_0_0" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_1_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 60 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_1_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 63 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_1" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 63 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_1_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 63 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_1_num" position = { x = 0 y = 81 } font = "hoi_24header" text = "2" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_1_name" position = { x = 74 y = 81 } font = "hoi_24header" text = "AOR_welcome_0_1" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_2_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 123 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_2_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 126 } frame = 3 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_2" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 126 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_2_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 126 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_2_num" position = { x = 0 y = 144 } font = "hoi_24header" text = "3" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_2_name" position = { x = 74 y = 144 } font = "hoi_24header" text = "AOR_welcome_0_2" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_3_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 186 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_3_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 189 } frame = 4 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_3" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 189 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_3_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 189 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_3_num" position = { x = 0 y = 207 } font = "hoi_24header" text = "4" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_3_name" position = { x = 74 y = 207 } font = "hoi_24header" text = "AOR_welcome_0_3" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_4_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 249 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_4_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 252 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_4" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 252 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_4_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 252 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_4_num" position = { x = 0 y = 270 } font = "hoi_24header" text = "5" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_4_name" position = { x = 74 y = 270 } font = "hoi_24header" text = "AOR_welcome_0_4" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_5_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 312 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_5_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 315 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_5" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 315 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_5_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 315 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_5_num" position = { x = 0 y = 333 } font = "hoi_24header" text = "6" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_5_name" position = { x = 74 y = 333 } font = "hoi_24header" text = "AOR_welcome_0_5" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_6_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 375 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_6_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 378 } frame = 3 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_6" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 378 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_6_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 378 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_6_num" position = { x = 0 y = 396 } font = "hoi_24header" text = "7" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_6_name" position = { x = 74 y = 396 } font = "hoi_24header" text = "AOR_welcome_0_6" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_7_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 438 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_7_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 441 } frame = 4 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_7" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 441 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_7_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 441 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_7_num" position = { x = 0 y = 459 } font = "hoi_24header" text = "8" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_7_name" position = { x = 74 y = 459 } font = "hoi_24header" text = "AOR_welcome_0_7" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_8_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 501 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_8_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 504 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_8" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 504 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_8_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 504 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_8_num" position = { x = 0 y = 522 } font = "hoi_24header" text = "9" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_8_name" position = { x = 74 y = 522 } font = "hoi_24header" text = "AOR_welcome_0_8" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_9_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 564 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_9_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 567 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_9" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 567 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_9_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 567 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_9_num" position = { x = 0 y = 585 } font = "hoi_24header" text = "10" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_9_name" position = { x = 74 y = 585 } font = "hoi_24header" text = "AOR_welcome_0_9" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_10_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 627 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_0_10_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 630 } frame = 3 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_0_10" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 630 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_0_10_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 630 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_10_num" position = { x = 0 y = 648 } font = "hoi_24header" text = "11" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_0_10_name" position = { x = 74 y = 648 } font = "hoi_24header" text = "AOR_welcome_0_10" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+		}
+	}
+
+	# 选票：世界历史
+	containerWindowType = {
+		name = "AOR_welcome_ballot_1"
+		position = { x = 88 y = 80 }
+		size = { width = 448 height = 413 }
+		iconType = { name = "AOR_welcome_ballot_1_bg" spriteType = "GFX_AOR_welcome_ballot_6" position = { x = 0 y = 0 } alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_ballot_1_list"
+			position = { x = 19 y = 19 }
+			size = { width = 410 height = 375 }
+			clipping = yes
+			verticalScrollbar = "AOR_welcome_hidden_scrollbar"
+			vertical_scroll_step = 63
+			scroll_wheel_factor = 63
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			iconType = { name = "AOR_welcome_row_1_0_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 0 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_1_0" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 0 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_1_0_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 0 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_0_num" position = { x = 0 y = 18 } font = "hoi_24header" text = "1" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_0_name" position = { x = 74 y = 18 } font = "hoi_24header" text = "AOR_welcome_1_0" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_1_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 60 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_1_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 63 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_1_1" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 63 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_1_1_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 63 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_1_num" position = { x = 0 y = 81 } font = "hoi_24header" text = "2" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_1_name" position = { x = 74 y = 81 } font = "hoi_24header" text = "AOR_welcome_1_1" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_2_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 123 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_2_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 126 } frame = 3 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_1_2" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 126 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_1_2_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 126 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_2_num" position = { x = 0 y = 144 } font = "hoi_24header" text = "3" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_2_name" position = { x = 74 y = 144 } font = "hoi_24header" text = "AOR_welcome_1_2" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_3_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 186 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_3_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 189 } frame = 4 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_1_3" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 189 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_1_3_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 189 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_3_num" position = { x = 0 y = 207 } font = "hoi_24header" text = "4" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_3_name" position = { x = 74 y = 207 } font = "hoi_24header" text = "AOR_welcome_1_3" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_4_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 249 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_4_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 252 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_1_4" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 252 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_1_4_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 252 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_4_num" position = { x = 0 y = 270 } font = "hoi_24header" text = "5" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_4_name" position = { x = 74 y = 270 } font = "hoi_24header" text = "AOR_welcome_1_4" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_5_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 312 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_1_5_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 315 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_1_5" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 315 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_1_5_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 315 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_5_num" position = { x = 0 y = 333 } font = "hoi_24header" text = "6" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_1_5_name" position = { x = 74 y = 333 } font = "hoi_24header" text = "AOR_welcome_1_5" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+		}
+	}
+
+	# 选票：路线指南
+	containerWindowType = {
+		name = "AOR_welcome_ballot_2"
+		position = { x = 88 y = 80 }
+		size = { width = 448 height = 224 }
+		iconType = { name = "AOR_welcome_ballot_2_bg" spriteType = "GFX_AOR_welcome_ballot_3" position = { x = 0 y = 0 } alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_ballot_2_list"
+			position = { x = 19 y = 19 }
+			size = { width = 410 height = 186 }
+			clipping = yes
+			verticalScrollbar = "AOR_welcome_hidden_scrollbar"
+			vertical_scroll_step = 63
+			scroll_wheel_factor = 63
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			iconType = { name = "AOR_welcome_row_2_0_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 0 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_2_0" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 0 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_2_0_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 0 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_2_0_num" position = { x = 0 y = 18 } font = "hoi_24header" text = "1" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_2_0_name" position = { x = 74 y = 18 } font = "hoi_24header" text = "AOR_welcome_2_0" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_2_1_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 60 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_2_1_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 63 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_2_1" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 63 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_2_1_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 63 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_2_1_num" position = { x = 0 y = 81 } font = "hoi_24header" text = "2" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_2_1_name" position = { x = 74 y = 81 } font = "hoi_24header" text = "AOR_welcome_2_1" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_2_2_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 123 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_2_2_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 126 } frame = 3 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_2_2" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 126 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_2_2_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 126 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_2_2_num" position = { x = 0 y = 144 } font = "hoi_24header" text = "3" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_2_2_name" position = { x = 74 y = 144 } font = "hoi_24header" text = "AOR_welcome_2_2" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+		}
+	}
+
+	# 选票：制作组
+	containerWindowType = {
+		name = "AOR_welcome_ballot_3"
+		position = { x = 88 y = 80 }
+		size = { width = 448 height = 350 }
+		iconType = { name = "AOR_welcome_ballot_3_bg" spriteType = "GFX_AOR_welcome_ballot_5" position = { x = 0 y = 0 } alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_ballot_3_list"
+			position = { x = 19 y = 19 }
+			size = { width = 410 height = 312 }
+			clipping = yes
+			verticalScrollbar = "AOR_welcome_hidden_scrollbar"
+			vertical_scroll_step = 63
+			scroll_wheel_factor = 63
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			iconType = { name = "AOR_welcome_row_3_0_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 0 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_3_0" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 0 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_3_0_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 0 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_0_num" position = { x = 0 y = 18 } font = "hoi_24header" text = "1" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_0_name" position = { x = 74 y = 18 } font = "hoi_24header" text = "AOR_welcome_3_0" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_1_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 60 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_1_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 63 } frame = 2 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_3_1" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 63 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_3_1_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 63 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_1_num" position = { x = 0 y = 81 } font = "hoi_24header" text = "2" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_1_name" position = { x = 74 y = 81 } font = "hoi_24header" text = "AOR_welcome_3_1" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_2_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 123 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_2_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 126 } frame = 3 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_3_2" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 126 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_3_2_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 126 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_2_num" position = { x = 0 y = 144 } font = "hoi_24header" text = "3" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_2_name" position = { x = 74 y = 144 } font = "hoi_24header" text = "AOR_welcome_3_2" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_3_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 186 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_3_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 189 } frame = 4 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_3_3" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 189 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_3_3_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 189 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_3_num" position = { x = 0 y = 207 } font = "hoi_24header" text = "4" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_3_name" position = { x = 74 y = 207 } font = "hoi_24header" text = "AOR_welcome_3_3" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_4_line" spriteType = "GFX_AOR_welcome_row_line" position = { x = 0 y = 249 } alwaystransparent = yes }
+			iconType = { name = "AOR_welcome_row_3_4_face" spriteType = "GFX_AOR_welcome_row_face" position = { x = 0 y = 252 } frame = 1 alwaystransparent = yes }
+			buttonType = { name = "AOR_welcome_row_3_4" quadTextureSprite = "GFX_AOR_welcome_row" position = { x = 0 y = 252 } clicksound = click_default }
+			iconType = { name = "AOR_welcome_row_3_4_on" spriteType = "GFX_AOR_welcome_row_on" position = { x = 0 y = 252 } alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_4_num" position = { x = 0 y = 270 } font = "hoi_24header" text = "5" maxWidth = 55 maxHeight = 26 format = center alwaystransparent = yes }
+			instantTextboxType = { name = "AOR_welcome_row_3_4_name" position = { x = 74 y = 270 } font = "hoi_24header" text = "AOR_welcome_3_4" maxWidth = 278 maxHeight = 26 format = left alwaystransparent = yes }
+		}
+	}
+
+	# 正文页：照片、标题、可滚动的正文
+	containerWindowType = {
+		name = "AOR_welcome_page_0_0"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_0_photo" spriteType = "GFX_AOR_welcome_photo_0_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_0_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_0" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_0_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_0_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_0_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_1"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_1_photo" spriteType = "GFX_AOR_welcome_photo_0_1" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_1_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_1" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_1_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_1_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_1_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_2"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_2_photo" spriteType = "GFX_AOR_welcome_photo_0_2" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_2_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_2" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_2_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_2_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_2_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_3"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_3_photo" spriteType = "GFX_AOR_welcome_photo_0_3" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_3_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_3" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_3_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_3_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_3_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_4"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_4_photo" spriteType = "GFX_AOR_welcome_photo_0_4" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_4_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_4" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_4_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_4_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_4_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_5"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_5_photo" spriteType = "GFX_AOR_welcome_photo_0_5" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_5_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_5" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_5_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_5_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_5_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_6"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_6_photo" spriteType = "GFX_AOR_welcome_photo_0_6" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_6_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_6" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_6_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_6_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_6_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_7"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_7_photo" spriteType = "GFX_AOR_welcome_photo_0_7" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_7_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_7" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_7_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_7_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_7_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_8"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_8_photo" spriteType = "GFX_AOR_welcome_photo_0_8" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_8_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_8" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_8_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_8_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_8_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_9"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_9_photo" spriteType = "GFX_AOR_welcome_photo_0_9" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_9_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_9" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_9_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_9_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_9_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_0_10"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_0_10_photo" spriteType = "GFX_AOR_welcome_photo_0_10" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_0_10_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_0_10" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_0_10_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_0_10_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_0_10_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_1_0"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_1_0_photo" spriteType = "GFX_AOR_welcome_photo_1_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_1_0_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_1_0" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_1_0_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_1_0_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "GATHERING_STORM_DESC" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_1_1"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_1_1_photo" spriteType = "GFX_AOR_welcome_photo_1_1" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_1_1_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_1_1" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_1_1_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_1_1_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "ENG_GATHERING_STORM_DESC" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_1_2"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_1_2_photo" spriteType = "GFX_AOR_welcome_photo_1_2" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_1_2_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_1_2" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_1_2_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_1_2_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "FRA_GATHERING_STORM_DESC" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_1_3"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_1_3_photo" spriteType = "GFX_AOR_welcome_photo_1_3" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_1_3_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_1_3" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_1_3_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_1_3_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "SOV_GATHERING_STORM_DESC" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_1_4"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_1_4_photo" spriteType = "GFX_AOR_welcome_photo_1_4" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_1_4_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_1_4" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_1_4_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_1_4_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "USA_GATHERING_STORM_DESC" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_1_5"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_1_5_photo" spriteType = "GFX_AOR_welcome_photo_1_5" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_1_5_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_1_5" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_1_5_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_1_5_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "JAP_GATHERING_STORM_DESC" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_2_0"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_2_0_photo" spriteType = "GFX_AOR_welcome_photo_2_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_2_0_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_2_0" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_2_0_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_2_0_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_2_0_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_2_1"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_2_1_photo" spriteType = "GFX_AOR_welcome_photo_2_1" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_2_1_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_2_1" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_2_1_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_2_1_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_2_1_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_2_2"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_2_2_photo" spriteType = "GFX_AOR_welcome_photo_2_2" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_2_2_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_2_2" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_2_2_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_2_2_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_2_2_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_3_0"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_3_0_photo" spriteType = "GFX_AOR_welcome_photo_3_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_3_0_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_3_0" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_3_0_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_3_0_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_3_0_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_3_1"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_3_1_photo" spriteType = "GFX_AOR_welcome_photo_3_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_3_1_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_3_1" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_3_1_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_3_1_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_3_1_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_3_2"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_3_2_photo" spriteType = "GFX_AOR_welcome_photo_3_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_3_2_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_3_2" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_3_2_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_3_2_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_3_2_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_3_3"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_3_3_photo" spriteType = "GFX_AOR_welcome_photo_3_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_3_3_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_3_3" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_3_3_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_3_3_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_3_3_text" maxWidth = 756 format = left }
+		}
+	}
+	containerWindowType = {
+		name = "AOR_welcome_page_3_4"
+		position = { x = 552 y = 64 }
+		size = { width = 788 height = 674 }
+		iconType = { name = "AOR_welcome_page_3_4_photo" spriteType = "GFX_AOR_welcome_photo_3_0" position = { x = 0 y = 0 } alwaystransparent = yes }
+		instantTextboxType = { name = "AOR_welcome_page_3_4_title" position = { x = 0 y = 364 } font = "AOR_cs_title" text = "AOR_welcome_3_4" maxWidth = 788 maxHeight = 50 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "AOR_welcome_page_3_4_scroll"
+			position = { x = 0 y = 422 }
+			size = { width = 788 height = 252 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 45
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			instantTextboxType = { name = "AOR_welcome_page_3_4_text" position = { x = 0 y = 0 } font = "AOR_cs_18" text = "AOR_welcome_3_4_text" maxWidth = 756 format = left }
+		}
+	}
+}

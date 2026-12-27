@@ -35,6 +35,7 @@ add_namespace = AOR_GER_halle_congress
 add_namespace = AOR_GER_region_game
 add_namespace = AOR_GER_socialization_amendment
 add_namespace = AOR_GER_1922_crisis
+add_namespace = AOR_GER_pariah_kingdom
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 第二届苏维埃代表大会
@@ -169,12 +170,6 @@ country_event = {
 	picture = GFX_AOR_GER_weimar_congress_3
 	is_triggered_only = yes
 	fire_only_once = yes
-
-	immediate = {
-		hidden_effect = {
-			country_event = { id = AOR_GER_weimar_congress.4 days = 2 }
-		}
-	}
 
 	option = {
 		name = AOR_GER_weimar_congress.3.a
@@ -5313,6 +5308,180 @@ country_event = {
 			}
 			set_country_flag = AOR_GER_military_prep_unlocked
 			mark_focus_tree_layout_dirty = yes
+			# 1922.3.16 巴伐利亚人民国派系形成
+			country_event = { id = AOR_GER_1922_crisis.12 days = 16 }
+		}
+	}
+}
+
+# 12. 1922.3.16 巴伐利亚人民国派系形成
+country_event = {
+	id = AOR_GER_1922_crisis.12
+	title = AOR_GER_1922_crisis.12.t
+	desc = AOR_GER_1922_crisis.12.desc
+	picture = GFX_AOR_GER_crisis_1922_10
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.12.a
+		hidden_effect = {
+			set_country_flag = AOR_GER_bavarian_state_formed
+			country_event = { id = AOR_GER_1922_crisis.13 days = 31 }
+		}
+	}
+}
+
+# 13. 1922.4.16 国防政府派系形成
+country_event = {
+	id = AOR_GER_1922_crisis.13
+	title = AOR_GER_1922_crisis.13.t
+	desc = AOR_GER_1922_crisis.13.desc
+	picture = GFX_AOR_GER_crisis_1922_11
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.13.a
+		hidden_effect = {
+			set_country_flag = AOR_GER_defense_government_formed
+			country_event = { id = AOR_GER_1922_crisis.14 days = 1 }
+		}
+	}
+}
+
+# 14. 1922.4.17 法国加紧对莱茵的控制
+country_event = {
+	id = AOR_GER_1922_crisis.14
+	title = AOR_GER_1922_crisis.14.t
+	desc = AOR_GER_1922_crisis.14.desc
+	picture = GFX_AOR_GER_crisis_1922_12
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.14.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.14.a_tt
+		hidden_effect = {
+			set_country_flag = AOR_GER_france_tightens_rhineland
+			set_temp_variable = { GER_region_delta = -10 }
+			GER_region_R12_add_support = yes
+			GER_region_R12_add_control = yes
+			GER_region_game_sync_frames = yes
+			country_event = { id = AOR_GER_1922_crisis.15 days = 37 }
+		}
+	}
+}
+
+# 15. 1922.5.24 西南地区社会民主党与中央党、民主党盟友达成协定，拒绝内战（左派已控制巴登-符腾堡时，地区类型不变）
+country_event = {
+	id = AOR_GER_1922_crisis.15
+	title = AOR_GER_1922_crisis.15.t
+	desc = AOR_GER_1922_crisis.15.desc
+	picture = GFX_AOR_GER_crisis_1922_13
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.15.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.15.a_tt
+		hidden_effect = {
+			set_country_flag = AOR_GER_southwest_refuses_war
+			if = {
+				limit = { NOT = { check_variable = { GER_region_R10_state = 8 } } }
+				set_variable = { GER_region_R10_state = 10 }
+			}
+			set_temp_variable = { GER_region_delta = -20 }
+			GER_region_R10_add_control = yes
+			GER_region_game_sync_frames = yes
+			country_event = { id = AOR_GER_1922_crisis.16 days = 32 }
+		}
+	}
+}
+
+# 16. 1922.6.25 《时间不多》（右翼武装正在动员；15 日后《屏息等待》）
+country_event = {
+	id = AOR_GER_1922_crisis.16
+	title = AOR_GER_1922_crisis.16.t
+	desc = AOR_GER_1922_crisis.16.desc
+	picture = GFX_AOR_GER_crisis_1922_14
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.16.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.17 days = 15 }
+		}
+	}
+}
+
+# 17. 1922.7.10 《屏息等待①》
+country_event = {
+	id = AOR_GER_1922_crisis.17
+	title = AOR_GER_1922_crisis.17.t
+	desc = AOR_GER_1922_crisis.17.desc
+	picture = GFX_AOR_GER_crisis_1922_15
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.17.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.18 }
+		}
+	}
+}
+
+# 18. 《屏息等待②》
+country_event = {
+	id = AOR_GER_1922_crisis.18
+	title = AOR_GER_1922_crisis.18.t
+	desc = AOR_GER_1922_crisis.18.desc
+	picture = GFX_AOR_GER_crisis_1922_16
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.18.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.19 }
+		}
+	}
+}
+
+# 19. 《屏息等待③》
+country_event = {
+	id = AOR_GER_1922_crisis.19
+	title = AOR_GER_1922_crisis.19.t
+	desc = AOR_GER_1922_crisis.19.desc
+	picture = GFX_AOR_GER_crisis_1922_17
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.19.a
+		hidden_effect = {
+			country_event = { id = AOR_GER_1922_crisis.20 days = 13 }
+		}
+	}
+}
+
+# 20. 1922.7.23 《德意志社会主义共和国》（上午哈泽遇刺，下午李卜克内西宣布共和国成立；内战爆发，次日全球新闻）
+country_event = {
+	id = AOR_GER_1922_crisis.20
+	title = AOR_GER_1922_crisis.20.t
+	desc = AOR_GER_1922_crisis.20.desc
+	picture = GFX_AOR_GER_crisis_1922_18
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_1922_crisis.20.a
+		custom_effect_tooltip = AOR_GER_1922_crisis.20.a_tt
+		hidden_effect = {
+			AOR_GER_civil_war_outbreak = yes
+			news_event = { id = AOR_news_global.8 days = 1 }
 		}
 	}
 }
@@ -5387,5 +5556,23 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+# “贱民王国”风味事件
+# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+# 13. 工人禁酒联合会
+country_event = {
+	id = AOR_GER_pariah_kingdom.13
+	title = AOR_GER_pariah_kingdom.13.t
+	desc = AOR_GER_pariah_kingdom.13.desc
+	picture = GFX_AOR_GER_pariah_kingdom_13
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.13.a
 	}
 }

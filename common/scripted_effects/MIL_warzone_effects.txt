@@ -5332,7 +5332,8 @@ MIL_ai_tick = {
         }
         else_if = {
             limit = { tag = HAN }
-            MIL_deploy_59_reg = yes
+            if = { limit = { controls_state = 59 } MIL_deploy_59_reg = yes }
+            else = { MIL_deploy_838_reg = yes }
         }
         else_if = {
             limit = { tag = RHI }
@@ -5340,7 +5341,8 @@ MIL_ai_tick = {
         }
         else_if = {
             limit = { tag = WUR }
-            MIL_deploy_52_reg = yes
+            if = { limit = { controls_state = 52 } MIL_deploy_52_reg = yes }
+            else = { MIL_deploy_837_reg = yes }
         }
     }
     if = {

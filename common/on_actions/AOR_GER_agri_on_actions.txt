@@ -1,0 +1,15 @@
+# 地区博弈的地图全开之后，地区粮食工作开始
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = GER_region_map_opened
+					NOT = { has_country_flag = GER_agri_started }
+					NOT = { has_country_flag = AOR_GER_civil_war_started }
+				}
+				GER_agri_start = yes
+			}
+		}
+	}
+}

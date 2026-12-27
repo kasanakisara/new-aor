@@ -1,0 +1,467 @@
+# 开局欢迎界面。show_welcome_splash 由 on_actions_global.txt 的 on_startup 给玩家设上；目前只有德国有内容
+scripted_gui = {
+	AOR_welcome_reopen_gui = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "AOR_welcome_reopen_window"
+		visible = { original_tag = GER }
+		effects = {
+			AOR_welcome_reopen_btn_click = {
+				if = {
+					limit = { has_country_flag = show_welcome_splash }
+					clr_country_flag = show_welcome_splash
+				}
+				else = { set_country_flag = show_welcome_splash }
+			}
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+		}
+		effects = {
+			AOR_welcome_close_click = { clr_country_flag = show_welcome_splash }
+			AOR_welcome_tab_0_click = { set_variable = { AOR_welcome_tab = 0 } }
+			AOR_welcome_tab_1_click = { set_variable = { AOR_welcome_tab = 1 } }
+			AOR_welcome_tab_2_click = { set_variable = { AOR_welcome_tab = 2 } }
+			AOR_welcome_tab_3_click = { set_variable = { AOR_welcome_tab = 3 } }
+		}
+		triggers = {
+			AOR_welcome_tab_0_on_visible = { NOT = { check_variable = { AOR_welcome_tab > 0 } } }
+			AOR_welcome_tab_0_on_text_visible = { NOT = { check_variable = { AOR_welcome_tab > 0 } } }
+			AOR_welcome_tab_0_text_visible = { check_variable = { AOR_welcome_tab > 0 } }
+			AOR_welcome_tab_1_on_visible = { check_variable = { AOR_welcome_tab = 1 } }
+			AOR_welcome_tab_1_on_text_visible = { check_variable = { AOR_welcome_tab = 1 } }
+			AOR_welcome_tab_1_text_visible = { NOT = { check_variable = { AOR_welcome_tab = 1 } } }
+			AOR_welcome_tab_2_on_visible = { check_variable = { AOR_welcome_tab = 2 } }
+			AOR_welcome_tab_2_on_text_visible = { check_variable = { AOR_welcome_tab = 2 } }
+			AOR_welcome_tab_2_text_visible = { NOT = { check_variable = { AOR_welcome_tab = 2 } } }
+			AOR_welcome_tab_3_on_visible = { check_variable = { AOR_welcome_tab = 3 } }
+			AOR_welcome_tab_3_on_text_visible = { check_variable = { AOR_welcome_tab = 3 } }
+			AOR_welcome_tab_3_text_visible = { NOT = { check_variable = { AOR_welcome_tab = 3 } } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	# 国家历史
+	AOR_welcome_ballot_0_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_ballot_0"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+		}
+		effects = {
+			AOR_welcome_row_0_0_click = { set_variable = { AOR_welcome_page_0 = 0 } }
+			AOR_welcome_row_0_1_click = { set_variable = { AOR_welcome_page_0 = 1 } }
+			AOR_welcome_row_0_2_click = { set_variable = { AOR_welcome_page_0 = 2 } }
+			AOR_welcome_row_0_3_click = { set_variable = { AOR_welcome_page_0 = 3 } }
+			AOR_welcome_row_0_4_click = { set_variable = { AOR_welcome_page_0 = 4 } }
+			AOR_welcome_row_0_5_click = { set_variable = { AOR_welcome_page_0 = 5 } }
+			AOR_welcome_row_0_6_click = { set_variable = { AOR_welcome_page_0 = 6 } }
+			AOR_welcome_row_0_7_click = { set_variable = { AOR_welcome_page_0 = 7 } }
+			AOR_welcome_row_0_8_click = { set_variable = { AOR_welcome_page_0 = 8 } }
+			AOR_welcome_row_0_9_click = { set_variable = { AOR_welcome_page_0 = 9 } }
+			AOR_welcome_row_0_10_click = { set_variable = { AOR_welcome_page_0 = 10 } }
+		}
+		triggers = {
+			AOR_welcome_row_0_0_on_visible = { NOT = { check_variable = { AOR_welcome_page_0 > 0 } } }
+			AOR_welcome_row_0_1_on_visible = { check_variable = { AOR_welcome_page_0 = 1 } }
+			AOR_welcome_row_0_2_on_visible = { check_variable = { AOR_welcome_page_0 = 2 } }
+			AOR_welcome_row_0_3_on_visible = { check_variable = { AOR_welcome_page_0 = 3 } }
+			AOR_welcome_row_0_4_on_visible = { check_variable = { AOR_welcome_page_0 = 4 } }
+			AOR_welcome_row_0_5_on_visible = { check_variable = { AOR_welcome_page_0 = 5 } }
+			AOR_welcome_row_0_6_on_visible = { check_variable = { AOR_welcome_page_0 = 6 } }
+			AOR_welcome_row_0_7_on_visible = { check_variable = { AOR_welcome_page_0 = 7 } }
+			AOR_welcome_row_0_8_on_visible = { check_variable = { AOR_welcome_page_0 = 8 } }
+			AOR_welcome_row_0_9_on_visible = { check_variable = { AOR_welcome_page_0 = 9 } }
+			AOR_welcome_row_0_10_on_visible = { check_variable = { AOR_welcome_page_0 = 10 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_0_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_0"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			NOT = { check_variable = { AOR_welcome_page_0 > 0 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_1_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_1"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 1 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_2_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_2"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 2 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_3_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_3"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 3 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_4_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_4"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 4 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_5_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_5"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 5 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_6_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_6"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 6 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_7_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_7"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 7 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_8_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_8"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 8 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_9_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_9"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 9 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_0_10_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_0_10"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			NOT = { check_variable = { AOR_welcome_tab > 0 } }
+			check_variable = { AOR_welcome_page_0 = 10 }
+		}
+		ai_enabled = { always = no }
+	}
+
+	# 世界历史
+	AOR_welcome_ballot_1_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_ballot_1"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+		}
+		effects = {
+			AOR_welcome_row_1_0_click = { set_variable = { AOR_welcome_page_1 = 0 } }
+			AOR_welcome_row_1_1_click = { set_variable = { AOR_welcome_page_1 = 1 } }
+			AOR_welcome_row_1_2_click = { set_variable = { AOR_welcome_page_1 = 2 } }
+			AOR_welcome_row_1_3_click = { set_variable = { AOR_welcome_page_1 = 3 } }
+			AOR_welcome_row_1_4_click = { set_variable = { AOR_welcome_page_1 = 4 } }
+			AOR_welcome_row_1_5_click = { set_variable = { AOR_welcome_page_1 = 5 } }
+		}
+		triggers = {
+			AOR_welcome_row_1_0_on_visible = { NOT = { check_variable = { AOR_welcome_page_1 > 0 } } }
+			AOR_welcome_row_1_1_on_visible = { check_variable = { AOR_welcome_page_1 = 1 } }
+			AOR_welcome_row_1_2_on_visible = { check_variable = { AOR_welcome_page_1 = 2 } }
+			AOR_welcome_row_1_3_on_visible = { check_variable = { AOR_welcome_page_1 = 3 } }
+			AOR_welcome_row_1_4_on_visible = { check_variable = { AOR_welcome_page_1 = 4 } }
+			AOR_welcome_row_1_5_on_visible = { check_variable = { AOR_welcome_page_1 = 5 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_1_0_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_1_0"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+			NOT = { check_variable = { AOR_welcome_page_1 > 0 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_1_1_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_1_1"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+			check_variable = { AOR_welcome_page_1 = 1 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_1_2_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_1_2"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+			check_variable = { AOR_welcome_page_1 = 2 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_1_3_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_1_3"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+			check_variable = { AOR_welcome_page_1 = 3 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_1_4_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_1_4"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+			check_variable = { AOR_welcome_page_1 = 4 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_1_5_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_1_5"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 1 }
+			check_variable = { AOR_welcome_page_1 = 5 }
+		}
+		ai_enabled = { always = no }
+	}
+
+	# 路线指南
+	AOR_welcome_ballot_2_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_ballot_2"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 2 }
+		}
+		effects = {
+			AOR_welcome_row_2_0_click = { set_variable = { AOR_welcome_page_2 = 0 } }
+			AOR_welcome_row_2_1_click = { set_variable = { AOR_welcome_page_2 = 1 } }
+			AOR_welcome_row_2_2_click = { set_variable = { AOR_welcome_page_2 = 2 } }
+		}
+		triggers = {
+			AOR_welcome_row_2_0_on_visible = { NOT = { check_variable = { AOR_welcome_page_2 > 0 } } }
+			AOR_welcome_row_2_1_on_visible = { check_variable = { AOR_welcome_page_2 = 1 } }
+			AOR_welcome_row_2_2_on_visible = { check_variable = { AOR_welcome_page_2 = 2 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_2_0_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_2_0"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 2 }
+			NOT = { check_variable = { AOR_welcome_page_2 > 0 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_2_1_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_2_1"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 2 }
+			check_variable = { AOR_welcome_page_2 = 1 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_2_2_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_2_2"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 2 }
+			check_variable = { AOR_welcome_page_2 = 2 }
+		}
+		ai_enabled = { always = no }
+	}
+
+	# 制作组
+	AOR_welcome_ballot_3_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_ballot_3"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 3 }
+		}
+		effects = {
+			AOR_welcome_row_3_0_click = { set_variable = { AOR_welcome_page_3 = 0 } }
+			AOR_welcome_row_3_1_click = { set_variable = { AOR_welcome_page_3 = 1 } }
+			AOR_welcome_row_3_2_click = { set_variable = { AOR_welcome_page_3 = 2 } }
+			AOR_welcome_row_3_3_click = { set_variable = { AOR_welcome_page_3 = 3 } }
+			AOR_welcome_row_3_4_click = { set_variable = { AOR_welcome_page_3 = 4 } }
+		}
+		triggers = {
+			AOR_welcome_row_3_0_on_visible = { NOT = { check_variable = { AOR_welcome_page_3 > 0 } } }
+			AOR_welcome_row_3_1_on_visible = { check_variable = { AOR_welcome_page_3 = 1 } }
+			AOR_welcome_row_3_2_on_visible = { check_variable = { AOR_welcome_page_3 = 2 } }
+			AOR_welcome_row_3_3_on_visible = { check_variable = { AOR_welcome_page_3 = 3 } }
+			AOR_welcome_row_3_4_on_visible = { check_variable = { AOR_welcome_page_3 = 4 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_3_0_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_3_0"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 3 }
+			NOT = { check_variable = { AOR_welcome_page_3 > 0 } }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_3_1_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_3_1"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 3 }
+			check_variable = { AOR_welcome_page_3 = 1 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_3_2_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_3_2"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 3 }
+			check_variable = { AOR_welcome_page_3 = 2 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_3_3_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_3_3"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 3 }
+			check_variable = { AOR_welcome_page_3 = 3 }
+		}
+		ai_enabled = { always = no }
+	}
+	AOR_welcome_page_3_4_gui = {
+		context_type = player_context
+		window_name = "AOR_welcome_page_3_4"
+		parent_window_name = "AOR_welcome_window"
+		visible = {
+			original_tag = GER
+			has_country_flag = show_welcome_splash
+			check_variable = { AOR_welcome_tab = 3 }
+			check_variable = { AOR_welcome_page_3 = 4 }
+		}
+		ai_enabled = { always = no }
+	}
+}

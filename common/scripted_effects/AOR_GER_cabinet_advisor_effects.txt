@@ -251,7 +251,7 @@ GER_adv_cabinet_conditions = {
 	if = {
 		limit = {
 			GER_03_02_Hugo_Haase = { is_hired_as_advisor = yes }
-			check_variable = { var = GER_cab_total value = 0 compare = more_than }
+			check_variable = { var = GER_cab_total value = 0 compare = greater_than }
 			check_variable = { var = GER_cab_diff_center value = 0 }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_haase_center } } } add_dynamic_modifier = { modifier = GER_adv_haase_center } }
@@ -280,7 +280,7 @@ GER_adv_cabinet_conditions = {
 		limit = {
 			GER_04_01_Carl_Ballod = { is_hired_as_advisor = yes }
 			has_variable = GER_socialization_active_industry
-			check_variable = { var = GER_socialization_active_industry value = 4 compare = more_than_or_equals }
+			check_variable = { var = GER_socialization_active_industry value = 4 compare = greater_than_or_equals }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_ballod_banking } } } add_dynamic_modifier = { modifier = GER_adv_ballod_banking } }
 	}
@@ -304,7 +304,7 @@ GER_adv_cabinet_conditions = {
 	if = {
 		limit = {
 			GER_08_01_Georg_Ledebour = { is_hired_as_advisor = yes }
-			check_variable = { var = GER_cab_total value = 0 compare = more_than }
+			check_variable = { var = GER_cab_total value = 0 compare = greater_than }
 			check_variable = { var = GER_cab_diff_center_left value = 0 }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_ledebour_pure } } } add_dynamic_modifier = { modifier = GER_adv_ledebour_pure } }
@@ -319,7 +319,7 @@ GER_adv_cabinet_conditions = {
 			GER_09_02_Otto_Braun = { is_hired_as_advisor = yes }
 			has_stability > 0.70
 			has_variable = GER_socialization_active_industry
-			check_variable = { var = GER_socialization_active_industry value = 2 compare = more_than_or_equals }
+			check_variable = { var = GER_socialization_active_industry value = 2 compare = greater_than_or_equals }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_braun_ready } } } add_dynamic_modifier = { modifier = GER_adv_braun_ready } }
 	}
@@ -367,7 +367,7 @@ GER_adv_cabinet_conditions = {
 	if = {
 		limit = {
 			GER_09_03_Friedrich_Ebert = { is_hired_as_advisor = yes }
-			check_variable = { var = GER_cab_total value = 0 compare = more_than }
+			check_variable = { var = GER_cab_total value = 0 compare = greater_than }
 			check_variable = { var = GER_cab_diff_right value = 0 }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_ebert_allright } } } add_dynamic_modifier = { modifier = GER_adv_ebert_allright } }
@@ -422,7 +422,7 @@ GER_adv_cabinet_conditions = {
 	if = {
 		limit = {
 			GER_02_03_Theodor_Leipart = { is_hired_as_advisor = yes }
-			check_variable = { var = GER_cab_industrialist value = 0 compare = more_than }
+			check_variable = { var = GER_cab_industrialist value = 0 compare = greater_than }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_leipart_industry } } } add_dynamic_modifier = { modifier = GER_adv_leipart_industry } }
 	}
@@ -482,7 +482,7 @@ GER_adv_cabinet_conditions = {
 				AND = { has_character = GER_03_04_Hermann_Mueller GER_03_04_Hermann_Mueller = { is_hired_as_advisor = yes } }
 			}
 			has_variable = GER_yihui_cohesion
-			check_variable = { var = GER_yihui_cohesion value = 60 compare = more_than_or_equals }
+			check_variable = { var = GER_yihui_cohesion value = 60 compare = greater_than_or_equals }
 		}
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = GER_adv_hmueller_coalition } } } add_dynamic_modifier = { modifier = GER_adv_hmueller_coalition } }
 	}
@@ -608,10 +608,10 @@ GER_adv_cabinet_weekly_social = {
 		}
 		add_to_variable = { var = GER_adv_soc_week value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_soc_week value = 7 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_soc_week value = 7 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_soc_week value = 7 }
 			if = {
-				limit = { check_variable = { var = GER_adv_soc_weekly value = 0 compare = more_than } }
+				limit = { check_variable = { var = GER_adv_soc_weekly value = 0 compare = greater_than } }
 				add_to_variable = { var = GER_socialization_points_pool value = GER_adv_soc_weekly }
 			}
 			else_if = {
@@ -624,7 +624,7 @@ GER_adv_cabinet_weekly_social = {
 			if = {
 				limit = {
 					GER_09_03_Friedrich_Ebert = { is_hired_as_advisor = yes }
-					check_variable = { var = GER_cab_total value = 0 compare = more_than }
+					check_variable = { var = GER_cab_total value = 0 compare = greater_than }
 					check_variable = { var = GER_cab_diff_right value = 0 }
 				}
 				subtract_from_variable = { var = GER_socialization_organization value = 1 }
@@ -634,7 +634,7 @@ GER_adv_cabinet_weekly_social = {
 			if = {
 				limit = {
 					GER_02_03_Theodor_Leipart = { is_hired_as_advisor = yes }
-					check_variable = { var = GER_cab_industrialist value = 0 compare = more_than }
+					check_variable = { var = GER_cab_industrialist value = 0 compare = greater_than }
 				}
 				subtract_from_variable = { var = GER_socialization_organization value = 1 }
 				GER_socialization_refresh_bars = yes
@@ -656,7 +656,7 @@ GER_adv_mehring_term = {
 		# 100 天：政治点数 +5%
 		if = {
 			limit = {
-				check_variable = { var = GER_adv_mehring_days value = 100 compare = more_than_or_equals }
+				check_variable = { var = GER_adv_mehring_days value = 100 compare = greater_than_or_equals }
 				NOT = { has_country_flag = GER_adv_mehring_pp_unlocked }
 			}
 			set_country_flag = GER_adv_mehring_pp_unlocked
@@ -665,7 +665,7 @@ GER_adv_mehring_term = {
 		# 120 天：社会化 +2/周（里程碑，不自动解职；解职后重新聘用，天数从 0 重新计算）
 		if = {
 			limit = {
-				check_variable = { var = GER_adv_mehring_days value = 120 compare = more_than_or_equals }
+				check_variable = { var = GER_adv_mehring_days value = 120 compare = greater_than_or_equals }
 				NOT = { has_country_flag = GER_adv_mehring_soc_unlocked }
 			}
 			set_country_flag = GER_adv_mehring_soc_unlocked
@@ -696,11 +696,11 @@ GER_adv_zetkin_term = {
 		limit = {
 			GER_07_01_Clara_Zetkin = { is_hired_as_advisor = yes }
 			GER_01_02_Franz_Mehring = { is_hired_as_advisor = yes }
-			check_variable = { var = GER_cab_halfleft value = 0 compare = more_than_or_equals }
+			check_variable = { var = GER_cab_halfleft value = 0 compare = greater_than_or_equals }
 		}
 		add_to_variable = { var = GER_adv_zetkin_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_zetkin_days value = 100 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_zetkin_days value = 100 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_zetkin_days value = 100 }
 			GER_adv_stop_counter_action = yes
 		}
@@ -719,7 +719,7 @@ GER_adv_stresemann_term = {
 		}
 		add_to_variable = { var = GER_adv_stresemann_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_stresemann_days value = 120 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_stresemann_days value = 120 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_stresemann_days value = 120 }
 			if = {
 				limit = { has_variable = GER_socialization_counterrevolution }
@@ -740,7 +740,7 @@ GER_adv_cabinet_periodic_effects = {
 		limit = { GER_02_02_Robert_Dittmann = { is_hired_as_advisor = yes } }
 		add_to_variable = { var = GER_adv_dittmann_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_dittmann_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_dittmann_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_dittmann_days value = 14 }
 			if = {
 				limit = { has_country_flag = GER_SPD_unity_initialized }
@@ -757,7 +757,7 @@ GER_adv_cabinet_periodic_effects = {
 		limit = { GER_02_03_Theodor_Leipart = { is_hired_as_advisor = yes } has_country_flag = GER_socialization_started }
 		add_to_variable = { var = GER_adv_leipart_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_leipart_days value = 30 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_leipart_days value = 30 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_leipart_days value = 30 }
 			if = {
 				limit = { has_variable = GER_socialization_counterrevolution }
@@ -775,7 +775,7 @@ GER_adv_cabinet_periodic_effects = {
 		limit = { has_character = GER_Richard_Mueller_regular_cabinet GER_Richard_Mueller_regular_cabinet = { is_hired_as_advisor = yes } }
 		add_to_variable = { var = GER_adv_rmueller_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_rmueller_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_rmueller_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_rmueller_days value = 14 }
 			if = {
 				limit = { has_country_flag = GER_socialization_started }
@@ -807,7 +807,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_duisberg_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_duisberg_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_duisberg_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_duisberg_days value = 14 }
 			if = {
 				limit = { has_variable = GER_socialization_counterrevolution }
@@ -829,7 +829,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_koettgen_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_koettgen_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_koettgen_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_koettgen_days value = 14 }
 			if = {
 				limit = { has_variable = GER_socialization_counterrevolution }
@@ -851,7 +851,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_reusch_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_reusch_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_reusch_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_reusch_days value = 14 }
 			if = {
 				limit = { has_variable = GER_socialization_counterrevolution }
@@ -874,7 +874,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_hmueller_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_hmueller_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_hmueller_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_hmueller_days value = 14 }
 			if = {
 				limit = { has_country_flag = GER_SPD_unity_initialized }
@@ -903,7 +903,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_wirth_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_wirth_days value = 90 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_wirth_days value = 90 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_wirth_days value = 90 }
 			if = {
 				limit = { has_variable = GER_socialization_counterrevolution }
@@ -931,7 +931,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_wirth_cohesion_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_wirth_cohesion_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_wirth_cohesion_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_wirth_cohesion_days value = 14 }
 			add_to_variable = { GER_yihui_cohesion = 1 }
 			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
@@ -952,7 +952,7 @@ GER_adv_cabinet_periodic_effects = {
 		}
 		add_to_variable = { var = GER_adv_erzberger_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_erzberger_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_erzberger_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_erzberger_days value = 14 }
 			add_to_variable = { var = GER_socialization_radicalism value = 0.5 }
 			GER_socialization_refresh_bars = yes
@@ -966,7 +966,7 @@ GER_adv_cabinet_periodic_effects = {
 		limit = { GER_06_01_Hjalmar_Schacht = { is_hired_as_advisor = yes } has_country_flag = GER_socialization_started }
 		add_to_variable = { var = GER_adv_schacht_days value = 1 }
 		if = {
-			limit = { check_variable = { var = GER_adv_schacht_days value = 14 compare = more_than_or_equals } }
+			limit = { check_variable = { var = GER_adv_schacht_days value = 14 compare = greater_than_or_equals } }
 			subtract_from_variable = { var = GER_adv_schacht_days value = 14 }
 			subtract_from_variable = { var = GER_socialization_radicalism value = 0.5 }
 			if = {

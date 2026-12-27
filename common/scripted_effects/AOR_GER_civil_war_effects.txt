@@ -1,0 +1,700 @@
+# 1922.7.23 德国内战爆发（事件 AOR_GER_1922_crisis.20 调用 AOR_GER_civil_war_outbreak，GER 作用域）
+#
+# 各方：
+#   GER            德意志社会主义共和国（中央军区），HAN / RHI / WUR 为北部、西部、西南军区（MIL_setup_districts 释放）
+#   PRE            国防政府：汉诺威、波美拉尼亚、东普鲁士
+#   BAV            巴伐利亚人民国：巴伐利亚
+#   WGR            德意志共和国政府（西南，拒绝内战，中立）：巴登、斯图加特
+#   HAM            莱茵共和国（法国保障独立，中立）：莱茵左岸
+# 其余地区看开战时的地区博弈：右派控制，或左派控制度低于 30 的，倒向国防政府（黑森倒向巴伐利亚）。
+# 左派核心区、左派控制区、大柏林、鲁尔、图林根-萨克森一定留在共和国手里。
+
+AOR_GER_civil_war_outbreak = {
+	if = {
+		limit = { tag = GER NOT = { has_country_flag = AOR_GER_civil_war_started } }
+		set_country_flag = AOR_GER_civil_war_started
+		set_global_flag = AOR_GER_civil_war_started
+		AOR_GER_cw_leadership = yes
+		AOR_GER_cw_split_states = yes
+		MIL_setup_districts = yes
+		AOR_GER_cw_setup_districts = yes
+		AOR_GER_cw_setup_defense_government = yes
+		AOR_GER_cw_setup_bavaria = yes
+		AOR_GER_cw_setup_republic = yes
+		AOR_GER_cw_setup_rhineland = yes
+		AOR_GER_cw_split_army = yes
+		AOR_GER_cw_declare_war = yes
+		GER_region_game_sync_frames = yes
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# 哈泽遇刺，李卜克内西继任；右派退党，另立社会民主党（正统），左派和中派改组为德国共产党
+AOR_GER_cw_leadership = {
+	set_country_flag = AOR_GER_haase_assassinated
+	if = { limit = { NOT = { has_government = Marxism } } set_politics = { ruling_party = Marxism elections_allowed = no } }
+	if = { limit = { NOT = { has_character = AOR_CW_Karl_Liebknecht } } recruit_character = AOR_CW_Karl_Liebknecht }
+	promote_character = AOR_CW_Karl_Liebknecht
+	if = { limit = { has_character = GER_03_02_Hugo_Haase } retire_character = GER_03_02_Hugo_Haase }
+	set_cosmetic_tag = AOR_GER_socialist_republic
+	set_party_name = { ideology = Marxism long_name = AOR_GER_KPD_party name = AOR_GER_KPD_party }
+	set_party_name = { ideology = PAR_socialism long_name = AOR_GER_SPD_orthodox_party name = AOR_GER_SPD_orthodox_party }
+}
+
+AOR_GER_cw_split_states = {
+	# ---- 国防政府：右派核心区 ----
+	# 东普鲁士
+	if = { limit = { owns_state = 5 } 5 = { add_core_of = PRE } PRE = { transfer_state = 5 } }
+	if = { limit = { owns_state = 188 } 188 = { add_core_of = PRE } PRE = { transfer_state = 188 } }
+	if = { limit = { owns_state = 763 } 763 = { add_core_of = PRE } PRE = { transfer_state = 763 } }
+	if = { limit = { owns_state = 849 } 849 = { add_core_of = PRE } PRE = { transfer_state = 849 } }
+	if = { limit = { owns_state = 864 } 864 = { add_core_of = PRE } PRE = { transfer_state = 864 } }
+	if = { limit = { owns_state = 865 } 865 = { add_core_of = PRE } PRE = { transfer_state = 865 } }
+	# 波美拉尼亚
+	if = { limit = { owns_state = 62 } 62 = { add_core_of = PRE } PRE = { transfer_state = 62 } }
+	if = { limit = { owns_state = 63 } 63 = { add_core_of = PRE } PRE = { transfer_state = 63 } }
+	# 汉诺威
+	if = { limit = { owns_state = 59 } 59 = { add_core_of = PRE } PRE = { transfer_state = 59 } }
+	if = { limit = { owns_state = 1108 } 1108 = { add_core_of = PRE } PRE = { transfer_state = 1108 } }
+	if = { limit = { owns_state = 1112 } 1112 = { add_core_of = PRE } PRE = { transfer_state = 1112 } }
+	if = { limit = { owns_state = 1116 } 1116 = { add_core_of = PRE } PRE = { transfer_state = 1116 } }
+	if = { limit = { owns_state = 1117 } 1117 = { add_core_of = PRE } PRE = { transfer_state = 1117 } }
+	if = { limit = { owns_state = 1132 } 1132 = { add_core_of = PRE } PRE = { transfer_state = 1132 } }
+	# ---- 巴伐利亚人民国 ----
+	if = { limit = { owns_state = 52 } 52 = { add_core_of = BAV } BAV = { transfer_state = 52 } }
+	if = { limit = { owns_state = 53 } 53 = { add_core_of = BAV } BAV = { transfer_state = 53 } }
+	if = { limit = { owns_state = 54 } 54 = { add_core_of = BAV } BAV = { transfer_state = 54 } }
+	if = { limit = { owns_state = 857 } 857 = { add_core_of = BAV } BAV = { transfer_state = 857 } }
+	if = { limit = { owns_state = 861 } 861 = { add_core_of = BAV } BAV = { transfer_state = 861 } }
+	if = { limit = { owns_state = 863 } 863 = { add_core_of = BAV } BAV = { transfer_state = 863 } }
+	# ---- 其余地区：看地区博弈 ----
+	# 威悉-埃姆斯
+	if = {
+		limit = {
+			check_variable = { GER_region_R01_open = 1 }
+			NOT = { check_variable = { GER_region_R01_state = 3 } }
+			NOT = { check_variable = { GER_region_R01_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R01_state = 4 }
+				check_variable = { GER_region_R01_state = 9 }
+				check_variable = { GER_region_R01_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 56 } 56 = { add_core_of = PRE } PRE = { transfer_state = 56 } }
+		if = { limit = { owns_state = 853 } 853 = { add_core_of = PRE } PRE = { transfer_state = 853 } }
+		if = { limit = { owns_state = 866 } 866 = { add_core_of = PRE } PRE = { transfer_state = 866 } }
+	}
+	# 汉堡-石荷
+	if = {
+		limit = {
+			check_variable = { GER_region_R03_open = 1 }
+			NOT = { check_variable = { GER_region_R03_state = 3 } }
+			NOT = { check_variable = { GER_region_R03_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R03_state = 4 }
+				check_variable = { GER_region_R03_state = 9 }
+				check_variable = { GER_region_R03_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 58 } 58 = { add_core_of = PRE } PRE = { transfer_state = 58 } }
+		if = { limit = { owns_state = 838 } 838 = { add_core_of = PRE } PRE = { transfer_state = 838 } }
+		if = { limit = { owns_state = 839 } 839 = { add_core_of = PRE } PRE = { transfer_state = 839 } }
+		if = { limit = { owns_state = 855 } 855 = { add_core_of = PRE } PRE = { transfer_state = 855 } }
+		if = { limit = { owns_state = 862 } 862 = { add_core_of = PRE } PRE = { transfer_state = 862 } }
+		if = { limit = { owns_state = 1043 } 1043 = { add_core_of = PRE } PRE = { transfer_state = 1043 } }
+		if = { limit = { owns_state = 1113 } 1113 = { add_core_of = PRE } PRE = { transfer_state = 1113 } }
+		if = { limit = { owns_state = 1125 } 1125 = { add_core_of = PRE } PRE = { transfer_state = 1125 } }
+	}
+	# 梅克伦堡
+	if = {
+		limit = {
+			check_variable = { GER_region_R04_open = 1 }
+			NOT = { check_variable = { GER_region_R04_state = 3 } }
+			NOT = { check_variable = { GER_region_R04_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R04_state = 4 }
+				check_variable = { GER_region_R04_state = 9 }
+				check_variable = { GER_region_R04_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 61 } 61 = { add_core_of = PRE } PRE = { transfer_state = 61 } }
+		if = { limit = { owns_state = 1110 } 1110 = { add_core_of = PRE } PRE = { transfer_state = 1110 } }
+	}
+	# 勃兰登堡
+	if = {
+		limit = {
+			check_variable = { GER_region_R06_open = 1 }
+			NOT = { check_variable = { GER_region_R06_state = 3 } }
+			NOT = { check_variable = { GER_region_R06_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R06_state = 4 }
+				check_variable = { GER_region_R06_state = 9 }
+				check_variable = { GER_region_R06_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 64 } 64 = { add_core_of = PRE } PRE = { transfer_state = 64 } }
+		if = { limit = { owns_state = 68 } 68 = { add_core_of = PRE } PRE = { transfer_state = 68 } }
+	}
+	# 西里西亚
+	if = {
+		limit = {
+			check_variable = { GER_region_R07_open = 1 }
+			NOT = { check_variable = { GER_region_R07_state = 3 } }
+			NOT = { check_variable = { GER_region_R07_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R07_state = 4 }
+				check_variable = { GER_region_R07_state = 9 }
+				check_variable = { GER_region_R07_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 66 } 66 = { add_core_of = PRE } PRE = { transfer_state = 66 } }
+		if = { limit = { owns_state = 67 } 67 = { add_core_of = PRE } PRE = { transfer_state = 67 } }
+		if = { limit = { owns_state = 762 } 762 = { add_core_of = PRE } PRE = { transfer_state = 762 } }
+		if = { limit = { owns_state = 1134 } 1134 = { add_core_of = PRE } PRE = { transfer_state = 1134 } }
+	}
+	# 黑森
+	if = {
+		limit = {
+			check_variable = { GER_region_R11_open = 1 }
+			NOT = { check_variable = { GER_region_R11_state = 3 } }
+			NOT = { check_variable = { GER_region_R11_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R11_state = 4 }
+				check_variable = { GER_region_R11_state = 9 }
+				check_variable = { GER_region_R11_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 55 } 55 = { add_core_of = BAV } BAV = { transfer_state = 55 } }
+		if = { limit = { owns_state = 856 } 856 = { add_core_of = BAV } BAV = { transfer_state = 856 } }
+		if = { limit = { owns_state = 858 } 858 = { add_core_of = BAV } BAV = { transfer_state = 858 } }
+		if = { limit = { owns_state = 1109 } 1109 = { add_core_of = BAV } BAV = { transfer_state = 1109 } }
+		if = { limit = { owns_state = 1121 } 1121 = { add_core_of = BAV } BAV = { transfer_state = 1121 } }
+		if = { limit = { owns_state = 1131 } 1131 = { add_core_of = BAV } BAV = { transfer_state = 1131 } }
+	}
+	# 威斯特法伦
+	if = {
+		limit = {
+			check_variable = { GER_region_R15_open = 1 }
+			NOT = { check_variable = { GER_region_R15_state = 3 } }
+			NOT = { check_variable = { GER_region_R15_state = 8 } }
+			OR = {
+				check_variable = { GER_region_R15_state = 4 }
+				check_variable = { GER_region_R15_state = 9 }
+				check_variable = { GER_region_R15_control < 30 }
+			}
+		}
+		if = { limit = { owns_state = 854 } 854 = { add_core_of = PRE } PRE = { transfer_state = 854 } }
+		if = { limit = { owns_state = 1115 } 1115 = { add_core_of = PRE } PRE = { transfer_state = 1115 } }
+	}
+	# ---- 莱茵共和国：莱茵左岸 ----
+	if = { limit = { owns_state = 42 } 42 = { add_core_of = HAM } HAM = { transfer_state = 42 } }
+	if = { limit = { owns_state = 836 } 836 = { add_core_of = HAM } HAM = { transfer_state = 836 } }
+	if = { limit = { owns_state = 850 } 850 = { add_core_of = HAM } HAM = { transfer_state = 850 } }
+	if = { limit = { owns_state = 1101 } 1101 = { add_core_of = HAM } HAM = { transfer_state = 1101 } }
+	if = { limit = { owns_state = 1118 } 1118 = { add_core_of = HAM } HAM = { transfer_state = 1118 } }
+	if = { limit = { owns_state = 1119 } 1119 = { add_core_of = HAM } HAM = { transfer_state = 1119 } }
+	# ---- 德意志共和国政府：巴登；巴登-符腾堡不是左派控制区时再加斯图加特 ----
+	if = { limit = { owns_state = 50 } 50 = { add_core_of = WGR } WGR = { transfer_state = 50 } }
+	if = {
+		limit = { owns_state = 860 NOT = { check_variable = { GER_region_R10_state = 8 } } }
+		860 = { add_core_of = WGR }
+		WGR = { transfer_state = 860 }
+	}
+}
+
+# 三个军区：改成红色政府，拿到共和国的科技和第一批工人旅
+AOR_GER_cw_setup_districts = {
+	if = {
+		limit = { country_exists = HAN }
+		HAN = {
+			set_politics = { ruling_party = Marxism elections_allowed = no }
+			set_popularities = { Marxism = 100 }
+			if = { limit = { NOT = { has_character = AOR_CW_Bernhard_Ecks } } recruit_character = AOR_CW_Bernhard_Ecks }
+			promote_character = AOR_CW_Bernhard_Ecks
+			set_party_name = { ideology = Marxism long_name = AOR_GER_KPD_party name = AOR_GER_KPD_party }
+			set_cosmetic_tag = AOR_GER_district_north
+			if = { limit = { has_idea = naval_club } remove_ideas = naval_club }
+			if = { limit = { has_idea = The_remaining_industrial_base } remove_ideas = The_remaining_industrial_base }
+			if = { limit = { has_idea = Break_with_the_rebels } remove_ideas = Break_with_the_rebels }
+			if = { limit = { has_idea = Compact_of_German_Confederation } remove_ideas = Compact_of_German_Confederation }
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			set_war_support = 0.8
+			if = { limit = { owns_state = 838 } set_capital = { state = 838 } }
+			load_oob = "AOR_GER_civil_war_HAN"
+		}
+	}
+	if = {
+		limit = { country_exists = RHI }
+		RHI = {
+			set_politics = { ruling_party = Marxism elections_allowed = no }
+			set_popularities = { Marxism = 100 }
+			if = { limit = { NOT = { has_character = AOR_CW_Wilhelm_Zaisser } } recruit_character = AOR_CW_Wilhelm_Zaisser }
+			promote_character = AOR_CW_Wilhelm_Zaisser
+			set_party_name = { ideology = Marxism long_name = AOR_GER_KPD_party name = AOR_GER_KPD_party }
+			set_cosmetic_tag = AOR_GER_district_west
+			if = { limit = { has_idea = comprehensive_investments } remove_ideas = comprehensive_investments }
+			if = { limit = { has_idea = rejection } remove_ideas = rejection }
+			if = { limit = { has_idea = problem_of_jesus } remove_ideas = problem_of_jesus }
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			set_war_support = 0.8
+			if = { limit = { owns_state = 57 } set_capital = { state = 57 } }
+			load_oob = "AOR_GER_civil_war_RHI"
+		}
+	}
+	if = {
+		limit = { country_exists = WUR }
+		WUR = {
+			set_politics = { ruling_party = Marxism elections_allowed = no }
+			set_popularities = { Marxism = 100 }
+			if = { limit = { NOT = { has_character = AOR_CW_Albert_Schreiner } } recruit_character = AOR_CW_Albert_Schreiner }
+			promote_character = AOR_CW_Albert_Schreiner
+			set_party_name = { ideology = Marxism long_name = AOR_GER_KPD_party name = AOR_GER_KPD_party }
+			set_cosmetic_tag = AOR_GER_district_southwest
+			if = { limit = { has_idea = stu_council } remove_ideas = stu_council }
+			if = { limit = { has_idea = ger_red_barrel } remove_ideas = ger_red_barrel }
+			if = { limit = { has_idea = Compact_of_German_Confederation_1 } remove_ideas = Compact_of_German_Confederation_1 }
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			set_war_support = 0.8
+			if = { limit = { owns_state = 837 } set_capital = { state = 837 } }
+			load_oob = "AOR_GER_civil_war_WUR"
+		}
+	}
+}
+
+AOR_GER_cw_setup_defense_government = {
+	if = {
+		limit = { country_exists = PRE }
+		PRE = {
+			set_politics = { ruling_party = Absolutism elections_allowed = no }
+			set_popularities = { Absolutism = 60 AUT_democratic = 25 CON_democratic = 15 }
+			if = { limit = { NOT = { has_character = AOR_CW_Paul_von_Hindenburg } } recruit_character = AOR_CW_Paul_von_Hindenburg }
+			promote_character = AOR_CW_Paul_von_Hindenburg
+			set_party_name = { ideology = Absolutism long_name = AOR_GER_defense_government_party name = AOR_GER_defense_government_party }
+			set_cosmetic_tag = AOR_GER_defense_government
+			if = { limit = { has_idea = auto_region } remove_ideas = auto_region }
+			if = { limit = { has_idea = royal_guardian } remove_ideas = royal_guardian }
+			if = { limit = { has_idea = sturggle_for_survive } remove_ideas = sturggle_for_survive }
+			if = { limit = { has_idea = Compact_of_German_Confederation } remove_ideas = Compact_of_German_Confederation }
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			set_war_support = 0.7
+			add_manpower = 100000
+			if = { limit = { owns_state = 62 } set_capital = { state = 62 } }
+			load_oob = "AOR_GER_civil_war_PRE"
+		}
+	}
+}
+
+AOR_GER_cw_setup_bavaria = {
+	if = {
+		limit = { country_exists = BAV }
+		BAV = {
+			set_politics = { ruling_party = AUT_democratic elections_allowed = no }
+			set_popularities = { AUT_democratic = 55 Absolutism = 25 CON_democratic = 20 }
+			if = { limit = { NOT = { has_character = AOR_CW_Gustav_von_Kahr } } recruit_character = AOR_CW_Gustav_von_Kahr }
+			promote_character = AOR_CW_Gustav_von_Kahr
+			set_party_name = { ideology = AUT_democratic long_name = AOR_BAV_peoples_party name = AOR_BAV_peoples_party }
+			set_cosmetic_tag = AOR_BAV_peoples_state
+			set_country_flag = BAV.belel.dead
+			if = { limit = { has_character = BAV_Bebel } retire_character = BAV_Bebel }
+			if = { limit = { has_character = BAV_Mehring } retire_character = BAV_Mehring }
+			if = { limit = { has_character = BAV_Luksemburg } retire_character = BAV_Luksemburg }
+			if = { limit = { has_character = BAV_Karl_Liebknecht } retire_character = BAV_Karl_Liebknecht }
+			if = { limit = { has_character = Eugen_Levine } retire_character = Eugen_Levine }
+			if = { limit = { has_character = Eugen_Levine_command } retire_character = Eugen_Levine_command }
+			if = { limit = { has_idea = BAV_dying_bureaucracy } remove_ideas = BAV_dying_bureaucracy }
+			if = { limit = { has_idea = BAV_the_red_star_in_DEU } remove_ideas = BAV_the_red_star_in_DEU }
+			if = { limit = { has_idea = BAV_a_deep_cut_from_revolution } remove_ideas = BAV_a_deep_cut_from_revolution }
+			if = { limit = { has_idea = Compact_of_German_Confederation_1 } remove_ideas = Compact_of_German_Confederation_1 }
+			if = { limit = { has_idea = Roving_style } remove_ideas = Roving_style }
+			if = { limit = { has_idea = Extreme_democratic_rampant } remove_ideas = Extreme_democratic_rampant }
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			set_war_support = 0.7
+			add_manpower = 80000
+			if = { limit = { owns_state = 861 } set_capital = { state = 861 } }
+			load_oob = "AOR_GER_civil_war_BAV"
+		}
+	}
+}
+
+# 西南的德意志共和国政府：不参战，和共和国、国防政府、巴伐利亚都订立互不侵犯
+AOR_GER_cw_setup_republic = {
+	if = {
+		limit = { country_exists = WGR }
+		if = {
+			limit = { has_character = GER_03_09_Karl_Joseph_Wirth }
+			if = { limit = { GER_03_09_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } } deactivate_advisor = GER_03_09_Karl_Joseph_Wirth }
+			retire_character = GER_03_09_Karl_Joseph_Wirth
+		}
+		if = {
+			limit = { has_character = GER_10_01_Karl_Joseph_Wirth }
+			if = { limit = { GER_10_01_Karl_Joseph_Wirth = { is_hired_as_advisor = yes } } deactivate_advisor = GER_10_01_Karl_Joseph_Wirth }
+			retire_character = GER_10_01_Karl_Joseph_Wirth
+		}
+		WGR = {
+			set_politics = { ruling_party = CON_democratic elections_allowed = yes }
+			set_popularities = { SOC_democratic = 45 CON_democratic = 35 FRE_democratic = 20 }
+			if = { limit = { NOT = { has_character = AOR_CW_Karl_Joseph_Wirth } } recruit_character = AOR_CW_Karl_Joseph_Wirth }
+			promote_character = AOR_CW_Karl_Joseph_Wirth
+			set_party_name = { ideology = SOC_democratic long_name = AOR_GER_SPD_orthodox_party name = AOR_GER_SPD_orthodox_party }
+			set_party_name = { ideology = CON_democratic long_name = GER_CON_democratic_party name = GER_CON_democratic_party }
+			set_party_name = { ideology = FRE_democratic long_name = GER_FRE_democratic_party name = GER_FRE_democratic_party }
+			set_cosmetic_tag = AOR_GER_republic_government
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			if = { limit = { owns_state = 860 } set_capital = { state = 860 } }
+			else_if = { limit = { owns_state = 50 } set_capital = { state = 50 } }
+			load_oob = "AOR_GER_civil_war_WGR"
+			diplomatic_relation = { country = GER relation = non_aggression_pact active = yes }
+			if = { limit = { country_exists = PRE } diplomatic_relation = { country = PRE relation = non_aggression_pact active = yes } }
+			if = { limit = { country_exists = BAV } diplomatic_relation = { country = BAV relation = non_aggression_pact active = yes } }
+		}
+	}
+}
+
+# 莱茵左岸独立为莱茵共和国（HAM）：法国保障独立并取得军事通行权，不参战
+AOR_GER_cw_setup_rhineland = {
+	if = {
+		limit = { country_exists = HAM }
+		42 = { remove_core_of = RHI }
+		836 = { remove_core_of = RHI }
+		850 = { remove_core_of = RHI }
+		1101 = { remove_core_of = RHI }
+		1118 = { remove_core_of = RHI }
+		1119 = { remove_core_of = RHI }
+		HAM = {
+			set_politics = { ruling_party = CON_democratic elections_allowed = yes }
+			set_popularities = { CON_democratic = 60 SOC_democratic = 25 FRE_democratic = 15 }
+			if = { limit = { NOT = { has_character = AOR_CW_Konrad_Adenauer } } recruit_character = AOR_CW_Konrad_Adenauer }
+			promote_character = AOR_CW_Konrad_Adenauer
+			set_party_name = { ideology = CON_democratic long_name = GER_CON_democratic_party name = GER_CON_democratic_party }
+			set_party_name = { ideology = SOC_democratic long_name = AOR_GER_SPD_orthodox_party name = AOR_GER_SPD_orthodox_party }
+			set_party_name = { ideology = FRE_democratic long_name = GER_FRE_democratic_party name = GER_FRE_democratic_party }
+			set_cosmetic_tag = AOR_RHI_republic
+			load_focus_tree = { tree = AOR_general }
+			inherit_technology = GER
+			set_stability = 0.6
+			if = { limit = { owns_state = 850 } set_capital = { state = 850 } }
+			load_oob = "AOR_GER_civil_war_HAM"
+			diplomatic_relation = { country = GER relation = non_aggression_pact active = yes }
+			if = { limit = { country_exists = PRE } diplomatic_relation = { country = PRE relation = non_aggression_pact active = yes } }
+			if = { limit = { country_exists = BAV } diplomatic_relation = { country = BAV relation = non_aggression_pact active = yes } }
+		}
+		if = {
+			limit = { country_exists = FRA FRA = { NOT = { has_government = Marxism } } }
+			FRA = { give_guarantee = HAM }
+			HAM = { give_military_access = FRA }
+		}
+	}
+}
+
+# 国防军分裂。倒戈比例看国防法危机的结局（先 PRE 后 BAV，BAV 从剩下的里面取）：
+#   军队失控 50% / 20%，军队右转 40% / 15%，工人军队 20% / 10%，其他 30% / 10%
+# 将领不按比例走，按名单走
+AOR_GER_cw_split_army = {
+	if = {
+		limit = { has_country_flag = GER_dl_army_lost_control }
+		if = {
+			limit = { country_exists = PRE }
+			transfer_units_fraction = {
+				target = PRE
+				size = 0.5
+				stockpile_ratio = 0.5
+				army_ratio = 0.5
+				navy_ratio = 0
+				air_ratio = 0.5
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+		if = {
+			limit = { country_exists = BAV }
+			transfer_units_fraction = {
+				target = BAV
+				size = 0.2
+				stockpile_ratio = 0.2
+				army_ratio = 0.2
+				navy_ratio = 0
+				air_ratio = 0.2
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = GER_dl_army_rightward_shift }
+		if = {
+			limit = { country_exists = PRE }
+			transfer_units_fraction = {
+				target = PRE
+				size = 0.4
+				stockpile_ratio = 0.4
+				army_ratio = 0.4
+				navy_ratio = 0
+				air_ratio = 0.4
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+		if = {
+			limit = { country_exists = BAV }
+			transfer_units_fraction = {
+				target = BAV
+				size = 0.15
+				stockpile_ratio = 0.15
+				army_ratio = 0.15
+				navy_ratio = 0
+				air_ratio = 0.15
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = GER_dl_workers_army }
+		if = {
+			limit = { country_exists = PRE }
+			transfer_units_fraction = {
+				target = PRE
+				size = 0.2
+				stockpile_ratio = 0.2
+				army_ratio = 0.2
+				navy_ratio = 0
+				air_ratio = 0.2
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+		if = {
+			limit = { country_exists = BAV }
+			transfer_units_fraction = {
+				target = BAV
+				size = 0.1
+				stockpile_ratio = 0.1
+				army_ratio = 0.1
+				navy_ratio = 0
+				air_ratio = 0.1
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { country_exists = PRE }
+			transfer_units_fraction = {
+				target = PRE
+				size = 0.3
+				stockpile_ratio = 0.3
+				army_ratio = 0.3
+				navy_ratio = 0
+				air_ratio = 0.3
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+		if = {
+			limit = { country_exists = BAV }
+			transfer_units_fraction = {
+				target = BAV
+				size = 0.1
+				stockpile_ratio = 0.1
+				army_ratio = 0.1
+				navy_ratio = 0
+				air_ratio = 0.1
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+	}
+	# 将领归属：名单见 AOR_GER_AF_roster.txt，巴伐利亚两人按出身
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Hans_von_Seeckt }
+		if = { limit = { has_idea = GER_AF_Hans_von_Seeckt_army_chief } deactivate_advisor = GER_AF_Hans_von_Seeckt_army_chief }
+		if = { limit = { has_idea = GER_AF_Hans_von_Seeckt_high_command } deactivate_advisor = GER_AF_Hans_von_Seeckt_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Hans_von_Seeckt }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Wilhelm_Heye }
+		if = { limit = { has_idea = GER_AF_Wilhelm_Heye_army_chief } deactivate_advisor = GER_AF_Wilhelm_Heye_army_chief }
+		set_nationality = { target_country = PRE character = GER_AF_Wilhelm_Heye }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Fritz_von_Lossberg }
+		if = { limit = { has_idea = GER_AF_Fritz_von_Lossberg_army_chief } deactivate_advisor = GER_AF_Fritz_von_Lossberg_army_chief }
+		if = { limit = { has_idea = GER_AF_Fritz_von_Lossberg_high_command } deactivate_advisor = GER_AF_Fritz_von_Lossberg_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Fritz_von_Lossberg }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Otto_Hasse }
+		if = { limit = { has_idea = GER_AF_Otto_Hasse_theorist } deactivate_advisor = GER_AF_Otto_Hasse_theorist }
+		set_nationality = { target_country = PRE character = GER_AF_Otto_Hasse }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Georg_Wetzell }
+		if = { limit = { has_idea = GER_AF_Georg_Wetzell_theorist } deactivate_advisor = GER_AF_Georg_Wetzell_theorist }
+		set_nationality = { target_country = PRE character = GER_AF_Georg_Wetzell }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Erich_von_Tschischwitz }
+		set_nationality = { target_country = PRE character = GER_AF_Erich_von_Tschischwitz }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Richard_von_Berendt }
+		if = { limit = { has_idea = GER_AF_Richard_von_Berendt_high_command } deactivate_advisor = GER_AF_Richard_von_Berendt_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Richard_von_Berendt }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Walther_von_Jagow }
+		set_nationality = { target_country = PRE character = GER_AF_Walther_von_Jagow }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Werner_von_Blomberg }
+		set_nationality = { target_country = PRE character = GER_AF_Werner_von_Blomberg }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Walther_von_Luettwitz }
+		set_nationality = { target_country = PRE character = GER_AF_Walther_von_Luettwitz }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Paul_von_Lettow_Vorbeck }
+		if = { limit = { has_idea = GER_AF_Paul_von_Lettow_Vorbeck_high_command } deactivate_advisor = GER_AF_Paul_von_Lettow_Vorbeck_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Paul_von_Lettow_Vorbeck }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Kurt_von_Hammerstein_Equord }
+		set_nationality = { target_country = PRE character = GER_AF_Kurt_von_Hammerstein_Equord }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Joachim_von_Stuelpnagel }
+		set_nationality = { target_country = PRE character = GER_AF_Joachim_von_Stuelpnagel }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Werner_von_Fritsch }
+		set_nationality = { target_country = PRE character = GER_AF_Werner_von_Fritsch }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Oswald_Lutz }
+		if = { limit = { has_idea = GER_AF_Oswald_Lutz_high_command } deactivate_advisor = GER_AF_Oswald_Lutz_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Oswald_Lutz }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Gerd_von_Rundstedt }
+		if = { limit = { has_idea = GER_AF_Gerd_von_Rundstedt_high_command } deactivate_advisor = GER_AF_Gerd_von_Rundstedt_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Gerd_von_Rundstedt }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Heinz_Guderian }
+		set_nationality = { target_country = PRE character = GER_AF_Heinz_Guderian }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Fedor_von_Bock }
+		if = { limit = { has_idea = GER_AF_Fedor_von_Bock_high_command } deactivate_advisor = GER_AF_Fedor_von_Bock_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Fedor_von_Bock }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Paul_Behncke }
+		if = { limit = { has_idea = GER_AF_Paul_Behncke_navy_chief } deactivate_advisor = GER_AF_Paul_Behncke_navy_chief }
+		set_nationality = { target_country = PRE character = GER_AF_Paul_Behncke }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Hans_Zenker }
+		if = { limit = { has_idea = GER_AF_Hans_Zenker_high_command } deactivate_advisor = GER_AF_Hans_Zenker_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Hans_Zenker }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Erich_Raeder }
+		if = { limit = { has_idea = GER_AF_Erich_Raeder_theorist } deactivate_advisor = GER_AF_Erich_Raeder_theorist }
+		set_nationality = { target_country = PRE character = GER_AF_Erich_Raeder }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Konrad_Mommsen }
+		if = { limit = { has_idea = GER_AF_Konrad_Mommsen_high_command } deactivate_advisor = GER_AF_Konrad_Mommsen_high_command }
+		set_nationality = { target_country = PRE character = GER_AF_Konrad_Mommsen }
+	}
+	if = {
+		limit = { country_exists = PRE has_character = GER_AF_Adolf_von_Trotha }
+		if = { limit = { has_idea = GER_AF_Adolf_von_Trotha_navy_chief } deactivate_advisor = GER_AF_Adolf_von_Trotha_navy_chief }
+		set_nationality = { target_country = PRE character = GER_AF_Adolf_von_Trotha }
+		if = {
+			limit = { has_character = GER_AF_Adolf_von_Trotha_theorist_char }
+			if = { limit = { has_idea = GER_AF_Adolf_von_Trotha_theorist } deactivate_advisor = GER_AF_Adolf_von_Trotha_theorist }
+			set_nationality = { target_country = PRE character = GER_AF_Adolf_von_Trotha_theorist_char }
+		}
+	}
+	if = {
+		limit = { country_exists = BAV has_character = GER_AF_Arnold_Ritter_von_Moehl }
+		set_nationality = { target_country = BAV character = GER_AF_Arnold_Ritter_von_Moehl }
+	}
+	if = {
+		limit = { country_exists = BAV has_character = GER_AF_Friedrich_Kress_von_Kressenstein }
+		set_nationality = { target_country = BAV character = GER_AF_Friedrich_Kress_von_Kressenstein }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Walther_Reinhardt }
+		set_nationality = { target_country = WGR character = GER_AF_Walther_Reinhardt }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Berthold_von_Deimling }
+		set_nationality = { target_country = WGR character = GER_AF_Berthold_von_Deimling }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Carlo_Mierendorff }
+		set_nationality = { target_country = WGR character = GER_AF_Carlo_Mierendorff }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Friedrich_Paul_Mussgay }
+		set_nationality = { target_country = WGR character = GER_AF_Friedrich_Paul_Mussgay }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Karl_Hoeltermann }
+		set_nationality = { target_country = WGR character = GER_AF_Karl_Hoeltermann }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Rudolf_Klaiber }
+		set_nationality = { target_country = WGR character = GER_AF_Rudolf_Klaiber }
+	}
+	if = {
+		limit = { country_exists = WGR has_character = GER_AF_Kurt_Schumacher }
+		set_nationality = { target_country = WGR character = GER_AF_Kurt_Schumacher }
+	}
+	# 三个军区的司令随军区走
+	if = {
+		limit = { country_exists = HAN has_character = GER_AF_Bernhard_Ecks }
+		set_nationality = { target_country = HAN character = GER_AF_Bernhard_Ecks }
+	}
+	if = {
+		limit = { country_exists = RHI has_character = GER_AF_Wilhelm_Zaisser }
+		set_nationality = { target_country = RHI character = GER_AF_Wilhelm_Zaisser }
+	}
+	if = {
+		limit = { country_exists = WUR has_character = GER_AF_Albert_Schreiner }
+		set_nationality = { target_country = WUR character = GER_AF_Albert_Schreiner }
+	}
+	# 部队各归各位，避免开战时困在对方境内
+	every_state = {
+		limit = { OR = { is_owned_by = PRE is_owned_by = BAV is_owned_by = WGR is_owned_by = HAM } }
+		teleport_armies = { limit = { tag = GER } to_state = 840 }
+	}
+	every_state = {
+		limit = { OR = { is_owned_by = GER is_owned_by = HAN is_owned_by = RHI is_owned_by = WUR is_owned_by = WGR is_owned_by = HAM is_owned_by = BAV } }
+		teleport_armies = { limit = { tag = PRE } to_state = 62 }
+	}
+	every_state = {
+		limit = { OR = { is_owned_by = GER is_owned_by = HAN is_owned_by = RHI is_owned_by = WUR is_owned_by = WGR is_owned_by = HAM is_owned_by = PRE } }
+		teleport_armies = { limit = { tag = BAV } to_state = 861 }
+	}
+}
+
+AOR_GER_cw_declare_war = {
+	if = { limit = { country_exists = PRE NOT = { has_war_with = PRE } } PRE = { declare_war_on = { target = GER type = civil_war } } }
+	if = { limit = { country_exists = BAV NOT = { has_war_with = BAV } } BAV = { declare_war_on = { target = GER type = civil_war } } }
+	if = { limit = { country_exists = HAN country_exists = PRE HAN = { NOT = { has_war_with = PRE } } } HAN = { add_to_war = { targeted_alliance = GER enemy = PRE hostility_reason = asked_to_join } } }
+	if = { limit = { country_exists = HAN country_exists = BAV HAN = { NOT = { has_war_with = BAV } } } HAN = { add_to_war = { targeted_alliance = GER enemy = BAV hostility_reason = asked_to_join } } }
+	if = { limit = { country_exists = RHI country_exists = PRE RHI = { NOT = { has_war_with = PRE } } } RHI = { add_to_war = { targeted_alliance = GER enemy = PRE hostility_reason = asked_to_join } } }
+	if = { limit = { country_exists = RHI country_exists = BAV RHI = { NOT = { has_war_with = BAV } } } RHI = { add_to_war = { targeted_alliance = GER enemy = BAV hostility_reason = asked_to_join } } }
+	if = { limit = { country_exists = WUR country_exists = PRE WUR = { NOT = { has_war_with = PRE } } } WUR = { add_to_war = { targeted_alliance = GER enemy = PRE hostility_reason = asked_to_join } } }
+	if = { limit = { country_exists = WUR country_exists = BAV WUR = { NOT = { has_war_with = BAV } } } WUR = { add_to_war = { targeted_alliance = GER enemy = BAV hostility_reason = asked_to_join } } }
+}

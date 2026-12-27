@@ -1,2649 +1,404 @@
-﻿# ============================================================
-# GER_SPD_decisions —— 粮食系统 Mission / 决议组
-# 策划案：《德国决议组设计》粮食部分（AOR 模组）
-#
-# 【变量约定】（国家级变量，建议在 GER_now_what / 开局事件里 set_variable 初始化）
-#   GER_food_surplus                粮食余量        （0~100+，越高越好）
-#   GER_agri_development            农业发展度      （0~100+，参照 TNO 做 buff/debuff，越高越好）
-#   GER_peasant_resentment          农民反感度      （0~100，越低越好）
-#                                     · 影响征粮 / 粮食税成功概率
-#                                     · 过低(<10) 降 SPD 支持度；过高(>90) 增 SPD 支持度
-#   GER_SPD_support                 SPD 支持度      （分地 +，合作社 -）
-#
-# 【基调 = country flag】（二选一互斥，由 GER_land_distribution / GER_cooperative_reform 设置）
-#   GER_agri_tone_land_distributed   分地：+SPD 支持度，但征粮/粮食税成功率与收益下降（护田）
-#   GER_agri_tone_cooperative        合作社：-SPD 支持度，但征粮/粮食税成功率与收益上升（组织化）
-#   三个 mission 通过 has_country_flag 检测基调，输出不同结果
-#
-# 【地区分类】敌方核心/摇摆区 / 控制区 / SPD核心区 尚未定稿，本文件先写通用逻辑，
-#   等地区策划出来后再通过 state_flag / tag 分流各 mission 的结算。
-# ============================================================
-
+# 地区粮食工作（策划：德国决议组设计）
+#   基调二选一：分地 / 原地改组为合作社
+#   入口决议 → 事件 GER_SPD.1 / .2 选地区 → GER_SPD.3 选征粮、粮食税或城乡交换 → 下面的 30 天任务
+#   数值和结算在 scripted_effects/AOR_GER_agri_effects.txt
 GER_SPD_decisions = {
 
-    # =====================================================
-    # 1) 征粮  GER_grain_requisition_mission
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # === 成功率判定：基础 60%，农民反感度越高成功率越低 ===
-            #   反感 ≤50：60%   |   50~75：约 36%   |   >75：约 18%
-            #   基调修正：合作社 x1.2（组织化好征），分地 x0.8（护田难征）
-            set_variable = { GER_req_success_flag = 0 }
-            set_temp_variable = { aor_spd_roll_1 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_1 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_1 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_1 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_1 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_1
-
-                    set_variable = { GER_req_success_flag = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 基调结果：合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-                # TODO: 成功事件（可给地区加"抗粮"延迟惩罚）
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-                # TODO: 失败小事件 / 舆论
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission
-        }
-    }
-
-    # =====================================================
-    # 2) 粮食税  GER_grain_tax_mission
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # === 成功率：基础 70%，反感度越高越低 ===
-            #   基调修正：合作社 x1.2，分地 x0.8
-            set_variable = { GER_tax_success_flag = 0 }
-            set_temp_variable = { aor_spd_roll_2 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_2 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_2 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_2 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_2 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_2
-
-                    set_variable = { GER_tax_success_flag = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment = 2 }
-            }
-            activate_mission = GER_grain_tax_mission
-        }
-    }
-
-    # =====================================================
-    # 3) 城乡交换  GER_urban_rural_exchange_mission
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    #    备注：经济恢复国策点出后，能筹到足够工业品交换更多粮食，
-    #          "不扣粮食储量、而是增加"——此处通用版即为增加，加量由国策强化
-    # =====================================================
-    GER_urban_rural_exchange_mission = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission
-        }
-    }
-
-    # =====================================================
-    # 4) 通用基调：分地  GER_land_distribution
-    #    所有地区通用 · 二选一（与合作社互斥）
-    #    效果：+SPD 支持度，但 征粮/粮食税 更难看（flag 被 mission 检测）
-    #    设置 flag：GER_agri_tone_land_distributed
-    # =====================================================
-    GER_land_distribution = {
-        icon = generic_political_actions
-        allowed = { tag = GER }
-        available = {
-            has_political_power > 25
-            NOT = { has_country_flag = GER_agri_tone_cooperative }
-        }
-        visible = {
-            NOT = { has_country_flag = GER_agri_tone_land_distributed }
-        }
-        cost = 25
-        days_remove = 15
-        fire_only_once = yes
-        complete_effect = {
-            # 进行中：丈量土地、分配地契（占位）
-        }
-        remove_effect = {
-            add_political_power = -10
-            # 分地 → 农民拥护 SPD（支持度+），但护田让征粮/税变难
-            add_to_variable = { GER_SPD_support = 5 }
-            set_country_flag = GER_agri_tone_land_distributed
-            clr_country_flag = GER_agri_tone_cooperative
-            # TODO: 分地宣传事件
-        }
-        ai_will_do = { factor = 1 }
-    }
-
-    # =====================================================
-    # 5) 通用基调：原地改组为合作社  GER_cooperative_reform
-    #    所有地区通用 · 二选一（与分地互斥）
-    #    效果：-SPD 支持度，但 征粮/粮食税 更顺利、收上来的粮食更多
-    #    设置 flag：GER_agri_tone_cooperative
-    # =====================================================
-    GER_cooperative_reform = {
-        icon = generic_political_actions
-        allowed = { tag = GER }
-        available = {
-            has_political_power > 25
-            NOT = { has_country_flag = GER_agri_tone_land_distributed }
-        }
-        visible = {
-            NOT = { has_country_flag = GER_agri_tone_cooperative }
-        }
-        cost = 25
-        days_remove = 15
-        fire_only_once = yes
-        complete_effect = {
-            # 进行中：清产核资、组织合作社（占位）
-        }
-        remove_effect = {
-            add_political_power = -10
-            # 合作社 → 部分农民观望（支持度小幅下滑），但组织化征收更顺、粮食更足
-            # 注：SPD 的农民基本盘不多，支持度损失不宜过大
-            add_to_variable = { GER_SPD_support = -3 }
-            add_to_variable = { GER_food_surplus = 5 }
-            set_country_flag = GER_agri_tone_cooperative
-            clr_country_flag = GER_agri_tone_land_distributed
-            # TODO: 合作社动员事件
-        }
-        ai_will_do = { factor = 1 }
-    }
-
-    # =====================================================
-    # 入口：地区粮食工作  GER_open_regional_food_work
-    #    点决议 → 触发第一层事件 GER_SPD.1（选地区）
-    #    再由第二层事件选具体 mission
-    # =====================================================
-    GER_open_regional_food_work = {
-        icon = generic_political_actions
-        allowed = { tag = GER }
-        available = {
-            has_political_power > 10
-        }
-        visible = {
-            tag = GER
-        }
-        cost = 10
-        days_remove = 5
-        fire_only_once = no
-        days_re_enable = 7
-        complete_effect = {
-            # 进行中：组织地区粮食工作（占位）
-        }
-        remove_effect = {
-            add_political_power = -5
-            country_event = { id = GER_SPD.1 }
-        }
-        ai_will_do = { factor = 1 }
-    }
-
-    # =====================================================
-    # 征粮（普鲁士）  GER_grain_requisition_mission_prussia
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_prussia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_prussia > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_prussia = 0 }
-            set_temp_variable = { aor_spd_roll_3 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_prussia > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_3 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_prussia > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_3 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_3 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_3 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_3
-
-                    set_variable = { GER_req_success_flag_prussia = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_prussia = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_prussia = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_prussia = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_prussia
-        }
-    }
-
-    # =====================================================
-    # 粮食税（普鲁士）  GER_grain_tax_mission_prussia
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_prussia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_prussia > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_prussia = 0 }
-            set_temp_variable = { aor_spd_roll_4 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_prussia > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_4 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_prussia > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_4 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_4 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_4 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_4
-
-                    set_variable = { GER_tax_success_flag_prussia = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_prussia = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_prussia = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_prussia
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（普鲁士）  GER_urban_rural_exchange_mission_prussia
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_prussia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_prussia > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_prussia = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_prussia = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_prussia = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_prussia
-        }
-    }
-
-    # =====================================================
-    # 征粮（汉诺威）  GER_grain_requisition_mission_hannover
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_hannover = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_hannover > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_hannover = 0 }
-            set_temp_variable = { aor_spd_roll_5 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_hannover > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_5 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_hannover > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_5 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_5 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_5 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_5
-
-                    set_variable = { GER_req_success_flag_hannover = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_hannover = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_hannover = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_hannover = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_hannover
-        }
-    }
-
-    # =====================================================
-    # 粮食税（汉诺威）  GER_grain_tax_mission_hannover
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_hannover = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_hannover > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_hannover = 0 }
-            set_temp_variable = { aor_spd_roll_6 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_hannover > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_6 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_hannover > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_6 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_6 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_6 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_6
-
-                    set_variable = { GER_tax_success_flag_hannover = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_hannover = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_hannover = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_hannover
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（汉诺威）  GER_urban_rural_exchange_mission_hannover
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_hannover = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_hannover > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_hannover = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_hannover = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_hannover = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_hannover
-        }
-    }
-
-    # =====================================================
-    # 征粮（巴伐利亚）  GER_grain_requisition_mission_bavaria
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_bavaria = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_bavaria > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_bavaria = 0 }
-            set_temp_variable = { aor_spd_roll_7 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_bavaria > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_7 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_bavaria > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_7 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_7 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_7 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_7
-
-                    set_variable = { GER_req_success_flag_bavaria = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_bavaria = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_bavaria = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_bavaria = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_bavaria
-        }
-    }
-
-    # =====================================================
-    # 粮食税（巴伐利亚）  GER_grain_tax_mission_bavaria
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_bavaria = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_bavaria > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_bavaria = 0 }
-            set_temp_variable = { aor_spd_roll_8 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_bavaria > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_8 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_bavaria > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_8 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_8 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_8 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_8
-
-                    set_variable = { GER_tax_success_flag_bavaria = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_bavaria = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_bavaria = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_bavaria
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（巴伐利亚）  GER_urban_rural_exchange_mission_bavaria
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_bavaria = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_bavaria > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_bavaria = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_bavaria = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_bavaria = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_bavaria
-        }
-    }
-
-    # =====================================================
-    # 征粮（萨克森）  GER_grain_requisition_mission_saxony
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_saxony = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_saxony > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_saxony = 0 }
-            set_temp_variable = { aor_spd_roll_9 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_saxony > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_9 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_saxony > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_9 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_9 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_9 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_9
-
-                    set_variable = { GER_req_success_flag_saxony = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_saxony = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_saxony = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_saxony = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_saxony
-        }
-    }
-
-    # =====================================================
-    # 粮食税（萨克森）  GER_grain_tax_mission_saxony
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_saxony = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_saxony > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_saxony = 0 }
-            set_temp_variable = { aor_spd_roll_10 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_saxony > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_10 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_saxony > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_10 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_10 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_10 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_10
-
-                    set_variable = { GER_tax_success_flag_saxony = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_saxony = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_saxony = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_saxony
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（萨克森）  GER_urban_rural_exchange_mission_saxony
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_saxony = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_saxony > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_saxony = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_saxony = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_saxony = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_saxony
-        }
-    }
-
-    # =====================================================
-    # 征粮（符腾堡）  GER_grain_requisition_mission_wuerttemberg
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_wuerttemberg = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_wuerttemberg > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_wuerttemberg = 0 }
-            set_temp_variable = { aor_spd_roll_11 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_wuerttemberg > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_11 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_wuerttemberg > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_11 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_11 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_11 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_11
-
-                    set_variable = { GER_req_success_flag_wuerttemberg = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_wuerttemberg = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_wuerttemberg = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_wuerttemberg = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_wuerttemberg
-        }
-    }
-
-    # =====================================================
-    # 粮食税（符腾堡）  GER_grain_tax_mission_wuerttemberg
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_wuerttemberg = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_wuerttemberg > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_wuerttemberg = 0 }
-            set_temp_variable = { aor_spd_roll_12 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_wuerttemberg > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_12 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_wuerttemberg > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_12 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_12 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_12 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_12
-
-                    set_variable = { GER_tax_success_flag_wuerttemberg = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_wuerttemberg = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_wuerttemberg = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_wuerttemberg
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（符腾堡）  GER_urban_rural_exchange_mission_wuerttemberg
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_wuerttemberg = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_wuerttemberg > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_wuerttemberg = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_wuerttemberg = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_wuerttemberg = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_wuerttemberg
-        }
-    }
-
-    # =====================================================
-    # 征粮（西里西亚）  GER_grain_requisition_mission_silesia
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_silesia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_silesia > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_silesia = 0 }
-            set_temp_variable = { aor_spd_roll_13 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_silesia > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_13 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_silesia > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_13 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_13 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_13 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_13
-
-                    set_variable = { GER_req_success_flag_silesia = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_silesia = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_silesia = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_silesia = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_silesia
-        }
-    }
-
-    # =====================================================
-    # 粮食税（西里西亚）  GER_grain_tax_mission_silesia
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_silesia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_silesia > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_silesia = 0 }
-            set_temp_variable = { aor_spd_roll_14 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_silesia > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_14 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_silesia > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_14 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_14 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_14 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_14
-
-                    set_variable = { GER_tax_success_flag_silesia = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_silesia = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_silesia = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_silesia
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（西里西亚）  GER_urban_rural_exchange_mission_silesia
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_silesia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_silesia > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_silesia = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_silesia = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_silesia = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_silesia
-        }
-    }
-
-    # =====================================================
-    # 征粮（波美拉尼亚）  GER_grain_requisition_mission_pomerania
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_pomerania = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_pomerania > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_pomerania = 0 }
-            set_temp_variable = { aor_spd_roll_15 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_pomerania > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_15 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_pomerania > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_15 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_15 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_15 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_15
-
-                    set_variable = { GER_req_success_flag_pomerania = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_pomerania = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_pomerania = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_pomerania = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_pomerania
-        }
-    }
-
-    # =====================================================
-    # 粮食税（波美拉尼亚）  GER_grain_tax_mission_pomerania
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_pomerania = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_pomerania > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_pomerania = 0 }
-            set_temp_variable = { aor_spd_roll_16 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_pomerania > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_16 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_pomerania > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_16 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_16 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_16 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_16
-
-                    set_variable = { GER_tax_success_flag_pomerania = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_pomerania = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_pomerania = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_pomerania
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（波美拉尼亚）  GER_urban_rural_exchange_mission_pomerania
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_pomerania = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_pomerania > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_pomerania = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_pomerania = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_pomerania = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_pomerania
-        }
-    }
-
-    # =====================================================
-    # 征粮（石勒苏益格-荷尔施泰因）  GER_grain_requisition_mission_schleswig_holstein
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_schleswig_holstein = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_schleswig_holstein > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_schleswig_holstein = 0 }
-            set_temp_variable = { aor_spd_roll_17 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_schleswig_holstein > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_17 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_schleswig_holstein > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_17 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_17 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_17 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_17
-
-                    set_variable = { GER_req_success_flag_schleswig_holstein = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_schleswig_holstein = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_schleswig_holstein = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_schleswig_holstein = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_schleswig_holstein
-        }
-    }
-
-    # =====================================================
-    # 粮食税（石勒苏益格-荷尔施泰因）  GER_grain_tax_mission_schleswig_holstein
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_schleswig_holstein = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_schleswig_holstein > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_schleswig_holstein = 0 }
-            set_temp_variable = { aor_spd_roll_18 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_schleswig_holstein > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_18 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_schleswig_holstein > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_18 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_18 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_18 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_18
-
-                    set_variable = { GER_tax_success_flag_schleswig_holstein = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_schleswig_holstein = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_schleswig_holstein = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_schleswig_holstein
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（石勒苏益格-荷尔施泰因）  GER_urban_rural_exchange_mission_schleswig_holstein
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_schleswig_holstein = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_schleswig_holstein > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_schleswig_holstein = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_schleswig_holstein = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_schleswig_holstein = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_schleswig_holstein
-        }
-    }
-
-    # =====================================================
-    # 征粮（梅克伦堡）  GER_grain_requisition_mission_mecklenburg
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_mecklenburg = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_mecklenburg > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_mecklenburg = 0 }
-            set_temp_variable = { aor_spd_roll_19 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_mecklenburg > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_19 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_mecklenburg > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_19 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_19 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_19 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_19
-
-                    set_variable = { GER_req_success_flag_mecklenburg = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_mecklenburg = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_mecklenburg = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_mecklenburg = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_mecklenburg
-        }
-    }
-
-    # =====================================================
-    # 粮食税（梅克伦堡）  GER_grain_tax_mission_mecklenburg
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_mecklenburg = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_mecklenburg > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_mecklenburg = 0 }
-            set_temp_variable = { aor_spd_roll_20 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_mecklenburg > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_20 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_mecklenburg > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_20 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_20 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_20 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_20
-
-                    set_variable = { GER_tax_success_flag_mecklenburg = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_mecklenburg = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_mecklenburg = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_mecklenburg
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（梅克伦堡）  GER_urban_rural_exchange_mission_mecklenburg
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_mecklenburg = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_mecklenburg > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_mecklenburg = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_mecklenburg = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_mecklenburg = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_mecklenburg
-        }
-    }
-
-    # =====================================================
-    # 征粮（法兰克福）  GER_grain_requisition_mission_frankfurt
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_frankfurt = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_frankfurt > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_frankfurt = 0 }
-            set_temp_variable = { aor_spd_roll_21 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_frankfurt > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_21 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_frankfurt > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_21 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_21 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_21 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_21
-
-                    set_variable = { GER_req_success_flag_frankfurt = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_frankfurt = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_frankfurt = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_frankfurt = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_frankfurt
-        }
-    }
-
-    # =====================================================
-    # 粮食税（法兰克福）  GER_grain_tax_mission_frankfurt
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_frankfurt = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_frankfurt > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_frankfurt = 0 }
-            set_temp_variable = { aor_spd_roll_22 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_frankfurt > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_22 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_frankfurt > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_22 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_22 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_22 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_22
-
-                    set_variable = { GER_tax_success_flag_frankfurt = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_frankfurt = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_frankfurt = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_frankfurt
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（法兰克福）  GER_urban_rural_exchange_mission_frankfurt
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_frankfurt = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_frankfurt > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_frankfurt = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_frankfurt = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_frankfurt = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_frankfurt
-        }
-    }
-
-    # =====================================================
-    # 征粮（威斯特伐利亚）  GER_grain_requisition_mission_westphalia
-    #    适用：敌方核心区 / 摇摆区
-    #    效果：增加该地反感度；反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_requisition_mission_westphalia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        # 反感度爆表立即取消，防止暴动前硬征
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_westphalia > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 60%，该地农民反感度越高成功率越低
-            set_variable = { GER_req_success_flag_westphalia = 0 }
-            set_temp_variable = { aor_spd_roll_23 = 60 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_westphalia > 50 }
-                 } multiply_temp_variable = { aor_spd_roll_23 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_westphalia > 75 }
-                 } multiply_temp_variable = { aor_spd_roll_23 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_23 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_23 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_23
-
-                    set_variable = { GER_req_success_flag_westphalia = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_req_success_flag_westphalia = 1 }
-                }
-                # 成功：粮到手，农民更反感，农业发展受损
-                add_to_variable = { GER_food_surplus = 10 }
-                add_to_variable = { GER_peasant_resentment_westphalia = 5 }
-                add_to_variable = { GER_agri_development = -2 }
-                # 合作社组织化 → 收上来的粮更多
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 5 }
-                }
-                # 分地 → 农民留粮自用，征到的更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -3 }
-                }
-            }
-            else = {
-                # 失败：没征上来，农民照样记恨，地也踩坏了
-                add_to_variable = { GER_peasant_resentment_westphalia = 3 }
-                add_to_variable = { GER_agri_development = -1 }
-            }
-            # 轮转：结算完重新挂起，等待再次激活
-            activate_mission = GER_grain_requisition_mission_westphalia
-        }
-    }
-
-    # =====================================================
-    # 粮食税（威斯特伐利亚）  GER_grain_tax_mission_westphalia
-    #    适用：控制区 / SPD核心区（制度化征收，不主动加反感）
-    #    效果：反感度影响成功概率；降低农业发展度
-    # =====================================================
-    GER_grain_tax_mission_westphalia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            check_variable = { GER_peasant_resentment_westphalia > 95 }
-        }
-        is_good = no
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 成功率：基础 70%，该地农民反感度越高成功率越低
-            set_variable = { GER_tax_success_flag_westphalia = 0 }
-            set_temp_variable = { aor_spd_roll_24 = 70 }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_westphalia > 60 }
-                 } multiply_temp_variable = { aor_spd_roll_24 = 0.6 } }
-if = { limit = { 
-                    
-                    check_variable = { GER_peasant_resentment_westphalia > 80 }
-                 } multiply_temp_variable = { aor_spd_roll_24 = 0.5 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_cooperative
-                 } multiply_temp_variable = { aor_spd_roll_24 = 1.2 } }
-if = { limit = { 
-                    
-                    has_country_flag = GER_agri_tone_land_distributed
-                 } multiply_temp_variable = { aor_spd_roll_24 = 0.8 } }
-random = { chance = temp_var:aor_spd_roll_24
-
-                    set_variable = { GER_tax_success_flag_westphalia = 1 }
-                
-}
-            if = {
-                limit = {
-                    check_variable = { GER_tax_success_flag_westphalia = 1 }
-                }
-                # 成功：稳定入账，农业略受损
-                add_to_variable = { GER_food_surplus = 8 }
-                add_to_variable = { GER_agri_development = -1 }
-                # 合作社 → 粮税更足
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_cooperative }
-                    add_to_variable = { GER_food_surplus = 4 }
-                }
-                # 分地 → 粮税更少
-                if = {
-                    limit = { has_country_flag = GER_agri_tone_land_distributed }
-                    add_to_variable = { GER_food_surplus = -2 }
-                }
-            }
-            else = {
-                # 失败：抗税/逃税，反感度上升
-                add_to_variable = { GER_peasant_resentment_westphalia = 2 }
-            }
-            activate_mission = GER_grain_tax_mission_westphalia
-        }
-    }
-
-    # =====================================================
-    # 城乡交换（威斯特伐利亚）  GER_urban_rural_exchange_mission_westphalia
-    #    适用：各类型地区通用（更准确的提法：城乡商品交换）
-    #    效果：加粮食余量；给农业发展度；减少少量反感度
-    # =====================================================
-    GER_urban_rural_exchange_mission_westphalia = {
-        allowed = {
-            tag = GER
-        }
-        available = {
-            always = no
-        }
-        activation = {
-            always = no
-        }
-        cancel_trigger = {
-            # 农业太惨 / 反感度爆表时暂停交换
-            OR = {
-                check_variable = { GER_peasant_resentment_westphalia > 95 }
-                check_variable = { GER_agri_development < 10 }
-            }
-        }
-        is_good = yes
-        days_mission_timeout = 30
-        selectable_mission = no
-        timeout_effect = {
-            # 基调修正：合作社 → 组织化收购，交换量更足；分地 → 农户自留多，交换量略减
-            if = {
-                limit = {
-                    has_country_flag = GER_agri_tone_cooperative
-                }
-                add_to_variable = { GER_food_surplus = 9 }
-                add_to_variable = { GER_agri_development = 3 }
-                add_to_variable = { GER_peasant_resentment_westphalia = -3 }
-            }
-            else = {
-                if = {
-                    limit = {
-                        has_country_flag = GER_agri_tone_land_distributed
-                    }
-                    add_to_variable = { GER_food_surplus = 4 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_westphalia = -2 }
-                }
-                else = {
-                    add_to_variable = { GER_food_surplus = 6 }
-                    add_to_variable = { GER_agri_development = 3 }
-                    add_to_variable = { GER_peasant_resentment_westphalia = -2 }
-                }
-            }
-            # 经济恢复国策解锁后：工业品充裕，交换量翻倍
-            if = {
-                limit = {
-                    always = no # unavailable AOR object: has_completed_focus GER_economy_recovery
-
-                }
-                add_to_variable = { GER_food_surplus = 6 }
-            }
-            activate_mission = GER_urban_rural_exchange_mission_westphalia
-        }
-    }
-    # =====================================================
-    # 国防法危机（1920.9.25 / 11.1 解锁；结果见 events/AOR_GER_events.txt 的 AOR_GER_defense_law）
-    # =====================================================
+	GER_open_regional_food_work = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		available = { has_country_flag = GER_agri_started }
+		visible = { has_country_flag = GER_agri_started }
+		cost = 15
+		days_re_enable = 7
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = GER_open_regional_food_work_tt
+			hidden_effect = { country_event = { id = GER_SPD.1 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	GER_land_distribution = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		visible = {
+			has_country_flag = GER_agri_started
+			NOT = { has_country_flag = GER_agri_tone_cooperative }
+			NOT = { has_country_flag = GER_agri_tone_land_distributed }
+		}
+		available = { NOT = { has_decision = GER_cooperative_reform } }
+		cost = 35
+		days_remove = 15
+		fire_only_once = yes
+		remove_effect = {
+			custom_effect_tooltip = GER_land_distribution_tt
+			hidden_effect = {
+				set_country_flag = GER_agri_tone_land_distributed
+				set_temp_variable = { GER_region_delta = 5 }
+				GER_agri_tone_support = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	GER_cooperative_reform = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		visible = {
+			has_country_flag = GER_agri_started
+			NOT = { has_country_flag = GER_agri_tone_cooperative }
+			NOT = { has_country_flag = GER_agri_tone_land_distributed }
+		}
+		available = { NOT = { has_decision = GER_land_distribution } }
+		cost = 35
+		days_remove = 15
+		fire_only_once = yes
+		remove_effect = {
+			custom_effect_tooltip = GER_cooperative_reform_tt
+			hidden_effect = {
+				set_country_flag = GER_agri_tone_cooperative
+				add_to_variable = { GER_food_surplus = 5 }
+				set_temp_variable = { GER_region_delta = -3 }
+				GER_agri_tone_support = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	GER_agri_work_R01 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^1 = 1 } } custom_effect_tooltip = GER_agri_chance_R01_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^1 = 2 } } custom_effect_tooltip = GER_agri_chance_R01_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 1 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R02 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^2 = 1 } } custom_effect_tooltip = GER_agri_chance_R02_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^2 = 2 } } custom_effect_tooltip = GER_agri_chance_R02_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 2 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R03 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^3 = 1 } } custom_effect_tooltip = GER_agri_chance_R03_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^3 = 2 } } custom_effect_tooltip = GER_agri_chance_R03_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 3 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R04 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^4 = 1 } } custom_effect_tooltip = GER_agri_chance_R04_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^4 = 2 } } custom_effect_tooltip = GER_agri_chance_R04_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 4 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R05 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^5 = 1 } } custom_effect_tooltip = GER_agri_chance_R05_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^5 = 2 } } custom_effect_tooltip = GER_agri_chance_R05_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 5 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R06 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^6 = 1 } } custom_effect_tooltip = GER_agri_chance_R06_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^6 = 2 } } custom_effect_tooltip = GER_agri_chance_R06_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 6 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R07 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^7 = 1 } } custom_effect_tooltip = GER_agri_chance_R07_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^7 = 2 } } custom_effect_tooltip = GER_agri_chance_R07_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 7 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R08 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^8 = 1 } } custom_effect_tooltip = GER_agri_chance_R08_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^8 = 2 } } custom_effect_tooltip = GER_agri_chance_R08_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 8 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R09 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^9 = 1 } } custom_effect_tooltip = GER_agri_chance_R09_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^9 = 2 } } custom_effect_tooltip = GER_agri_chance_R09_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 9 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R10 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^10 = 1 } } custom_effect_tooltip = GER_agri_chance_R10_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^10 = 2 } } custom_effect_tooltip = GER_agri_chance_R10_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 10 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R11 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^11 = 1 } } custom_effect_tooltip = GER_agri_chance_R11_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^11 = 2 } } custom_effect_tooltip = GER_agri_chance_R11_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 11 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R12 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^12 = 1 } } custom_effect_tooltip = GER_agri_chance_R12_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^12 = 2 } } custom_effect_tooltip = GER_agri_chance_R12_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 12 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R13 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^13 = 1 } } custom_effect_tooltip = GER_agri_chance_R13_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^13 = 2 } } custom_effect_tooltip = GER_agri_chance_R13_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 13 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R14 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^14 = 1 } } custom_effect_tooltip = GER_agri_chance_R14_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^14 = 2 } } custom_effect_tooltip = GER_agri_chance_R14_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 14 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R15 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^15 = 1 } } custom_effect_tooltip = GER_agri_chance_R15_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^15 = 2 } } custom_effect_tooltip = GER_agri_chance_R15_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 15 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
+
+	GER_agri_work_R16 = {
+		icon = generic_political_actions
+		allowed = { tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = { has_country_flag = AOR_GER_civil_war_started }
+		days_mission_timeout = 30
+		selectable_mission = no
+		is_good = yes
+		fire_only_once = no
+		timeout_effect = {
+			if = { limit = { check_variable = { GER_agri_job^16 = 1 } } custom_effect_tooltip = GER_agri_chance_R16_tt custom_effect_tooltip = GER_agri_job_1_tt }
+			else_if = { limit = { check_variable = { GER_agri_job^16 = 2 } } custom_effect_tooltip = GER_agri_chance_R16_tt custom_effect_tooltip = GER_agri_job_2_tt }
+			else = { custom_effect_tooltip = GER_agri_job_3_tt }
+			hidden_effect = {
+				set_temp_variable = { GER_agri_r = 16 }
+				GER_agri_resolve = yes
+			}
+		}
+	}
 }

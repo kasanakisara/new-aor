@@ -1,0 +1,276 @@
+# 地区粮食工作：征粮 / 粮食税 / 城乡交换（策划：德国决议组设计）
+#   GER_food_surplus        粮食余量（0 以上）
+#   GER_agri_development    农业发展度 0-100，50 为中性，换算成 GER_agri_development_modifier
+#   GER_agri_resent^n       第 n 个地区的农民反感度 0-100（n = 地区博弈的区块序号 1-16）
+#   GER_agri_job^n          该地区正在进行的工作：0 无，1 征粮，2 粮食税，3 城乡交换
+#   GER_agri_chance^n       征粮 / 粮食税成功率（%）
+#   GER_agri_sel            事件里选中的地区
+# 地区类型直接读地区博弈的 GER_region_Rxx_state：左派核心区(3)、左派控制区(8) 收粮食税，其余征粮。
+# 带 GER_agri_r 的效果，先 set_temp_variable = { GER_agri_r = n } 再调用。
+
+GER_agri_start = {
+	if = {
+		limit = { NOT = { has_country_flag = GER_agri_started } }
+		set_country_flag = GER_agri_started
+		set_variable = { GER_food_surplus = 12 }
+		set_variable = { GER_agri_development = 50 }
+		clear_array = GER_agri_resent
+		clear_array = GER_agri_job
+		clear_array = GER_agri_chance
+		resize_array = { array = GER_agri_resent value = 30 size = 17 }
+		resize_array = { array = GER_agri_job value = 0 size = 17 }
+		resize_array = { array = GER_agri_chance value = 0 size = 17 }
+		# 起始反感度：左派核心区低，右派核心区高
+		if = { limit = { check_variable = { GER_region_R01_state = 3 } } set_variable = { GER_agri_resent^1 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R01_state = 4 } } set_variable = { GER_agri_resent^1 = 45 } }
+		if = { limit = { check_variable = { GER_region_R02_state = 3 } } set_variable = { GER_agri_resent^2 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R02_state = 4 } } set_variable = { GER_agri_resent^2 = 45 } }
+		if = { limit = { check_variable = { GER_region_R03_state = 3 } } set_variable = { GER_agri_resent^3 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R03_state = 4 } } set_variable = { GER_agri_resent^3 = 45 } }
+		if = { limit = { check_variable = { GER_region_R04_state = 3 } } set_variable = { GER_agri_resent^4 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R04_state = 4 } } set_variable = { GER_agri_resent^4 = 45 } }
+		if = { limit = { check_variable = { GER_region_R05_state = 3 } } set_variable = { GER_agri_resent^5 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R05_state = 4 } } set_variable = { GER_agri_resent^5 = 45 } }
+		if = { limit = { check_variable = { GER_region_R06_state = 3 } } set_variable = { GER_agri_resent^6 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R06_state = 4 } } set_variable = { GER_agri_resent^6 = 45 } }
+		if = { limit = { check_variable = { GER_region_R07_state = 3 } } set_variable = { GER_agri_resent^7 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R07_state = 4 } } set_variable = { GER_agri_resent^7 = 45 } }
+		if = { limit = { check_variable = { GER_region_R08_state = 3 } } set_variable = { GER_agri_resent^8 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R08_state = 4 } } set_variable = { GER_agri_resent^8 = 45 } }
+		if = { limit = { check_variable = { GER_region_R09_state = 3 } } set_variable = { GER_agri_resent^9 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R09_state = 4 } } set_variable = { GER_agri_resent^9 = 45 } }
+		if = { limit = { check_variable = { GER_region_R10_state = 3 } } set_variable = { GER_agri_resent^10 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R10_state = 4 } } set_variable = { GER_agri_resent^10 = 45 } }
+		if = { limit = { check_variable = { GER_region_R11_state = 3 } } set_variable = { GER_agri_resent^11 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R11_state = 4 } } set_variable = { GER_agri_resent^11 = 45 } }
+		if = { limit = { check_variable = { GER_region_R12_state = 3 } } set_variable = { GER_agri_resent^12 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R12_state = 4 } } set_variable = { GER_agri_resent^12 = 45 } }
+		if = { limit = { check_variable = { GER_region_R13_state = 3 } } set_variable = { GER_agri_resent^13 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R13_state = 4 } } set_variable = { GER_agri_resent^13 = 45 } }
+		if = { limit = { check_variable = { GER_region_R14_state = 3 } } set_variable = { GER_agri_resent^14 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R14_state = 4 } } set_variable = { GER_agri_resent^14 = 45 } }
+		if = { limit = { check_variable = { GER_region_R15_state = 3 } } set_variable = { GER_agri_resent^15 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R15_state = 4 } } set_variable = { GER_agri_resent^15 = 45 } }
+		if = { limit = { check_variable = { GER_region_R16_state = 3 } } set_variable = { GER_agri_resent^16 = 15 } }
+		else_if = { limit = { check_variable = { GER_region_R16_state = 4 } } set_variable = { GER_agri_resent^16 = 45 } }
+		GER_agri_update_modifier = yes
+		add_dynamic_modifier = { modifier = GER_agri_development_modifier }
+		GER_agri_refresh = yes
+	}
+}
+
+GER_agri_update_modifier = {
+	clamp_variable = { var = GER_agri_development min = 0 max = 100 }
+	clamp_variable = { var = GER_food_surplus min = 0 max = 999 }
+	set_variable = { GER_agri_dev_stability = GER_agri_development }
+	subtract_from_variable = { GER_agri_dev_stability = 50 }
+	multiply_variable = { GER_agri_dev_stability = 0.001 }
+	set_variable = { GER_agri_dev_consumer = GER_agri_dev_stability }
+	multiply_variable = { GER_agri_dev_consumer = -1 }
+	set_variable = { GER_agri_dev_population = GER_agri_dev_stability }
+	multiply_variable = { GER_agri_dev_population = 2 }
+	force_update_dynamic_modifier = yes
+}
+
+# 读地区类型：GER_agri_left = 1 表示收粮食税的地区
+GER_agri_load_region = {
+	set_temp_variable = { GER_agri_state = 2 }
+	if = { limit = { check_variable = { GER_agri_r = 1 } } set_temp_variable = { GER_agri_state = GER_region_R01_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 2 } } set_temp_variable = { GER_agri_state = GER_region_R02_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 3 } } set_temp_variable = { GER_agri_state = GER_region_R03_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 4 } } set_temp_variable = { GER_agri_state = GER_region_R04_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 5 } } set_temp_variable = { GER_agri_state = GER_region_R05_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 6 } } set_temp_variable = { GER_agri_state = GER_region_R06_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 7 } } set_temp_variable = { GER_agri_state = GER_region_R07_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 8 } } set_temp_variable = { GER_agri_state = GER_region_R08_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 9 } } set_temp_variable = { GER_agri_state = GER_region_R09_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 10 } } set_temp_variable = { GER_agri_state = GER_region_R10_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 11 } } set_temp_variable = { GER_agri_state = GER_region_R11_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 12 } } set_temp_variable = { GER_agri_state = GER_region_R12_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 13 } } set_temp_variable = { GER_agri_state = GER_region_R13_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 14 } } set_temp_variable = { GER_agri_state = GER_region_R14_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 15 } } set_temp_variable = { GER_agri_state = GER_region_R15_state } }
+	else_if = { limit = { check_variable = { GER_agri_r = 16 } } set_temp_variable = { GER_agri_state = GER_region_R16_state } }
+	set_temp_variable = { GER_agri_left = 0 }
+	if = { limit = { OR = { check_variable = { GER_agri_state = 3 } check_variable = { GER_agri_state = 8 } } } set_temp_variable = { GER_agri_left = 1 } }
+}
+
+# 成功率。征粮：基础 60%，反感度 >50 时 ×0.6，>75 时再 ×0.5；粮食税：基础 70%，门槛 60 / 80；合作社 ×1.2，分地 ×0.8
+GER_agri_calc_chance = {
+	GER_agri_load_region = yes
+	set_temp_variable = { GER_agri_tax = GER_agri_left }
+	if = { limit = { check_variable = { GER_agri_job^GER_agri_r = 1 } } set_temp_variable = { GER_agri_tax = 0 } }
+	else_if = { limit = { check_variable = { GER_agri_job^GER_agri_r = 2 } } set_temp_variable = { GER_agri_tax = 1 } }
+	set_temp_variable = { GER_agri_c = 60 }
+	set_temp_variable = { GER_agri_lim1 = 50 }
+	set_temp_variable = { GER_agri_lim2 = 75 }
+	if = {
+		limit = { check_variable = { GER_agri_tax = 1 } }
+		set_temp_variable = { GER_agri_c = 70 }
+		set_temp_variable = { GER_agri_lim1 = 60 }
+		set_temp_variable = { GER_agri_lim2 = 80 }
+	}
+	set_temp_variable = { GER_agri_res = GER_agri_resent^GER_agri_r }
+	if = { limit = { check_variable = { GER_agri_res > GER_agri_lim1 } } multiply_temp_variable = { GER_agri_c = 0.6 } }
+	if = { limit = { check_variable = { GER_agri_res > GER_agri_lim2 } } multiply_temp_variable = { GER_agri_c = 0.5 } }
+	if = { limit = { has_country_flag = GER_agri_tone_cooperative } multiply_temp_variable = { GER_agri_c = 1.2 } }
+	else_if = { limit = { has_country_flag = GER_agri_tone_land_distributed } multiply_temp_variable = { GER_agri_c = 0.8 } }
+	set_variable = { GER_agri_chance^GER_agri_r = GER_agri_c }
+}
+
+GER_agri_refresh = {
+	set_temp_variable = { GER_agri_r = 1 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 2 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 3 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 4 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 5 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 6 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 7 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 8 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 9 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 10 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 11 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 12 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 13 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 14 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 15 }
+	GER_agri_calc_chance = yes
+	set_temp_variable = { GER_agri_r = 16 }
+	GER_agri_calc_chance = yes
+}
+
+# 事件选定地区后，把该地区的数字拷出来给事件和提示用
+GER_agri_load_selected = {
+	set_temp_variable = { GER_agri_r = GER_agri_sel }
+	GER_agri_calc_chance = yes
+	set_variable = { GER_agri_sel_left = GER_agri_left }
+	set_variable = { GER_agri_sel_resent = GER_agri_resent^GER_agri_r }
+	set_variable = { GER_agri_sel_chance = GER_agri_chance^GER_agri_r }
+}
+
+# 在选中地区开始工作：先 set_temp_variable = { GER_agri_new_job = 1/2/3 }
+GER_agri_begin_selected = {
+	set_temp_variable = { GER_agri_r = GER_agri_sel }
+	set_variable = { GER_agri_job^GER_agri_r = GER_agri_new_job }
+	if = { limit = { check_variable = { GER_agri_new_job = 3 } } add_to_variable = { GER_food_surplus = -6 } }
+	if = { limit = { check_variable = { GER_agri_r = 1 } } activate_mission = GER_agri_work_R01 }
+	else_if = { limit = { check_variable = { GER_agri_r = 2 } } activate_mission = GER_agri_work_R02 }
+	else_if = { limit = { check_variable = { GER_agri_r = 3 } } activate_mission = GER_agri_work_R03 }
+	else_if = { limit = { check_variable = { GER_agri_r = 4 } } activate_mission = GER_agri_work_R04 }
+	else_if = { limit = { check_variable = { GER_agri_r = 5 } } activate_mission = GER_agri_work_R05 }
+	else_if = { limit = { check_variable = { GER_agri_r = 6 } } activate_mission = GER_agri_work_R06 }
+	else_if = { limit = { check_variable = { GER_agri_r = 7 } } activate_mission = GER_agri_work_R07 }
+	else_if = { limit = { check_variable = { GER_agri_r = 8 } } activate_mission = GER_agri_work_R08 }
+	else_if = { limit = { check_variable = { GER_agri_r = 9 } } activate_mission = GER_agri_work_R09 }
+	else_if = { limit = { check_variable = { GER_agri_r = 10 } } activate_mission = GER_agri_work_R10 }
+	else_if = { limit = { check_variable = { GER_agri_r = 11 } } activate_mission = GER_agri_work_R11 }
+	else_if = { limit = { check_variable = { GER_agri_r = 12 } } activate_mission = GER_agri_work_R12 }
+	else_if = { limit = { check_variable = { GER_agri_r = 13 } } activate_mission = GER_agri_work_R13 }
+	else_if = { limit = { check_variable = { GER_agri_r = 14 } } activate_mission = GER_agri_work_R14 }
+	else_if = { limit = { check_variable = { GER_agri_r = 15 } } activate_mission = GER_agri_work_R15 }
+	else_if = { limit = { check_variable = { GER_agri_r = 16 } } activate_mission = GER_agri_work_R16 }
+	GER_agri_update_modifier = yes
+	GER_agri_refresh = yes
+}
+
+# 任务到期结算
+GER_agri_resolve = {
+	GER_agri_calc_chance = yes
+	set_variable = { GER_agri_last_region = GER_agri_r }
+	set_variable = { GER_agri_last_job = GER_agri_job^GER_agri_r }
+	set_variable = { GER_agri_last_result = 1 }
+	if = {
+		limit = { check_variable = { GER_agri_last_job < 3 } }
+		set_temp_variable_to_random = { var = GER_agri_roll min = 0 max = 100 }
+		if = { limit = { NOT = { check_variable = { GER_agri_roll < GER_agri_c } } } set_variable = { GER_agri_last_result = 2 } }
+	}
+	# 征粮
+	if = {
+		limit = { check_variable = { GER_agri_last_job = 1 } }
+		if = {
+			limit = { check_variable = { GER_agri_last_result = 1 } }
+			add_to_variable = { GER_food_surplus = 10 }
+			if = { limit = { has_country_flag = GER_agri_tone_cooperative } add_to_variable = { GER_food_surplus = 5 } }
+			else_if = { limit = { has_country_flag = GER_agri_tone_land_distributed } add_to_variable = { GER_food_surplus = -3 } }
+			add_to_variable = { GER_agri_resent^GER_agri_r = 5 }
+			add_to_variable = { GER_agri_development = -2 }
+		}
+		else = {
+			add_to_variable = { GER_agri_resent^GER_agri_r = 3 }
+			add_to_variable = { GER_agri_development = -1 }
+		}
+	}
+	# 粮食税
+	else_if = {
+		limit = { check_variable = { GER_agri_last_job = 2 } }
+		if = {
+			limit = { check_variable = { GER_agri_last_result = 1 } }
+			add_to_variable = { GER_food_surplus = 8 }
+			if = { limit = { has_country_flag = GER_agri_tone_cooperative } add_to_variable = { GER_food_surplus = 4 } }
+			else_if = { limit = { has_country_flag = GER_agri_tone_land_distributed } add_to_variable = { GER_food_surplus = -2 } }
+			add_to_variable = { GER_agri_development = -1 }
+		}
+		else = { add_to_variable = { GER_agri_resent^GER_agri_r = 2 } }
+	}
+	# 城乡交换：反感度只在征粮地区下降；「经济重建成效」生效时发展度多加 1
+	else_if = {
+		limit = { check_variable = { GER_agri_last_job = 3 } }
+		add_to_variable = { GER_agri_development = 3 }
+		if = { limit = { has_dynamic_modifier = { modifier = GER_economy_recovery } } add_to_variable = { GER_agri_development = 1 } }
+		if = {
+			limit = { check_variable = { GER_agri_left = 0 } }
+			add_to_variable = { GER_agri_resent^GER_agri_r = -2 }
+			if = { limit = { has_country_flag = GER_agri_tone_cooperative } add_to_variable = { GER_agri_resent^GER_agri_r = -1 } }
+		}
+	}
+	clamp_variable = { var = GER_agri_resent^GER_agri_r min = 0 max = 100 }
+	set_variable = { GER_agri_job^GER_agri_r = 0 }
+	# 反感度影响该地区的支持度（核心区的支持度固定，不动）
+	if = {
+		limit = { NOT = { check_variable = { GER_agri_state = 3 } } NOT = { check_variable = { GER_agri_state = 4 } } }
+		set_temp_variable = { GER_region_target = GER_agri_r }
+		set_temp_variable = { GER_region_delta = 0 }
+		if = { limit = { check_variable = { GER_agri_resent^GER_agri_r > 60 } } set_temp_variable = { GER_region_delta = -2 } }
+		else_if = { limit = { check_variable = { GER_agri_resent^GER_agri_r < 20 } } set_temp_variable = { GER_region_delta = 1 } }
+		GER_region_target_add_support = yes
+	}
+	GER_agri_update_modifier = yes
+	GER_agri_refresh = yes
+	GER_region_game_sync_frames = yes
+}
+
+# 基调：所有已开放地区（核心区除外）的支持度变化，先 set_temp_variable = { GER_region_delta = x }
+GER_agri_tone_support = {
+	if = { limit = { check_variable = { GER_region_R01_open = 1 } NOT = { check_variable = { GER_region_R01_state = 3 } } NOT = { check_variable = { GER_region_R01_state = 4 } } } GER_region_R01_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R02_open = 1 } NOT = { check_variable = { GER_region_R02_state = 3 } } NOT = { check_variable = { GER_region_R02_state = 4 } } } GER_region_R02_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R03_open = 1 } NOT = { check_variable = { GER_region_R03_state = 3 } } NOT = { check_variable = { GER_region_R03_state = 4 } } } GER_region_R03_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R04_open = 1 } NOT = { check_variable = { GER_region_R04_state = 3 } } NOT = { check_variable = { GER_region_R04_state = 4 } } } GER_region_R04_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R05_open = 1 } NOT = { check_variable = { GER_region_R05_state = 3 } } NOT = { check_variable = { GER_region_R05_state = 4 } } } GER_region_R05_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R06_open = 1 } NOT = { check_variable = { GER_region_R06_state = 3 } } NOT = { check_variable = { GER_region_R06_state = 4 } } } GER_region_R06_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R07_open = 1 } NOT = { check_variable = { GER_region_R07_state = 3 } } NOT = { check_variable = { GER_region_R07_state = 4 } } } GER_region_R07_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R08_open = 1 } NOT = { check_variable = { GER_region_R08_state = 3 } } NOT = { check_variable = { GER_region_R08_state = 4 } } } GER_region_R08_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R09_open = 1 } NOT = { check_variable = { GER_region_R09_state = 3 } } NOT = { check_variable = { GER_region_R09_state = 4 } } } GER_region_R09_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R10_open = 1 } NOT = { check_variable = { GER_region_R10_state = 3 } } NOT = { check_variable = { GER_region_R10_state = 4 } } } GER_region_R10_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R11_open = 1 } NOT = { check_variable = { GER_region_R11_state = 3 } } NOT = { check_variable = { GER_region_R11_state = 4 } } } GER_region_R11_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R12_open = 1 } NOT = { check_variable = { GER_region_R12_state = 3 } } NOT = { check_variable = { GER_region_R12_state = 4 } } } GER_region_R12_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R13_open = 1 } NOT = { check_variable = { GER_region_R13_state = 3 } } NOT = { check_variable = { GER_region_R13_state = 4 } } } GER_region_R13_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R14_open = 1 } NOT = { check_variable = { GER_region_R14_state = 3 } } NOT = { check_variable = { GER_region_R14_state = 4 } } } GER_region_R14_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R15_open = 1 } NOT = { check_variable = { GER_region_R15_state = 3 } } NOT = { check_variable = { GER_region_R15_state = 4 } } } GER_region_R15_add_support = yes }
+	if = { limit = { check_variable = { GER_region_R16_open = 1 } NOT = { check_variable = { GER_region_R16_state = 3 } } NOT = { check_variable = { GER_region_R16_state = 4 } } } GER_region_R16_add_support = yes }
+	GER_agri_refresh = yes
+	GER_region_game_sync_frames = yes
+}

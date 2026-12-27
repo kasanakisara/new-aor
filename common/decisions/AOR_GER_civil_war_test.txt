@@ -1,0 +1,39 @@
+# 【测试】一键内战、直接开放地区粮食工作，只在 -debug 下显示，测完删掉
+AOR_GER_civil_war_test_category = {
+	AOR_GER_agri_test_start = {
+		icon = generic_political_actions
+		allowed = { original_tag = GER }
+		visible = { original_tag = GER is_debug = yes NOT = { has_country_flag = GER_agri_started } NOT = { has_country_flag = AOR_GER_civil_war_started } }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = AOR_GER_agri_test_start_tt
+			add_political_power = 500
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = GER_region_map_opened } }
+					GER_region_open_map_keep_values = yes
+					clr_country_flag = GER_region_game_open   # 不弹出地区博弈界面
+				}
+				GER_agri_start = yes
+			}
+		}
+	}
+	AOR_GER_civil_war_test_start = {
+		icon = generic_political_actions
+		allowed = { original_tag = GER }
+		visible = { original_tag = GER is_debug = yes NOT = { has_country_flag = AOR_GER_civil_war_started } }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = AOR_GER_civil_war_test_start_tt
+			hidden_effect = {
+				AOR_GER_cw_test_cede_territory = yes
+				AOR_GER_civil_war_outbreak = yes
+				news_event = { id = AOR_news_global.8 days = 1 }
+			}
+		}
+	}
+}

@@ -1,0 +1,303 @@
+# 地区粮食工作：选地区、选工作（由决议 GER_open_regional_food_work 触发）
+add_namespace = GER_SPD
+
+country_event = {
+	id = GER_SPD.1
+	title = GER_SPD.1.t
+	desc = GER_SPD.1.d
+	picture = GFX_AOR_GER_region_game_1
+	is_triggered_only = yes
+	option = {
+		name = GER_SPD.1.R01
+		trigger = {
+			check_variable = { GER_region_R01_open = 1 }
+			check_variable = { GER_agri_job^1 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R01_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 1 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R02
+		trigger = {
+			check_variable = { GER_region_R02_open = 1 }
+			check_variable = { GER_agri_job^2 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R02_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 2 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R03
+		trigger = {
+			check_variable = { GER_region_R03_open = 1 }
+			check_variable = { GER_agri_job^3 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R03_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 3 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R04
+		trigger = {
+			check_variable = { GER_region_R04_open = 1 }
+			check_variable = { GER_agri_job^4 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R04_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 4 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R05
+		trigger = {
+			check_variable = { GER_region_R05_open = 1 }
+			check_variable = { GER_agri_job^5 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R05_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 5 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R06
+		trigger = {
+			check_variable = { GER_region_R06_open = 1 }
+			check_variable = { GER_agri_job^6 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R06_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 6 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R07
+		trigger = {
+			check_variable = { GER_region_R07_open = 1 }
+			check_variable = { GER_agri_job^7 = 0 }
+			NOT = { has_country_flag = GER_silesia2_phase }
+		}
+		custom_effect_tooltip = GER_agri_region_R07_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 7 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R08
+		trigger = {
+			check_variable = { GER_region_R08_open = 1 }
+			check_variable = { GER_agri_job^8 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R08_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 8 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.next
+		ai_chance = { factor = 0 }
+		hidden_effect = { country_event = { id = GER_SPD.2 } }
+	}
+	option = {
+		name = GER_SPD.1.none
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = GER_SPD.2
+	title = GER_SPD.1.t
+	desc = GER_SPD.1.d
+	picture = GFX_AOR_GER_region_game_1
+	is_triggered_only = yes
+	option = {
+		name = GER_SPD.1.R09
+		trigger = {
+			check_variable = { GER_region_R09_open = 1 }
+			check_variable = { GER_agri_job^9 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R09_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 9 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R10
+		trigger = {
+			check_variable = { GER_region_R10_open = 1 }
+			check_variable = { GER_agri_job^10 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R10_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 10 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R11
+		trigger = {
+			check_variable = { GER_region_R11_open = 1 }
+			check_variable = { GER_agri_job^11 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R11_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 11 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R12
+		trigger = {
+			check_variable = { GER_region_R12_open = 1 }
+			check_variable = { GER_agri_job^12 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R12_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 12 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R13
+		trigger = {
+			check_variable = { GER_region_R13_open = 1 }
+			check_variable = { GER_agri_job^13 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R13_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 13 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R14
+		trigger = {
+			check_variable = { GER_region_R14_open = 1 }
+			check_variable = { GER_agri_job^14 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R14_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 14 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R15
+		trigger = {
+			check_variable = { GER_region_R15_open = 1 }
+			check_variable = { GER_agri_job^15 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R15_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 15 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.R16
+		trigger = {
+			check_variable = { GER_region_R16_open = 1 }
+			check_variable = { GER_agri_job^16 = 0 }
+		}
+		custom_effect_tooltip = GER_agri_region_R16_tt
+		hidden_effect = {
+			set_variable = { GER_agri_sel = 16 }
+			country_event = { id = GER_SPD.3 }
+		}
+	}
+	option = {
+		name = GER_SPD.1.prev
+		ai_chance = { factor = 0 }
+		hidden_effect = { country_event = { id = GER_SPD.1 } }
+	}
+	option = {
+		name = GER_SPD.1.none
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = GER_SPD.3
+	title = GER_SPD.3.t
+	desc = GER_SPD.3.d
+	picture = GFX_AOR_GER_region_game_1
+	is_triggered_only = yes
+	immediate = { hidden_effect = { GER_agri_load_selected = yes } }
+
+	# 右派核心区、摇摆区：征粮
+	option = {
+		name = GER_SPD.3.a
+		trigger = {
+			check_variable = { GER_agri_sel_left = 0 }
+			NOT = { check_variable = { GER_agri_sel = 16 } }
+		}
+		custom_effect_tooltip = GER_agri_chance_sel_tt
+		custom_effect_tooltip = GER_agri_job_1_tt
+		hidden_effect = {
+			set_temp_variable = { GER_agri_new_job = 1 }
+			GER_agri_begin_selected = yes
+		}
+	}
+	# 左派核心区、左派控制区：粮食税
+	option = {
+		name = GER_SPD.3.b
+		trigger = {
+			check_variable = { GER_agri_sel_left = 1 }
+			NOT = { check_variable = { GER_agri_sel = 16 } }
+		}
+		custom_effect_tooltip = GER_agri_chance_sel_tt
+		custom_effect_tooltip = GER_agri_job_2_tt
+		hidden_effect = {
+			set_temp_variable = { GER_agri_new_job = 2 }
+			GER_agri_begin_selected = yes
+		}
+	}
+	# 限定柏林
+	option = {
+		name = GER_SPD.3.berlin
+		trigger = { check_variable = { GER_agri_sel = 16 } }
+		custom_effect_tooltip = GER_agri_chance_sel_tt
+		if = {
+			limit = { check_variable = { GER_agri_sel_left = 1 } }
+			custom_effect_tooltip = GER_agri_job_2_tt
+			hidden_effect = {
+				set_temp_variable = { GER_agri_new_job = 2 }
+				GER_agri_begin_selected = yes
+			}
+		}
+		else = {
+			custom_effect_tooltip = GER_agri_job_1_tt
+			hidden_effect = {
+				set_temp_variable = { GER_agri_new_job = 1 }
+				GER_agri_begin_selected = yes
+			}
+		}
+	}
+	# 城乡交换
+	option = {
+		name = GER_SPD.3.c
+		trigger = { check_variable = { GER_food_surplus > 5.99 } }
+		custom_effect_tooltip = GER_agri_exchange_cost_tt
+		custom_effect_tooltip = GER_agri_job_3_tt
+		hidden_effect = {
+			set_temp_variable = { GER_agri_new_job = 3 }
+			GER_agri_begin_selected = yes
+		}
+	}
+	option = {
+		name = GER_SPD.1.none
+		ai_chance = { factor = 0 }
+	}
+}

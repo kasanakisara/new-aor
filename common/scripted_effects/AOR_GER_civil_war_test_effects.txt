@@ -1,0 +1,76 @@
+# 【测试】一键内战：先把内战前会割让的领土割掉，再开战。决议在 common/decisions/AOR_GER_civil_war_test.txt
+# 地块去向照 events/AOR_GER_events.txt 的 AOR_GER_versailles.7 - .17 和 AOR_GER_silesia_crisis.46；已经割出去的跳过
+AOR_GER_cw_test_cede_territory = {
+	# 欧本-马尔梅迪、波森与西普鲁士
+	if = { limit = { BNL = { exists = yes } 836 = { is_owned_by = GER } } BNL = { transfer_state = 836 } 836 = { add_core_of = BNL } }
+	if = { limit = { POL = { exists = yes } 86 = { is_owned_by = GER } } POL = { transfer_state = 86 } 86 = { add_core_of = POL } }
+	if = { limit = { POL = { exists = yes } 807 = { is_owned_by = GER } } POL = { transfer_state = 807 } 807 = { add_core_of = POL } }
+	# 梅梅尔、萨尔由协约国托管
+	if = {
+		limit = { FRA = { exists = yes } 188 = { is_owned_by = GER } }
+		FRA = { transfer_state = 188 }
+		if = { limit = { 188 = { NOT = { has_dynamic_modifier = { modifier = AOR_GER_entente_administration } } } } 188 = { add_dynamic_modifier = { modifier = AOR_GER_entente_administration } } }
+	}
+	if = {
+		limit = { FRA = { exists = yes } 42 = { is_owned_by = GER } }
+		FRA = { transfer_state = 42 }
+		if = { limit = { 42 = { NOT = { has_dynamic_modifier = { modifier = AOR_GER_saar_league_administration } } } } 42 = { add_dynamic_modifier = { modifier = AOR_GER_saar_league_administration } } }
+		42 = { set_demilitarized_zone = yes }
+	}
+	# 但泽自由市，波兰的附庸
+	if = {
+		limit = { POL = { exists = yes } DNZ = { exists = no } 85 = { OR = { is_owned_by = GER is_owned_by = FRA } } }
+		if = { limit = { 85 = { has_dynamic_modifier = { modifier = AOR_GER_entente_administration } } } 85 = { remove_dynamic_modifier = { modifier = AOR_GER_entente_administration } } }
+		85 = { add_core_of = DNZ }
+		DNZ = { transfer_state = 85 }
+		POL = { puppet = DNZ }
+		85 = { set_demilitarized_zone = yes }
+	}
+	# 北石勒苏益格归丹麦，中部留德
+	if = { limit = { DEN = { exists = yes } 839 = { OR = { is_owned_by = GER is_owned_by = NSH } } } DEN = { transfer_state = 839 } 839 = { add_core_of = DEN } }
+	if = { limit = { GER = { exists = yes } 1043 = { is_owned_by = NSH } } GER = { transfer_state = 1043 } }
+	if = { limit = { GER = { exists = yes } 1125 = { is_owned_by = NSH } } GER = { transfer_state = 1125 } }
+	# 阿伦施泰因留德
+	if = { limit = { GER = { exists = yes } 864 = { is_owned_by = SIL } } GER = { transfer_state = 864 } }
+	864 = { remove_core_of = SIL }
+	# 地区博弈全图开放（不弹出界面），开战时各地区才会按支持情况站队
+	if = {
+		limit = { NOT = { has_country_flag = GER_region_map_opened } }
+		GER_region_open_map_keep_values = yes
+		clr_country_flag = GER_region_game_open
+	}
+	# 第二次西里西亚危机没结束的话，按英国方案：卡托维茨归波兰，格莱维茨留德
+	if = {
+		limit = { NOT = { has_country_flag = GER_silesia2_settled } }
+		set_country_flag = GER_silesia2_settled
+		clr_country_flag = GER_silesia2_phase
+		set_variable = { GER_silesia2_result = 3 }
+		if = { limit = { POL = { exists = yes } 762 = { OR = { is_owned_by = GER is_owned_by = SIL } } } POL = { transfer_state = 762 } }
+		if = { limit = { GER = { exists = yes } 1134 = { is_owned_by = SIL } } GER = { transfer_state = 1134 } }
+		GER_silesia2_apply_result = yes
+	}
+	set_variable = { GER_region_OV_EUPEN_MALMEDY_shown = 1 }
+	set_variable = { GER_region_OV_POSEN_WPRUSSIA_shown = 1 }
+	set_variable = { GER_region_OV_MEMEL_shown = 1 }
+	set_variable = { GER_region_OV_SAAR_bump_A_shown = 1 }
+	set_variable = { GER_region_OV_SAAR_bump_B_shown = 1 }
+	clear_variable = GER_region_OV_EP_southwest_shown
+	GER_region_game_sync_frames = yes
+	# 割地已经做完，到日期不再重复触发
+	set_global_flag = AOR_GER_versailles_signed
+	set_country_flag = AOR_GER_versailles_started
+	set_country_flag = AOR_GER_versailles_signed
+	set_country_flag = AOR_schleswig_notice
+	set_country_flag = AOR_schleswig_handover
+	set_country_flag = AOR_schleswig_north
+	set_country_flag = AOR_schleswig_center
+	set_country_flag = AOR_schleswig_settled
+	set_country_flag = AOR_GER_versailles_effective
+	set_country_flag = AOR_GER_versailles_upper_silesia
+	set_country_flag = AOR_GER_versailles_allenstein
+	set_country_flag = AOR_GER_versailles_allenstein_vote
+	set_country_flag = AOR_GER_versailles_allenstein_return
+	set_country_flag = AOR_GER_versailles_danzig
+	set_country_flag = AOR_GER_silesia_crisis_started
+	set_country_flag = AOR_GER_silesia2_started
+}
