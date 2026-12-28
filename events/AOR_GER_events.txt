@@ -1049,8 +1049,8 @@ country_event = {
 		hidden_effect = {
 			retire_character = GER_GC_01_01_Richard_Mueller
 			if = {
-				limit = { NOT = { has_character = GER_Richard_Mueller_regular_cabinet } }
-				recruit_character = GER_Richard_Mueller_regular_cabinet
+				limit = { NOT = { has_character = GER_02_04_Richard_Mueller } }
+				recruit_character = GER_02_04_Richard_Mueller
 			}
 		}
 	}
@@ -1107,10 +1107,10 @@ country_event = {
 			}
 			if = {
 				limit = {
-					has_character = GER_Richard_Mueller_regular_cabinet
-					GER_Richard_Mueller_regular_cabinet = { is_hired_as_advisor = yes }
+					has_character = GER_02_04_Richard_Mueller
+					GER_02_04_Richard_Mueller = { is_hired_as_advisor = yes }
 				}
-				deactivate_advisor = GER_Richard_Mueller_regular_cabinet
+				deactivate_advisor = GER_02_04_Richard_Mueller
 			}
 		}
 	}
@@ -1242,6 +1242,17 @@ country_event = {
     fire_only_once = yes
     immediate = {
         set_country_flag = { flag = AOR_GER_union_leader_elected value = 3 }
+        set_country_flag = GER_Richard_Mueller_growth_transferred
+        hidden_effect = {
+            if = {
+                limit = { has_character = GER_GC_01_01_Richard_Mueller }
+                retire_character = GER_GC_01_01_Richard_Mueller
+            }
+            if = {
+                limit = { NOT = { has_character = GER_02_04_Richard_Mueller } }
+                recruit_character = GER_02_04_Richard_Mueller
+            }
+        }
         GER_union_prepare_rewards = yes
     }
     option = {
@@ -1482,10 +1493,11 @@ country_event = {
 
 	option = {
 		name = AOR_GER_bavaria_crisis.11.a
+		add_political_power = 50
 	}
 }
 
-# 奥地利的阴影：+5pp（结算用旗标 GER_bavaria_austria_shadow）
+# 奥地利的阴影：+25pp（结算用旗标 GER_bavaria_austria_shadow）
 country_event = {
 	id = AOR_GER_bavaria_crisis.12
 	title = AOR_GER_bavaria_crisis.12.t
@@ -1501,7 +1513,7 @@ country_event = {
 
 	option = {
 		name = AOR_GER_bavaria_crisis.12.a
-		add_political_power = 5
+		add_political_power = 25
 	}
 }
 
@@ -4497,7 +4509,7 @@ country_event = {
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 社会化法案修正案事件链（AOR_GER_socialization_amendment）
-# 由三阶段国策《社会化法案修正案》触发：更进一步 → 定调 → 4 行业反提案 → 中央党 → 汇报 / 65 天社会运动 → 4 结局
+# 由三阶段国策《社会化法案修正案》触发：更进一步 → 定调 → 3 行业反提案 → 中央党 → 汇报 / 65 天社会运动 → 4 结局
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 
 # 1. 《更进一步》
@@ -4517,7 +4529,6 @@ country_event = {
 			set_variable = { GER_soc_amend_exempt_metalworking = 0 }
 			set_variable = { GER_soc_amend_exempt_chemicals = 0 }
 			set_variable = { GER_soc_amend_exempt_electrical = 0 }
-			set_variable = { GER_soc_amend_exempt_handicrafts = 0 }
 		}
 	}
 
@@ -4687,7 +4698,7 @@ country_event = {
 	picture = GFX_AOR_GER_socialization_amendment_6
 	is_triggered_only = yes
 
-	# 妥协：电气行业点数降幅 -250 → 0（+250 豁免），成果保留 -10%，法案接受度 +7%
+	# 妥协：电气行业点数降幅 -300 → -50（+250 豁免），成果保留 -10%，法案接受度 +7%
 	option = {
 		name = AOR_GER_socialization_amendment.7.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.7.a_tt
@@ -4697,7 +4708,7 @@ country_event = {
 			add_to_variable = { GER_sa_acceptance = 7 }
 			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
-			country_event = { id = AOR_GER_socialization_amendment.8 days = 3 }
+			country_event = { id = AOR_GER_socialization_amendment.9 days = 3 }
 		}
 	}
 
@@ -4706,45 +4717,6 @@ country_event = {
 		name = AOR_GER_socialization_amendment.7.b
 		add_political_power = -20
 		custom_effect_tooltip = AOR_GER_socialization_amendment.7.b_tt
-		hidden_effect = {
-			random_list = {
-				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
-				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
-				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
-			}
-			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
-			country_event = { id = AOR_GER_socialization_amendment.8 days = 3 }
-		}
-	}
-}
-
-# 8. 反提案四：轻工业与消费品 / 手工业利益集团抗辩
-country_event = {
-	id = AOR_GER_socialization_amendment.8
-	title = AOR_GER_socialization_amendment.8.t
-	desc = AOR_GER_socialization_amendment.8.desc
-	picture = GFX_AOR_GER_socialization_amendment_7
-	is_triggered_only = yes
-
-	# 妥协：手工业/消费品点数降幅 -100 → +100（+200 豁免），成果保留 -5%，法案接受度 +5%
-	option = {
-		name = AOR_GER_socialization_amendment.8.a
-		custom_effect_tooltip = AOR_GER_socialization_amendment.8.a_tt
-		hidden_effect = {
-			set_variable = { GER_soc_amend_exempt_handicrafts = 200 }
-			subtract_from_variable = { GER_sa_integrity = 5 }
-			add_to_variable = { GER_sa_acceptance = 5 }
-			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
-			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
-			country_event = { id = AOR_GER_socialization_amendment.9 days = 3 }
-		}
-	}
-
-	# 拒绝：PP -20，法案接受度 -5% / -7.5% / -10%
-	option = {
-		name = AOR_GER_socialization_amendment.8.b
-		add_political_power = -20
-		custom_effect_tooltip = AOR_GER_socialization_amendment.8.b_tt
 		hidden_effect = {
 			random_list = {
 				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
@@ -5563,6 +5535,174 @@ country_event = {
 # “贱民王国”风味事件
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 
+# 1. 五一劳动节
+country_event = {
+	id = AOR_GER_pariah_kingdom.1
+	title = AOR_GER_pariah_kingdom.1.t
+	desc = AOR_GER_pariah_kingdom.1.desc
+	picture = GFX_AOR_GER_pariah_kingdom_1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.1.a
+	}
+}
+
+# 2. 四月一日革命纪念日
+country_event = {
+	id = AOR_GER_pariah_kingdom.2
+	title = AOR_GER_pariah_kingdom.2.t
+	desc = AOR_GER_pariah_kingdom.2.desc
+	picture = GFX_AOR_GER_pariah_kingdom_2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.2.a
+	}
+}
+
+# 3. 全国工人青年日
+country_event = {
+	id = AOR_GER_pariah_kingdom.3
+	title = AOR_GER_pariah_kingdom.3.t
+	desc = AOR_GER_pariah_kingdom.3.desc
+	picture = GFX_AOR_GER_pariah_kingdom_3
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.3.a
+	}
+}
+
+# 4. 国际妇女节
+country_event = {
+	id = AOR_GER_pariah_kingdom.4
+	title = AOR_GER_pariah_kingdom.4.t
+	desc = AOR_GER_pariah_kingdom.4.desc
+	picture = GFX_AOR_GER_pariah_kingdom_4
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.4.a
+	}
+}
+
+# 5. 三月纪念日
+country_event = {
+	id = AOR_GER_pariah_kingdom.5
+	title = AOR_GER_pariah_kingdom.5.t
+	desc = AOR_GER_pariah_kingdom.5.desc
+	picture = GFX_AOR_GER_pariah_kingdom_5
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.5.a
+	}
+}
+
+# 6. 缴费晚会
+country_event = {
+	id = AOR_GER_pariah_kingdom.6
+	title = AOR_GER_pariah_kingdom.6.t
+	desc = AOR_GER_pariah_kingdom.6.desc
+	picture = GFX_AOR_GER_pariah_kingdom_6
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.6.a
+	}
+}
+
+# 7. 倍倍尔八十岁寿辰
+country_event = {
+	id = AOR_GER_pariah_kingdom.7
+	title = AOR_GER_pariah_kingdom.7.t
+	desc = AOR_GER_pariah_kingdom.7.desc
+	picture = GFX_AOR_GER_pariah_kingdom_7
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.7.a
+	}
+}
+
+# 8. 德国工人青年协会联合会
+country_event = {
+	id = AOR_GER_pariah_kingdom.8
+	title = AOR_GER_pariah_kingdom.8.t
+	desc = AOR_GER_pariah_kingdom.8.desc
+	picture = GFX_AOR_GER_pariah_kingdom_8
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.8.a
+	}
+}
+
+# 9. 工人福利会
+country_event = {
+	id = AOR_GER_pariah_kingdom.9
+	title = AOR_GER_pariah_kingdom.9.t
+	desc = AOR_GER_pariah_kingdom.9.desc
+	picture = GFX_AOR_GER_pariah_kingdom_9
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.9.a
+	}
+}
+
+# 10. 德国消费合作社大采购公司
+country_event = {
+	id = AOR_GER_pariah_kingdom.10
+	title = AOR_GER_pariah_kingdom.10.t
+	desc = AOR_GER_pariah_kingdom.10.desc
+	picture = GFX_AOR_GER_pariah_kingdom_10
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.10.a
+	}
+}
+
+# 11. 工人体操与体育联合会
+country_event = {
+	id = AOR_GER_pariah_kingdom.11
+	title = AOR_GER_pariah_kingdom.11.t
+	desc = AOR_GER_pariah_kingdom.11.desc
+	picture = GFX_AOR_GER_pariah_kingdom_11
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.11.a
+	}
+}
+
+# 12. 人民剧院
+country_event = {
+	id = AOR_GER_pariah_kingdom.12
+	title = AOR_GER_pariah_kingdom.12.t
+	desc = AOR_GER_pariah_kingdom.12.desc
+	picture = GFX_AOR_GER_pariah_kingdom_12
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.12.a
+	}
+}
+
 # 13. 工人禁酒联合会
 country_event = {
 	id = AOR_GER_pariah_kingdom.13
@@ -5574,5 +5714,61 @@ country_event = {
 
 	option = {
 		name = AOR_GER_pariah_kingdom.13.a
+	}
+}
+
+# 14. “团结”工人自行车联合会
+country_event = {
+	id = AOR_GER_pariah_kingdom.14
+	title = AOR_GER_pariah_kingdom.14.t
+	desc = AOR_GER_pariah_kingdom.14.desc
+	picture = GFX_AOR_GER_pariah_kingdom_14
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.14.a
+	}
+}
+
+# 15. 工人象棋联合会
+country_event = {
+	id = AOR_GER_pariah_kingdom.15
+	title = AOR_GER_pariah_kingdom.15.t
+	desc = AOR_GER_pariah_kingdom.15.desc
+	picture = GFX_AOR_GER_pariah_kingdom_15
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.15.a
+	}
+}
+
+# 16. 工人撒玛利亚救护团
+country_event = {
+	id = AOR_GER_pariah_kingdom.16
+	title = AOR_GER_pariah_kingdom.16.t
+	desc = AOR_GER_pariah_kingdom.16.desc
+	picture = GFX_AOR_GER_pariah_kingdom_16
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.16.a
+	}
+}
+
+# 17. 廷茨民众高等学校
+country_event = {
+	id = AOR_GER_pariah_kingdom.17
+	title = AOR_GER_pariah_kingdom.17.t
+	desc = AOR_GER_pariah_kingdom.17.desc
+	picture = GFX_AOR_GER_pariah_kingdom_17
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = AOR_GER_pariah_kingdom.17.a
 	}
 }

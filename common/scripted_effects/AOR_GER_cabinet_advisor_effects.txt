@@ -203,7 +203,7 @@ GER_adv_cabinet_count = {
 		add_to_variable = { var = GER_cab_total value = 1 }
 	}
 	if = {
-		limit = { has_character = GER_Richard_Mueller_regular_cabinet GER_Richard_Mueller_regular_cabinet = { is_hired_as_advisor = yes } }
+		limit = { has_character = GER_02_04_Richard_Mueller GER_02_04_Richard_Mueller = { is_hired_as_advisor = yes } }
 		add_to_variable = { var = GER_cab_total value = 1 }
 	}
 	# 马尔库塞（社民党左派，政治家 / 思想家道路）、台尔曼（社民党左派，政治家道路）完成成长后转入的正式内阁
@@ -552,14 +552,15 @@ GER_adv_cabinet_weekly_social = {
 		limit = {
 			has_country_flag = GER_socialization_started
 			has_variable = GER_socialization_active_industry
-			check_variable = { var = GER_socialization_active_industry value = 11 compare = less_than }
+			check_variable = { var = GER_socialization_active_industry value = 9 compare = less_than }
 		}
 		set_variable = { var = GER_adv_soc_weekly value = 0 }
 		# 多伊米希：里夏德·米勒以工会负责人身份在任（该角色仅在列金死后可雇佣）
 		if = {
 			limit = {
 				GER_01_01_Ernst_Daeumig = { is_hired_as_advisor = yes }
-				GER_Richard_Mueller_regular_cabinet = { is_hired_as_advisor = yes }
+				has_character = GER_02_04_Richard_Mueller
+				GER_02_04_Richard_Mueller = { is_hired_as_advisor = yes }
 			}
 			add_to_variable = { var = GER_adv_soc_weekly value = 2 }
 		}
@@ -597,8 +598,8 @@ GER_adv_cabinet_weekly_social = {
 		# 里夏德·米勒：军事工业（4）或金属加工（5）社会化进行中，每周社会化进度 +4
 		if = {
 			limit = {
-				has_character = GER_Richard_Mueller_regular_cabinet
-				GER_Richard_Mueller_regular_cabinet = { is_hired_as_advisor = yes }
+				has_character = GER_02_04_Richard_Mueller
+				GER_02_04_Richard_Mueller = { is_hired_as_advisor = yes }
 				OR = {
 					check_variable = { GER_socialization_active_industry = 4 }
 					check_variable = { GER_socialization_active_industry = 5 }
@@ -772,7 +773,7 @@ GER_adv_cabinet_periodic_effects = {
 	# 里夏德·米勒（常规内阁）：每两周无产阶级组织度 +2%，大柏林与勃兰登堡控制度 +0.5
 	if = { limit = { NOT = { has_variable = GER_adv_rmueller_days } } set_variable = { var = GER_adv_rmueller_days value = 0 } }
 	if = {
-		limit = { has_character = GER_Richard_Mueller_regular_cabinet GER_Richard_Mueller_regular_cabinet = { is_hired_as_advisor = yes } }
+		limit = { has_character = GER_02_04_Richard_Mueller GER_02_04_Richard_Mueller = { is_hired_as_advisor = yes } }
 		add_to_variable = { var = GER_adv_rmueller_days value = 1 }
 		if = {
 			limit = { check_variable = { var = GER_adv_rmueller_days value = 14 compare = greater_than_or_equals } }

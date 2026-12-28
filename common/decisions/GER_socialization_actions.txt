@@ -3,9 +3,9 @@
 GER_socialization_category = {
     GER_socialization_expel_factory_guards = {
         icon = generic_political_actions
-        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 11 } NOT = { has_idea = GER_soc_guard_a_effect_idea } NOT = { has_idea = GER_soc_guard_b_effect_idea } NOT = { has_idea = GER_soc_guard_c_effect_idea } }
+        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 9 } NOT = { has_idea = GER_soc_guard_a_effect_idea } NOT = { has_idea = GER_soc_guard_b_effect_idea } NOT = { has_idea = GER_soc_guard_c_effect_idea } }
         available = { check_variable = { GER_soc_manual_lock_days < 1 }
-            check_variable = { GER_socialization_active_industry < 11 }
+            check_variable = { GER_socialization_active_industry < 9 }
             OR = { NOT = { has_variable = GER_soc_guard_decision_cooldown } check_variable = { GER_soc_guard_decision_cooldown < 1 } }
             OR = {
                 NOT = { has_variable = GER_soc_guard_a_days }
@@ -34,8 +34,8 @@ GER_socialization_category = {
     }
     GER_socialization_oppose_unorganized = {
         icon = generic_political_actions
-        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 11 } NOT = { has_idea = GER_soc_oppose_effect_idea } }
-        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 11 } OR = { NOT = { has_variable = GER_soc_oppose_days } check_variable = { GER_soc_oppose_days < 1 } } }
+        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 9 } NOT = { has_idea = GER_soc_oppose_effect_idea } }
+        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 9 } OR = { NOT = { has_variable = GER_soc_oppose_days } check_variable = { GER_soc_oppose_days < 1 } } }
         cost = GER_soc_cost_oppose
         days_remove = 0
         fire_only_once = no
@@ -54,8 +54,8 @@ GER_socialization_category = {
     }
     GER_socialization_unite_office_workers = {
         icon = generic_political_actions
-        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 11 } NOT = { has_idea = GER_soc_staff_effect_idea } }
-        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 11 } OR = { NOT = { has_variable = GER_soc_staff_days } check_variable = { GER_soc_staff_days < 1 } } }
+        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 9 } NOT = { has_idea = GER_soc_staff_effect_idea } }
+        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 9 } OR = { NOT = { has_variable = GER_soc_staff_days } check_variable = { GER_soc_staff_days < 1 } } }
         cost = GER_soc_cost_staff
         days_remove = 0
         fire_only_once = no
@@ -79,11 +79,11 @@ GER_socialization_category = {
         visible = {
             tag = GER
             has_country_flag = GER_socialization_started
-            check_variable = { GER_socialization_active_industry < 11 }
+            check_variable = { GER_socialization_active_industry < 9 }
             NOT = { has_country_flag = GER_socialization_union_reform_success }
             OR = { NOT = { has_variable = GER_soc_resist_cooldown } check_variable = { GER_soc_resist_cooldown < 1 } }
         }
-        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 11 } OR = { NOT = { has_variable = GER_soc_resist_cooldown } check_variable = { GER_soc_resist_cooldown < 1 } } }
+        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 9 } OR = { NOT = { has_variable = GER_soc_resist_cooldown } check_variable = { GER_soc_resist_cooldown < 1 } } }
         cost = GER_soc_cost_resist
         days_remove = 0
         fire_only_once = no
@@ -103,7 +103,7 @@ GER_socialization_category = {
         visible = {
             tag = GER
             has_country_flag = GER_socialization_started
-            check_variable = { GER_socialization_active_industry < 11 }
+            check_variable = { GER_socialization_active_industry < 9 }
             NOT = { has_idea = GER_soc_supervise_effect_idea }
         }
         available = {
@@ -113,7 +113,7 @@ GER_socialization_category = {
             }
             hidden_trigger = {
                 check_variable = { GER_soc_manual_lock_days < 1 }
-                check_variable = { GER_socialization_active_industry < 11 }
+                check_variable = { GER_socialization_active_industry < 9 }
                 OR = { NOT = { has_variable = GER_soc_supervise_days } check_variable = { GER_soc_supervise_days < 1 } }
             }
         }
@@ -139,7 +139,7 @@ GER_socialization_category = {
         visible = {
             tag = GER
             has_country_flag = GER_socialization_started
-            check_variable = { GER_socialization_active_industry < 11 }
+            check_variable = { GER_socialization_active_industry < 9 }
             NOT = { has_idea = GER_soc_trust_effect_idea }
         }
         available = {
@@ -150,7 +150,7 @@ GER_socialization_category = {
             has_completed_focus = GER_combine_the_companies
             hidden_trigger = {
                 check_variable = { GER_soc_manual_lock_days < 1 }
-                check_variable = { GER_socialization_active_industry < 11 }
+                check_variable = { GER_socialization_active_industry < 9 }
                 OR = { NOT = { has_variable = GER_soc_trust_days } check_variable = { GER_soc_trust_days < 1 } }
             }
         }
@@ -174,9 +174,9 @@ GER_socialization_category = {
     }
     GER_socialization_open_workers_schools = {
         icon = generic_political_actions
-        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 11 } }
+        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 9 } }
         available = { check_variable = { GER_soc_manual_lock_days < 1 }
-            check_variable = { GER_socialization_active_industry < 11 }
+            check_variable = { GER_socialization_active_industry < 9 }
             custom_trigger_tooltip = {
                 tooltip = GER_socialization_workers_school_once_tt
                 hidden_trigger = { NOT = { has_country_flag = GER_soc_workers_school } }
@@ -199,9 +199,9 @@ GER_socialization_category = {
     }
     GER_socialization_mass_strike = {
         icon = generic_political_actions
-        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 11 } NOT = { has_idea = GER_socialization_mass_strike_disruption } }
+        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 9 } NOT = { has_idea = GER_socialization_mass_strike_disruption } }
         available = { check_variable = { GER_soc_manual_lock_days < 1 }
-            check_variable = { GER_socialization_active_industry < 11 }
+            check_variable = { GER_socialization_active_industry < 9 }
             OR = {
                 NOT = { has_variable = GER_soc_last_strike_industry }
                 check_variable = { GER_socialization_active_industry > GER_soc_last_strike_industry }
@@ -233,7 +233,7 @@ GER_socialization_category = {
                     limit = {
                         check_variable = { GER_socialization_active_industry = GER_soc_strike_target_industry }
                         NOT = { check_variable = { GER_socialization_active_industry > GER_soc_strike_target_industry } }
-                        check_variable = { GER_socialization_active_industry < 11 }
+                        check_variable = { GER_socialization_active_industry < 9 }
                     }
                     subtract_from_variable = { GER_socialization_days_remaining = 20 }
                     if = { limit = { check_variable = { GER_socialization_days_remaining < 1 } } GER_socialization_advance_industry = yes }
@@ -245,8 +245,8 @@ GER_socialization_category = {
     }
     GER_socialization_extend_project = {
         icon = generic_political_actions
-        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 11 } }
-        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 11 } }
+        visible = { tag = GER has_country_flag = GER_socialization_started check_variable = { GER_socialization_active_industry < 9 } }
+        available = { check_variable = { GER_soc_manual_lock_days < 1 } check_variable = { GER_socialization_active_industry < 9 } }
         cost = GER_soc_cost_extend
         days_remove = 0
         fire_only_once = no

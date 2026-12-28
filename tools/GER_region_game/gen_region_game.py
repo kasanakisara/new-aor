@@ -146,7 +146,7 @@ ACTIONS = [
     dict(n=14, cname="与基督教社会主义者交好", kind="garrison", cost=25, region="R14"),
     # 巴伐利亚危机（阶段博弈，见 PHASES）：只在阶段进行中出现，每条只能执行一次；
     # 随危机进度（GER_region_bavaria_stage）逐步出现，条件写在手写的 _visible / _allowed 里
-    dict(n=15, cname="调停SPD内部冲突", kind="daily", cost=100, days=0, max=1, region="R09", phase="bavaria"),
+    dict(n=15, cname="调停SPD内部冲突", kind="daily", cost=50, days=0, max=1, region="R09", phase="bavaria"),
     dict(n=16, cname="对巴伐利亚施压", kind="daily", cost=25, days=0, max=1, region="R09", phase="bavaria"),
     dict(n=17, cname="向协约国提交巴伐利亚报告", kind="daily", cost=5, days=0, max=1, region="R09", phase="bavaria"),
     dict(n=18, cname="采取保守态势", kind="daily", cost=25, days=0, max=1, region="R09", phase="bavaria"),

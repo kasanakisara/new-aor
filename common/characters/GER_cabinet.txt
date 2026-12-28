@@ -9,12 +9,14 @@ characters = {
 			available = {
 				custom_trigger_tooltip = {
 					tooltip = AOR_GER_theorist_exclusive_tt
-					NOT = { 
-						OR = { 
-							always = no # unavailable AOR object: has_idea GER_01_02_Franz_Mehring
- 							always = no # unavailable AOR object: has_idea GER_01_03_Karl_Kautsky
- 							always = no # unavailable AOR object: has_idea GER_01_04_Eduard_Bernstein
- 						} 
+					NOT = {
+						OR = {
+							AND = { has_character = GER_01_02_Franz_Mehring GER_01_02_Franz_Mehring = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_03_Karl_Kautsky GER_01_03_Karl_Kautsky = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_04_Eduard_Bernstein GER_01_04_Eduard_Bernstein = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_a GER_Herbert_Marcuse_regular_theorist_a = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_b GER_Herbert_Marcuse_regular_theorist_b = { is_hired_as_advisor = yes } }
+						}
 					}
 				}
 			}
@@ -32,10 +34,15 @@ characters = {
 			available = {
 				custom_trigger_tooltip = {
 					tooltip = AOR_GER_theorist_exclusive_tt
-					NOT = { OR = { always = no # unavailable AOR object: has_idea GER_01_01_Ernst_Daeumig
- always = no # unavailable AOR object: has_idea GER_01_03_Karl_Kautsky
- always = no # unavailable AOR object: has_idea GER_01_04_Eduard_Bernstein
- } }
+					NOT = {
+						OR = {
+							AND = { has_character = GER_01_01_Ernst_Daeumig GER_01_01_Ernst_Daeumig = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_03_Karl_Kautsky GER_01_03_Karl_Kautsky = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_04_Eduard_Bernstein GER_01_04_Eduard_Bernstein = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_a GER_Herbert_Marcuse_regular_theorist_a = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_b GER_Herbert_Marcuse_regular_theorist_b = { is_hired_as_advisor = yes } }
+						}
+					}
 				}
 			}
 			traits = { AORCabinetFranzMehringLabeltheorist AORCabinetFranzMehringLabelspdleft AOR_GER_red_historian }
@@ -53,10 +60,15 @@ characters = {
 			available = {
 				custom_trigger_tooltip = {
 					tooltip = AOR_GER_theorist_exclusive_tt
-					NOT = { OR = { always = no # unavailable AOR object: has_idea GER_01_01_Ernst_Daeumig
- always = no # unavailable AOR object: has_idea GER_01_02_Franz_Mehring
- always = no # unavailable AOR object: has_idea GER_01_04_Eduard_Bernstein
- } }
+					NOT = {
+						OR = {
+							AND = { has_character = GER_01_01_Ernst_Daeumig GER_01_01_Ernst_Daeumig = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_02_Franz_Mehring GER_01_02_Franz_Mehring = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_04_Eduard_Bernstein GER_01_04_Eduard_Bernstein = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_a GER_Herbert_Marcuse_regular_theorist_a = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_b GER_Herbert_Marcuse_regular_theorist_b = { is_hired_as_advisor = yes } }
+						}
+					}
 				}
 			}
 			traits = { AORCabinetKarlKautskyLabeltheorist AORCabinetKarlKautskyLabelspdcenter AOR_GER_marxist_pope }
@@ -73,10 +85,15 @@ characters = {
 			available = {
 				custom_trigger_tooltip = {
 					tooltip = AOR_GER_theorist_exclusive_tt
-					NOT = { OR = { always = no # unavailable AOR object: has_idea GER_01_01_Ernst_Daeumig
- always = no # unavailable AOR object: has_idea GER_01_02_Franz_Mehring
- always = no # unavailable AOR object: has_idea GER_01_03_Karl_Kautsky
- } }
+					NOT = {
+						OR = {
+							AND = { has_character = GER_01_01_Ernst_Daeumig GER_01_01_Ernst_Daeumig = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_02_Franz_Mehring GER_01_02_Franz_Mehring = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_01_03_Karl_Kautsky GER_01_03_Karl_Kautsky = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_a GER_Herbert_Marcuse_regular_theorist_a = { is_hired_as_advisor = yes } }
+							AND = { has_character = GER_Herbert_Marcuse_regular_theorist_b GER_Herbert_Marcuse_regular_theorist_b = { is_hired_as_advisor = yes } }
+						}
+					}
 				}
 			}
 			traits = { AORCabinetEduardBernsteinLabeltheorist AOR_GER_spd_bernstein AOR_GER_father_of_revisionism }
@@ -133,6 +150,31 @@ characters = {
 				}
 			}
 			traits = { AORCabinetTheodorLeipartLabelunionhead AORCabinetTheodorLeipartLabelspdright AOR_GER_leipart_personal }
+		}
+	}
+
+	GER_02_04_Richard_Mueller = {
+		name = GER_Richard_Mueller_regular_cabinet
+		portraits = { civilian = { small = "GFX_GER_GC_Richard_Mueller_union_head" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GER_02_04_Richard_Mueller
+			allowed = { original_tag = GER }
+			visible = {
+				OR = {
+					has_country_flag = GER_Richard_Mueller_growth_transferred
+					has_country_flag = { flag = AOR_GER_union_leader_elected value = 3 }
+				}
+			}
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = AOR_GER_union_leader_elected_tt
+					has_country_flag = AOR_GER_legien_dead
+					has_country_flag = { flag = AOR_GER_union_leader_elected value = 3 }
+				}
+			}
+			cost = 200
+			traits = { AORCabinetRichardMuellerregularcabinetLabelunionhead AORCabinetRichardMuellerregularcabinetLabelspdrevolutionarystewards GER_Richard_Mueller_corpse }
 		}
 	}
 

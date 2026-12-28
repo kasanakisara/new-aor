@@ -96,7 +96,7 @@ guiTypes = {
             pdx_tooltip = "GER_socialization_radicalism_tooltip"
         }
         # Picture art has visible side edges at x=10 and x=499.
-        # The tiled frame has 4px edges at the same x positions; inset the 79px tabs to expose them.
+        # The tiled frame has 4px edges at the same x positions; 5x2 layout uses 95x29 tabs with 1px gaps and symmetric 5px side insets (x=15..494).
         # Keep the frame's bottom line next to the picture's top line.
         containerWindowType = {
             name = "GER_socialization_tabs_background"
@@ -112,7 +112,7 @@ guiTypes = {
             position = { x = 4 y = 145 }
             spriteType = "GFX_GER_socialization_railway"
             pdx_tooltip = "GER_socialization_railway_tt"
-        } 
+        }
         iconType = {
             name = "GER_socialization_mining_picture"
             position = { x = 4 y = 145 }
@@ -154,18 +154,6 @@ guiTypes = {
             position = { x = 4 y = 145 }
             spriteType = "GFX_GER_socialization_electrical"
             pdx_tooltip = "GER_socialization_electrical_tt"
-        }
-        iconType = {
-            name = "GER_socialization_light_industry_picture"
-            position = { x = 4 y = 145 }
-            spriteType = "GFX_GER_socialization_light_industry"
-            pdx_tooltip = "GER_socialization_light_industry_tt"
-        }
-        iconType = {
-            name = "GER_socialization_handicrafts_picture"
-            position = { x = 4 y = 145 }
-            spriteType = "GFX_GER_socialization_handicrafts"
-            pdx_tooltip = "GER_socialization_handicrafts_tt"
         }
         iconType = {
             name = "GER_socialization_shipbuilding_picture"
@@ -286,26 +274,6 @@ guiTypes = {
             pdx_tooltip = "GER_socialization_industry_progress_tooltip"
         }
         instantTextboxType = {
-            name = "GER_socialization_light_industry_caption"
-            position = { x = 20 y = 332 }
-            font = "hoi_24header"
-            text = "GER_socialization_light_industry_caption"
-            maxWidth = 470
-            maxHeight = 32
-            format = center
-            pdx_tooltip = "GER_socialization_industry_progress_tooltip"
-        }
-        instantTextboxType = {
-            name = "GER_socialization_handicrafts_caption"
-            position = { x = 20 y = 332 }
-            font = "hoi_24header"
-            text = "GER_socialization_handicrafts_caption"
-            maxWidth = 470
-            maxHeight = 32
-            format = center
-            pdx_tooltip = "GER_socialization_industry_progress_tooltip"
-        }
-        instantTextboxType = {
             name = "GER_socialization_shipbuilding_caption"
             position = { x = 20 y = 332 }
             font = "hoi_24header"
@@ -325,11 +293,11 @@ guiTypes = {
             format = center
             pdx_tooltip = "GER_socialization_industry_progress_tooltip"
         }
+        # Row 1 (5 sectors): railway, mining, power, banking, armaments (x = 15, 111, 207, 303, 399; width = 95, gap = 1)
         buttonType = {
             name = "GER_socialization_railway_button"
-            position = { x = 14 y = 88 }
+            position = { x = 15 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -338,9 +306,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_railway_button_selected"
-            position = { x = 14 y = 88 }
+            position = { x = 15 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -349,9 +316,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_mining_button"
-            position = { x = 94 y = 88 }
+            position = { x = 111 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -360,9 +326,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_mining_button_selected"
-            position = { x = 94 y = 88 }
+            position = { x = 111 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -371,9 +336,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_power_button"
-            position = { x = 174 y = 88 }
+            position = { x = 207 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -382,9 +346,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_power_button_selected"
-            position = { x = 174 y = 88 }
+            position = { x = 207 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -393,9 +356,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_banking_button"
-            position = { x = 254 y = 88 }
+            position = { x = 303 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -404,9 +366,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_banking_button_selected"
-            position = { x = 254 y = 88 }
+            position = { x = 303 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -415,9 +376,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_armaments_button"
-            position = { x = 334 y = 88 }
+            position = { x = 399 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -426,20 +386,19 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_armaments_button_selected"
-            position = { x = 334 y = 88 }
+            position = { x = 399 y = 88 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
             clicksound = click_default
             pdx_tooltip = "GER_socialization_armaments_tt"
         }
+        # Row 2 (5 sectors): metalworking, chemicals, electrical, shipbuilding, agriculture
         buttonType = {
             name = "GER_socialization_metalworking_button"
-            position = { x = 414 y = 88 }
+            position = { x = 15 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -448,9 +407,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_metalworking_button_selected"
-            position = { x = 414 y = 88 }
+            position = { x = 15 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -459,9 +417,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_chemicals_button"
-            position = { x = 14 y = 118 }
+            position = { x = 111 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -470,9 +427,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_chemicals_button_selected"
-            position = { x = 14 y = 118 }
+            position = { x = 111 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -481,9 +437,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_electrical_button"
-            position = { x = 94 y = 118 }
+            position = { x = 207 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -492,9 +447,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_electrical_button_selected"
-            position = { x = 94 y = 118 }
+            position = { x = 207 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -502,54 +456,9 @@ guiTypes = {
             pdx_tooltip = "GER_socialization_electrical_tt"
         }
         buttonType = {
-            name = "GER_socialization_light_industry_button"
-            position = { x = 174 y = 118 }
-            quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
-            frame = 1
-            buttonFont = "hoi_16mbs"
-            buttonText = ""
-            clicksound = click_default
-            pdx_tooltip = "GER_socialization_light_industry_tt"
-        }
-        buttonType = {
-            name = "GER_socialization_light_industry_button_selected"
-            position = { x = 174 y = 118 }
-            quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
-            frame = 2
-            buttonFont = "hoi_16mbs"
-            buttonText = ""
-            clicksound = click_default
-            pdx_tooltip = "GER_socialization_light_industry_tt"
-        }
-        buttonType = {
-            name = "GER_socialization_handicrafts_button"
-            position = { x = 254 y = 118 }
-            quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
-            frame = 1
-            buttonFont = "hoi_16mbs"
-            buttonText = ""
-            clicksound = click_default
-            pdx_tooltip = "GER_socialization_handicrafts_tt"
-        }
-        buttonType = {
-            name = "GER_socialization_handicrafts_button_selected"
-            position = { x = 254 y = 118 }
-            quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
-            frame = 2
-            buttonFont = "hoi_16mbs"
-            buttonText = ""
-            clicksound = click_default
-            pdx_tooltip = "GER_socialization_handicrafts_tt"
-        }
-        buttonType = {
             name = "GER_socialization_shipbuilding_button"
-            position = { x = 334 y = 118 }
+            position = { x = 303 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -558,9 +467,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_shipbuilding_button_selected"
-            position = { x = 334 y = 118 }
+            position = { x = 303 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -569,9 +477,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_agriculture_button"
-            position = { x = 414 y = 118 }
+            position = { x = 399 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 1
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -580,9 +487,8 @@ guiTypes = {
         }
         buttonType = {
             name = "GER_socialization_agriculture_button_selected"
-            position = { x = 414 y = 118 }
+            position = { x = 399 y = 118 }
             quadTextureSprite = "GFX_GER_socialization_button"
-            scale = 1.112676
             frame = 2
             buttonFont = "hoi_16mbs"
             buttonText = ""
@@ -591,120 +497,100 @@ guiTypes = {
         }
         instantTextboxType = {
             name = "GER_socialization_railway_button_label"
-            position = { x = 14 y = 92 }
+            position = { x = 15 y = 92 }
             font = "hoi_16mbs"
             text = "GER_socialization_railway"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_mining_button_label"
-            position = { x = 94 y = 92 }
+            position = { x = 111 y = 92 }
             font = "hoi_16mbs"
             text = "GER_socialization_mining"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_power_button_label"
-            position = { x = 174 y = 92 }
+            position = { x = 207 y = 92 }
             font = "hoi_16mbs"
             text = "GER_socialization_power"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_banking_button_label"
-            position = { x = 254 y = 92 }
+            position = { x = 303 y = 92 }
             font = "hoi_16mbs"
             text = "GER_socialization_banking"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_armaments_button_label"
-            position = { x = 334 y = 92 }
+            position = { x = 399 y = 92 }
             font = "hoi_16mbs"
             text = "GER_socialization_armaments"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_metalworking_button_label"
-            position = { x = 414 y = 92 }
+            position = { x = 15 y = 122 }
             font = "hoi_16mbs"
             text = "GER_socialization_metalworking"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_chemicals_button_label"
-            position = { x = 14 y = 122 }
+            position = { x = 111 y = 122 }
             font = "hoi_16mbs"
             text = "GER_socialization_chemicals"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_electrical_button_label"
-            position = { x = 94 y = 122 }
+            position = { x = 207 y = 122 }
             font = "hoi_16mbs"
             text = "GER_socialization_electrical"
-            maxWidth = 79
-            maxHeight = 20
-            format = center
-            alwaystransparent = yes
-        }
-        instantTextboxType = {
-            name = "GER_socialization_light_industry_button_label"
-            position = { x = 174 y = 122 }
-            font = "hoi_16mbs"
-            text = "GER_socialization_light_industry"
-            maxWidth = 79
-            maxHeight = 20
-            format = center
-            alwaystransparent = yes
-        }
-        instantTextboxType = {
-            name = "GER_socialization_handicrafts_button_label"
-            position = { x = 254 y = 122 }
-            font = "hoi_16mbs"
-            text = "GER_socialization_handicrafts"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_shipbuilding_button_label"
-            position = { x = 334 y = 122 }
+            position = { x = 303 y = 122 }
             font = "hoi_16mbs"
             text = "GER_socialization_shipbuilding"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes
         }
         instantTextboxType = {
             name = "GER_socialization_agriculture_button_label"
-            position = { x = 414 y = 122 }
+            position = { x = 399 y = 122 }
             font = "hoi_16mbs"
             text = "GER_socialization_agriculture"
-            maxWidth = 79
+            maxWidth = 95
             maxHeight = 20
             format = center
             alwaystransparent = yes

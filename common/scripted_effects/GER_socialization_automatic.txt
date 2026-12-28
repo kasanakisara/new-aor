@@ -9,10 +9,8 @@ GER_soc_auto_remove_points = {
     if = { limit = { check_variable = { GER_socialization_active_industry = 5 } check_variable = { GER_socialization_active_industry < 6 } } subtract_from_variable = { var = GER_socialization_metalworking_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_metalworking_points min = 0 max = 1000 } }
     if = { limit = { check_variable = { GER_socialization_active_industry = 6 } check_variable = { GER_socialization_active_industry < 7 } } subtract_from_variable = { var = GER_socialization_chemicals_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_chemicals_points min = 0 max = 1000 } }
     if = { limit = { check_variable = { GER_socialization_active_industry = 7 } check_variable = { GER_socialization_active_industry < 8 } } subtract_from_variable = { var = GER_socialization_electrical_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_electrical_points min = 0 max = 1000 } }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 8 } check_variable = { GER_socialization_active_industry < 9 } } subtract_from_variable = { var = GER_socialization_light_industry_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_light_industry_points min = 0 max = 1000 } }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 9 } check_variable = { GER_socialization_active_industry < 10 } } subtract_from_variable = { var = GER_socialization_handicrafts_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_handicrafts_points min = 0 max = 1000 } }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 10 } check_variable = { GER_socialization_active_industry < 11 } } subtract_from_variable = { var = GER_socialization_shipbuilding_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_shipbuilding_points min = 0 max = 1000 } }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 11 } check_variable = { GER_socialization_active_industry < 12 } } subtract_from_variable = { var = GER_socialization_agriculture_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_agriculture_points min = 0 max = 1000 } }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 8 } check_variable = { GER_socialization_active_industry < 9 } } subtract_from_variable = { var = GER_socialization_shipbuilding_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_shipbuilding_points min = 0 max = 1000 } }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 9 } check_variable = { GER_socialization_active_industry < 10 } } subtract_from_variable = { var = GER_socialization_agriculture_points value = GER_soc_auto_points_loss } clamp_variable = { var = GER_socialization_agriculture_points min = 0 max = 1000 } }
     GER_socialization_refresh_selected_industry = yes
 }
 
@@ -412,7 +410,7 @@ GER_soc_auto_start_counter_one = {
 
 GER_soc_auto_daily_tick = {
     if = {
-        limit = { check_variable = { GER_socialization_active_industry < 11 } }
+        limit = { check_variable = { GER_socialization_active_industry < 9 } }
         if = { limit = { NOT = { has_variable = GER_soc_auto_worker_cooldown } } set_variable = { GER_soc_auto_worker_cooldown = 0 } }
         if = { limit = { NOT = { has_variable = GER_soc_auto_counter_cooldown } } set_variable = { GER_soc_auto_counter_cooldown = 0 } }
         if = { limit = { NOT = { has_variable = GER_soc_auto_counter_batch_delay } } set_variable = { GER_soc_auto_counter_batch_delay = 0 } }
