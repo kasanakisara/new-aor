@@ -216,6 +216,11 @@ def gen_init():
     lines.append('            limit = { has_template = "野战军·工人旅" }')
     lines.append('            set_division_template_lock = { division_template = "野战军·工人旅" is_locked = yes }')
     lines.append("        }")
+    for _tpl in ["国防军步兵师", "骑兵旅", "国土防卫旅", "柏林警卫团", "cavalery division"]:
+        lines.append("        if = {")
+        lines.append(f"            limit = {{ tag = GER has_template = \"{_tpl}\" }}")
+        lines.append(f'            set_division_template_lock = {{ division_template = "{_tpl}" is_locked = yes }}')
+        lines.append("        }")
     lines.append("")
     lines.append("        # ---- 各军区差异 ----")
     for i, d in enumerate(DISTRICTS):
