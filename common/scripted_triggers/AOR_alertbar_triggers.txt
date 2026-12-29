@@ -1,0 +1,67 @@
+# AOR 自定义顶栏提醒栏 · 触发器与呼吸光判断
+
+# 检查帝国议会是否有至少一项“已解锁且空闲”的行政焦点（ag_state = 1）
+AOR_GER_has_idle_yihui_agenda = {
+	any_of = {
+		array = GER_yihui_agenda_list
+		value = aor_yh_v
+		check_variable = { GER_yihui_ag_state^aor_yh_v = 1 }
+	}
+}
+
+# 红光：危机、紧急倒计时、极低团结度、表决期
+AOR_alert_is_red_glow = {
+	OR = {
+		AND = {
+			check_variable = { alert_id = 1 }
+			OR = {
+				check_variable = { GER_yihui_bill_stage = 2 }
+				AND = {
+					check_variable = { GER_yihui_bill_stage = 1 }
+					check_variable = { GER_yihui_bill_delib_days < 8 }
+				}
+			}
+		}
+		check_variable = { alert_id = 4 }
+		check_variable = { alert_id = 5 }
+		check_variable = { alert_id = 6 }
+		check_variable = { alert_id = 7 }
+		AND = {
+			check_variable = { alert_id = 8 }
+			check_variable = { AOR_cr_min_days < 8 }
+		}
+		AND = {
+			check_variable = { alert_id = 11 }
+			check_variable = { GER_fc_mov_days < 10 }
+		}
+		AND = {
+			check_variable = { alert_id = 12 }
+			check_variable = { GER_food_surplus < 10 }
+		}
+		AND = {
+			check_variable = { alert_id = 13 }
+			check_variable = { GER_SPD_unity < 30 }
+		}
+	}
+}
+
+# 绿光：正面新动态、新篇章解锁、塔罗牌就绪、社会化部门已达标
+AOR_alert_is_green_glow = {
+	OR = {
+		check_variable = { alert_id = 3 }
+		check_variable = { alert_id = 14 }
+		check_variable = { alert_id = 15 }
+		AND = {
+			check_variable = { alert_id > 19 }
+			check_variable = { alert_id < 30 }
+			check_variable = { GER_socialization_active_target > 0 }
+			NOT = { check_variable = { GER_socialization_active_points < GER_socialization_active_target } }
+		}
+	}
+}
+
+# 黄光：常规待办 / 进行中提醒（非红且非绿）
+AOR_alert_is_yellow_glow = {
+	NOT = { AOR_alert_is_red_glow = yes }
+	NOT = { AOR_alert_is_green_glow = yes }
+}

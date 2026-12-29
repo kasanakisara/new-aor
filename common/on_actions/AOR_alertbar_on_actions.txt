@@ -1,0 +1,32 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				AOR_initialize_alerts = yes
+			}
+			GER = {
+				AOR_initialize_alerts = yes
+				AOR_GER_sync_alerts = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				AOR_alert_suppression_daily_tick = yes
+			}
+		}
+	}
+
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				AOR_GER_sync_alerts = yes
+			}
+		}
+	}
+}

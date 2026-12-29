@@ -14,6 +14,7 @@ scripted_gui = {
                 else = {
                     set_country_flag = GER_region_game_open
                     GER_region_game_sync_selected = yes
+                    AOR_GER_clear_region_news_alert = yes
                 }
             }
         }
@@ -214,15 +215,16 @@ scripted_gui = {
             }
             # 能否点击：选中了地区、不在生效中、政治点数够、该地区次数没满；驻区方针还要左派核心区或双满；
             # 再加上 common/scripted_triggers/GER_region_game_actions.txt 里的 GER_region_action_N_allowed（冷却、解锁条件等）
+            # 国防法五条（101-105）全国各只能执行一次；修订国防法与宣布军队中立只能二选一
             GER_region_panel_entry_button_click_enabled = {
                 check_variable = { GER_region_selected > 0 }
                 NOT = { GER_silesia2_region_locked = yes }   # 第二次西里西亚危机期间
                 OR = {
-                    AND = { check_variable = { v = 101 } has_political_power > 4.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_draft = 1 } } NOT = { check_variable = { GER_dl_R04_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_draft = 1 } } NOT = { check_variable = { GER_dl_R05_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_draft = 1 } } NOT = { check_variable = { GER_dl_R06_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_draft = 1 } } NOT = { check_variable = { GER_dl_R13_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_draft = 1 } } NOT = { check_variable = { GER_dl_R16_days_draft > 0 } } } } }
-                    AND = { check_variable = { v = 102 } has_political_power > 4.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_suppress = 1 } } NOT = { check_variable = { GER_dl_R04_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_suppress = 1 } } NOT = { check_variable = { GER_dl_R05_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_suppress = 1 } } NOT = { check_variable = { GER_dl_R06_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_suppress = 1 } } NOT = { check_variable = { GER_dl_R13_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_suppress = 1 } } NOT = { check_variable = { GER_dl_R16_days_suppress > 0 } } } } }
-                    AND = { check_variable = { v = 103 } has_political_power > 4.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_officers = 1 } } NOT = { check_variable = { GER_dl_R04_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_officers = 1 } } NOT = { check_variable = { GER_dl_R05_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_officers = 1 } } NOT = { check_variable = { GER_dl_R06_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_officers = 1 } } NOT = { check_variable = { GER_dl_R13_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_officers = 1 } } NOT = { check_variable = { GER_dl_R16_days_officers > 0 } } } } }
-                    AND = { check_variable = { v = 104 } has_political_power > 4.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_amend = 1 } } NOT = { check_variable = { GER_dl_R04_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_amend = 1 } } NOT = { check_variable = { GER_dl_R05_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_amend = 1 } } NOT = { check_variable = { GER_dl_R06_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_amend = 1 } } NOT = { check_variable = { GER_dl_R13_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_amend = 1 } } NOT = { check_variable = { GER_dl_R16_days_amend > 0 } } } } }
-                    AND = { check_variable = { v = 105 } has_political_power > 24.99 OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_neutral = 1 } } NOT = { check_variable = { GER_dl_R04_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_neutral = 1 } } NOT = { check_variable = { GER_dl_R05_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_neutral = 1 } } NOT = { check_variable = { GER_dl_R06_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_neutral = 1 } } NOT = { check_variable = { GER_dl_R13_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_neutral = 1 } } NOT = { check_variable = { GER_dl_R16_days_neutral > 0 } } } } }
+                    AND = { check_variable = { v = 101 } has_political_power > 29.99 NOT = { has_country_flag = GER_dl_draft } OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_draft = 1 } } NOT = { check_variable = { GER_dl_R04_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_draft = 1 } } NOT = { check_variable = { GER_dl_R05_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_draft = 1 } } NOT = { check_variable = { GER_dl_R06_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_draft = 1 } } NOT = { check_variable = { GER_dl_R13_days_draft > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_draft = 1 } } NOT = { check_variable = { GER_dl_R16_days_draft > 0 } } } } }
+                    AND = { check_variable = { v = 102 } has_political_power > 29.99 NOT = { has_country_flag = GER_dl_suppress } OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_suppress = 1 } } NOT = { check_variable = { GER_dl_R04_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_suppress = 1 } } NOT = { check_variable = { GER_dl_R05_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_suppress = 1 } } NOT = { check_variable = { GER_dl_R06_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_suppress = 1 } } NOT = { check_variable = { GER_dl_R13_days_suppress > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_suppress = 1 } } NOT = { check_variable = { GER_dl_R16_days_suppress > 0 } } } } }
+                    AND = { check_variable = { v = 103 } has_political_power > 49.99 NOT = { has_country_flag = GER_dl_workers_officers } OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_officers = 1 } } NOT = { check_variable = { GER_dl_R04_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_officers = 1 } } NOT = { check_variable = { GER_dl_R05_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_officers = 1 } } NOT = { check_variable = { GER_dl_R06_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_officers = 1 } } NOT = { check_variable = { GER_dl_R13_days_officers > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_officers = 1 } } NOT = { check_variable = { GER_dl_R16_days_officers > 0 } } } } }
+                    AND = { check_variable = { v = 104 } has_political_power > 49.99 NOT = { has_country_flag = GER_dl_amend } NOT = { has_country_flag = GER_dl_neutral } OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_amend = 1 } } NOT = { check_variable = { GER_dl_R04_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_amend = 1 } } NOT = { check_variable = { GER_dl_R05_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_amend = 1 } } NOT = { check_variable = { GER_dl_R06_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_amend = 1 } } NOT = { check_variable = { GER_dl_R13_days_amend > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_amend = 1 } } NOT = { check_variable = { GER_dl_R16_days_amend > 0 } } } } }
+                    AND = { check_variable = { v = 105 } has_political_power > 4.99 NOT = { has_country_flag = GER_dl_neutral } NOT = { has_country_flag = GER_dl_amend } OR = { AND = { check_variable = { GER_region_selected = 4 } NOT = { check_variable = { GER_dl_R04_neutral = 1 } } NOT = { check_variable = { GER_dl_R04_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 5 } NOT = { check_variable = { GER_dl_R05_neutral = 1 } } NOT = { check_variable = { GER_dl_R05_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 6 } NOT = { check_variable = { GER_dl_R06_neutral = 1 } } NOT = { check_variable = { GER_dl_R06_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 13 } NOT = { check_variable = { GER_dl_R13_neutral = 1 } } NOT = { check_variable = { GER_dl_R13_days_neutral > 0 } } } AND = { check_variable = { GER_region_selected = 16 } NOT = { check_variable = { GER_dl_R16_neutral = 1 } } NOT = { check_variable = { GER_dl_R16_days_neutral > 0 } } } } }
                     AND = { check_variable = { v = 1 } NOT = { check_variable = { GER_region_sel_row_1_days > 0 } } OR = { has_political_power > 9.99 AND = { GER_11_01_Erich_Koch_Weser = { is_hired_as_advisor = yes } has_political_power > 7.49 } } GER_region_action_1_allowed = yes }
                     AND = { check_variable = { v = 2 } NOT = { check_variable = { GER_region_sel_row_2_days > 0 } } OR = { has_political_power > 9.99 AND = { GER_11_01_Erich_Koch_Weser = { is_hired_as_advisor = yes } has_political_power > 7.49 } } GER_region_action_2_allowed = yes }
                     AND = { check_variable = { v = 7 } NOT = { check_variable = { GER_region_sel_row_7_days > 0 } } has_political_power > 14.99 GER_region_action_7_allowed = yes }
@@ -362,7 +364,8 @@ scripted_gui = {
             GER_region_panel_entry_button_click = {
                 if = {
                     limit = { check_variable = { v = 101 } }
-                    add_political_power = -5
+                    add_political_power = -30
+                    set_country_flag = GER_dl_draft
                     if = {
                         limit = { check_variable = { GER_region_selected = 4 } }
                         set_variable = { GER_dl_R04_days_draft = 90 }
@@ -391,7 +394,8 @@ scripted_gui = {
                 }
                 if = {
                     limit = { check_variable = { v = 102 } }
-                    add_political_power = -5
+                    add_political_power = -30
+                    set_country_flag = GER_dl_suppress
                     if = {
                         limit = { check_variable = { GER_region_selected = 4 } }
                         set_variable = { GER_dl_R04_days_suppress = 90 }
@@ -420,7 +424,8 @@ scripted_gui = {
                 }
                 if = {
                     limit = { check_variable = { v = 103 } }
-                    add_political_power = -5
+                    add_political_power = -50
+                    set_country_flag = GER_dl_workers_officers
                     if = {
                         limit = { check_variable = { GER_region_selected = 4 } }
                         set_variable = { GER_dl_R04_days_officers = 90 }
@@ -449,7 +454,8 @@ scripted_gui = {
                 }
                 if = {
                     limit = { check_variable = { v = 104 } }
-                    add_political_power = -5
+                    add_political_power = -50
+                    set_country_flag = GER_dl_amend
                     if = {
                         limit = { check_variable = { GER_region_selected = 4 } }
                         set_variable = { GER_dl_R04_days_amend = 90 }
@@ -478,7 +484,8 @@ scripted_gui = {
                 }
                 if = {
                     limit = { check_variable = { v = 105 } }
-                    add_political_power = -25
+                    add_political_power = -5
+                    set_country_flag = GER_dl_neutral
                     if = {
                         limit = { check_variable = { GER_region_selected = 4 } }
                         set_variable = { GER_dl_R04_days_neutral = 90 }

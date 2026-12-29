@@ -198,6 +198,14 @@ GER_yihui_recalc_preview = {
 		set_variable = { GER_yihui_preview_days = 25 }
 		add_to_variable = { GER_yihui_preview_days = yh_same }
 		add_to_variable = { GER_yihui_preview_days = yh_cross }
+		# 党改革国策《强调纪律》：波鸿代表大会之后行政焦点 -3 天
+		if = {
+			limit = {
+				has_country_flag = GER_party_reform_spirit_granted
+				has_country_flag = GER_prf_done_F04
+			}
+			subtract_from_variable = { GER_yihui_preview_days = 3 }
+		}
 		# 协商惯性 +（派数 - 1）+ 反对党团数 × 1：拉的人越多、越跨阵营，议会越习惯协商
 		set_variable = { GER_yihui_preview_inertia = yh_n }
 		subtract_from_variable = { GER_yihui_preview_inertia = 1 }
@@ -236,8 +244,60 @@ GER_yihui_recalc_preview = {
 	}
 }
 
+# 议程表排序：未解锁的排到最后，其余保持原有先后；顺序没乱时不动数组
+GER_yihui_sort_agenda = {
+	set_temp_variable = { yh_ord_locked = 0 }
+	set_temp_variable = { yh_ord_need = 0 }
+	for_each_loop = {
+		array = GER_yihui_agenda_list
+		value = yh_ord_v
+		index = yh_ord_i
+		if = {
+			limit = { check_variable = { GER_yihui_ag_state^yh_ord_v = 0 } }
+			set_temp_variable = { yh_ord_locked = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { yh_ord_locked = 1 } }
+			set_temp_variable = { yh_ord_need = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { yh_ord_need = 1 } }
+		clear_array = GER_yihui_ord_open
+		clear_array = GER_yihui_ord_locked
+		for_each_loop = {
+			array = GER_yihui_agenda_list
+			value = yh_ord_v
+			index = yh_ord_i
+			if = {
+				limit = { check_variable = { GER_yihui_ag_state^yh_ord_v = 0 } }
+				add_to_array = { array = GER_yihui_ord_locked value = yh_ord_v }
+			}
+			else = {
+				add_to_array = { array = GER_yihui_ord_open value = yh_ord_v }
+			}
+		}
+		clear_array = GER_yihui_agenda_list
+		for_each_loop = {
+			array = GER_yihui_ord_open
+			value = yh_ord_v
+			index = yh_ord_i
+			add_to_array = { array = GER_yihui_agenda_list value = yh_ord_v }
+		}
+		for_each_loop = {
+			array = GER_yihui_ord_locked
+			value = yh_ord_v
+			index = yh_ord_i
+			add_to_array = { array = GER_yihui_agenda_list value = yh_ord_v }
+		}
+		clear_array = GER_yihui_ord_open
+		clear_array = GER_yihui_ord_locked
+	}
+}
+
 # 刷新界面用的显示变量（打开界面、点击、每日计时后都会调用）
 GER_yihui_sync = {
+	GER_yihui_sort_agenda = yes
 	set_variable = { GER_yihui_sel_state = -1 }
 	set_temp_variable = { yh_sid = GER_yihui_selected_agenda }
 	if = {

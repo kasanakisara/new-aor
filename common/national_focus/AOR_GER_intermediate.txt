@@ -363,15 +363,17 @@ focus_tree = {
 		prerequisite = { focus = GER_1920_organize_economic_work }
 		allow_branch = { AOR_GER_1920_economy_visible = yes }
 		completion_reward = {
-			# 200 天限时任务「雄心勃勃的经济计划」：期间 政治点数 +15%、消费品 -10%、效率上限 +5%、效率增长 +5%；结束后获得「经济刚性」
+			# 动态修正「雄心勃勃的经济计划」200 天；结束时由隐藏事件 AOR_GER_economy_1920.2 换成「经济刚性」
 			custom_effect_tooltip = GER_1920_ambitious_plan_tt
-			GER_1920_start_ambitious_plan = yes
+			hidden_effect = { GER_1920_start_ambitious_plan = yes }
 			custom_effect_tooltip = GER_1920_soc_points_15_tt
-			add_to_variable = { GER_socialization_points_pool = 15 }
 			# 反革命行动「联合本国资本」将被削弱（decisions/GER_socialization_automatic.txt 内按旗标减半）
 			custom_effect_tooltip = GER_1920_cr_domestic_capital_weakened_tt
-			set_country_flag = GER_1920_cr_domestic_capital_weakened
-			GER_socialization_refresh_bars = yes
+			hidden_effect = {
+				add_to_variable = { GER_socialization_points_pool = 15 }
+				set_country_flag = GER_1920_cr_domestic_capital_weakened
+				GER_socialization_refresh_bars = yes
+			}
 		}
 	}
 
@@ -385,13 +387,8 @@ focus_tree = {
 		prerequisite = { focus = GER_1920_organize_economic_work }
 		allow_branch = { AOR_GER_1920_economy_visible = yes }
 		completion_reward = {
-			# 解锁计时任务栏
-			custom_effect_tooltip = GER_1920_mission_bar_unlocked_tt
-			set_country_flag = GER_1920_mission_bar_unlocked
-			# 160 天限时任务「减缓阵痛的努力」：期间 稳定 +5%、建设速度 +5%、民用工厂占用 10（由限时精神 GER_1920_soc_commission_work_idea 承担）
-			# 结束后「经济重建成效」追加 每日政治点数 +0.05、每月人口 +3%、适役人口系数 +5%
-			custom_effect_tooltip = GER_1920_slow_counterrev_tt
-			GER_1920_start_slow_counterrev_mission = yes
+			# 160 天限时精神；移除时由 on_remove 给「经济重建成效」追加效果
+			add_timed_idea = { idea = GER_1920_soc_commission_work_idea days = 160 }
 		}
 	}
 
@@ -440,19 +437,21 @@ focus_tree = {
 		prerequisite = { focus = GER_1920_erzberger_reform }
 		allow_branch = { AOR_GER_1920_economy_visible = yes }
 		completion_reward = {
-			# 获得国家精神「税收统一化」：每日政治点数 -0.06、生活消费品 +5%
-			add_ideas = GER_1920_tax_unification
-			custom_effect_tooltip = GER_1920_soc_points_10_tt
-			add_to_variable = { GER_socialization_points_pool = 10 }
-			# 「资产阶级力量 -0.5%」→ 反革命力量 -6/1200
-			custom_effect_tooltip = GER_1920_counterrev_minus_05_tt
-			subtract_from_variable = { GER_socialization_counterrevolution = 6 }
-			GER_socialization_refresh_bars = yes
-			# 若已完成「税收征管权上收」：税收统一化追加 生产效率保持 +5%
+			# 已完成「税收征管权上收」时直接给追加了 生产效率保持 +5% 的版本
 			if = {
 				limit = { has_completed_focus = GER_1920_centralize_tax_collection }
-				custom_effect_tooltip = GER_1920_tax_unification_append_tt
-				swap_ideas = { remove_idea = GER_1920_tax_unification add_idea = GER_1920_tax_unification_plus }
+				add_ideas = GER_1920_tax_unification_plus
+			}
+			else = {
+				add_ideas = GER_1920_tax_unification
+			}
+			custom_effect_tooltip = GER_1920_soc_points_10_tt
+			# 「资产阶级力量 -0.5%」→ 反革命力量 -6/1200
+			custom_effect_tooltip = GER_1920_counterrev_minus_05_tt
+			hidden_effect = {
+				add_to_variable = { GER_socialization_points_pool = 10 }
+				subtract_from_variable = { GER_socialization_counterrevolution = 6 }
+				GER_socialization_refresh_bars = yes
 			}
 		}
 	}
@@ -470,43 +469,49 @@ focus_tree = {
 			add_stability = 0.05
 			add_political_power = 50
 			custom_effect_tooltip = GER_1920_soc_points_20_tt
-			add_to_variable = { GER_socialization_points_pool = 20 }
-			GER_socialization_refresh_bars = yes
+			# 革命工人自行行动冷却 -2 天（GER_soc_auto_daily_tick 按此旗标每天额外扣 1 点）
+			custom_effect_tooltip = GER_1920_worker_cooldown_minus_2_tt
+			# 反革命运动时间 +3 天（复用社会化系统的倒计时延长）
+			custom_effect_tooltip = GER_1920_counter_extend_3_tt
+			hidden_effect = {
+				add_to_variable = { GER_socialization_points_pool = 20 }
+				set_country_flag = GER_1920_worker_cooldown_minus_2
+				GER_soc_auto_extend_counter_3 = yes
+				GER_socialization_refresh_bars = yes
+			}
 			# 若已完成「全国统一税制」：追加 生产效率增长 +5%
 			if = {
 				limit = { has_completed_focus = GER_1920_unified_tax_system }
 				custom_effect_tooltip = GER_1920_econ_recovery_eff_gain_5_tt
-				GER_1920_econ_recovery_add = yes
-				add_to_variable = { GER_econ_rec_efficiency_gain = 0.05 }
+				hidden_effect = {
+					GER_1920_econ_recovery_add = yes
+					add_to_variable = { GER_econ_rec_efficiency_gain = 0.05 }
+				}
 			}
 			# 「雄心勃勃的经济计划」仍在进行：计划追加 消费品 -10%、工厂产出 +10%（随计划一并结束）
 			if = {
 				limit = { has_dynamic_modifier = { modifier = GER_1920_ambitious_plan } }
 				custom_effect_tooltip = GER_1920_plan_append_tt
-				add_to_variable = { GER_1920_ap_cg = -0.10 }
-				add_to_variable = { GER_1920_ap_output = 0.10 }
+				hidden_effect = {
+					add_to_variable = { GER_1920_ap_cg = -0.10 }
+					add_to_variable = { GER_1920_ap_output = 0.10 }
+				}
 			}
 			# 否则：「经济刚性」追加 工厂产出 +5%
 			else = {
 				custom_effect_tooltip = GER_1920_rigidity_append_tt
-				if = {
-					limit = { has_idea = GER_1920_economic_rigidity }
-					swap_ideas = { remove_idea = GER_1920_economic_rigidity add_idea = GER_1920_economic_rigidity_plus }
-				}
-				else = {
+				hidden_effect = {
 					if = {
+						limit = { has_idea = GER_1920_economic_rigidity }
+						swap_ideas = { remove_idea = GER_1920_economic_rigidity add_idea = GER_1920_economic_rigidity_plus }
+					}
+					else_if = {
 						limit = { NOT = { has_idea = GER_1920_economic_rigidity_plus } }
 						# 计划尚未收束时排队，GER_1920_finish_ambitious_plan 结算时补上
 						set_country_flag = GER_1920_rigidity_output_bonus_pending
 					}
 				}
 			}
-			# 革命工人自行行动冷却 -2 天（GER_soc_auto_daily_tick 按此旗标每天额外扣 1 点）
-			custom_effect_tooltip = GER_1920_worker_cooldown_minus_2_tt
-			set_country_flag = GER_1920_worker_cooldown_minus_2
-			# 反革命运动时间 +3 天（复用社会化系统的倒计时延长）
-			custom_effect_tooltip = GER_1920_counter_extend_3_tt
-			GER_soc_auto_extend_counter_3 = yes
 		}
 	}
 
@@ -543,13 +548,15 @@ focus_tree = {
 			add_political_power = 100
 			# 「经济重建成效」追加：地区最大工厂数 +10%、生产效率上限 +5%、生产效率保持 +5%
 			custom_effect_tooltip = GER_1920_econ_recovery_coop_tt
-			GER_1920_econ_recovery_add = yes
-			add_to_variable = { GER_econ_rec_building_slots = 0.10 }
-			add_to_variable = { GER_econ_rec_max_efficiency = 0.05 }
-			add_to_variable = { GER_econ_rec_efficiency_keep = 0.05 }
-			# 玩家将可以选择延缓反革命力量的行动（决议 GER_1920_delay_counter_actions，25 PP，所有 counter 倒计时 +10 天）
+			# 解锁决议 GER_1920_delay_counter_actions（25 PP，所有 counter 倒计时 +10 天）
 			custom_effect_tooltip = GER_1920_can_delay_counter_actions_tt
-			set_country_flag = GER_1920_can_delay_counter_actions
+			hidden_effect = {
+				GER_1920_econ_recovery_add = yes
+				add_to_variable = { GER_econ_rec_building_slots = 0.10 }
+				add_to_variable = { GER_econ_rec_max_efficiency = 0.05 }
+				add_to_variable = { GER_econ_rec_efficiency_keep = 0.05 }
+				set_country_flag = GER_1920_can_delay_counter_actions
+			}
 		}
 	}
 
@@ -598,20 +605,21 @@ focus_tree = {
 		completion_reward = {
 			# 「经济重建成效」追加：生产效率增长 +5%、民用→军工转换花费 -20%、军工→民用转换花费 -20%
 			custom_effect_tooltip = GER_1920_econ_recovery_stats_tt
-			GER_1920_econ_recovery_add = yes
-			add_to_variable = { GER_econ_rec_efficiency_gain = 0.05 }
-			add_to_variable = { GER_econ_rec_civ_to_mil = -0.20 }
-			add_to_variable = { GER_econ_rec_mil_to_civ = -0.20 }
 			# 若已完成「埃尔茨贝格改革」：基础稳定度 +5%、政治点数 +25
 			if = {
 				limit = { has_completed_focus = GER_1920_erzberger_reform }
-				custom_effect_tooltip = GER_1920_stats_erzberger_bonus_tt
 				add_stability = 0.05
 				add_political_power = 25
 			}
-			# 玩家可花费高于「革命工人自行行动」的政治点数来阻止反革命力量的行动（决议 GER_1920_stop_counter_actions，60 PP）
+			# 解锁决议 GER_1920_stop_counter_actions（60 PP）
 			custom_effect_tooltip = GER_1920_can_stop_counter_actions_tt
-			set_country_flag = GER_1920_can_stop_counter_actions
+			hidden_effect = {
+				GER_1920_econ_recovery_add = yes
+				add_to_variable = { GER_econ_rec_efficiency_gain = 0.05 }
+				add_to_variable = { GER_econ_rec_civ_to_mil = -0.20 }
+				add_to_variable = { GER_econ_rec_mil_to_civ = -0.20 }
+				set_country_flag = GER_1920_can_stop_counter_actions
+			}
 		}
 	}
 
@@ -625,11 +633,8 @@ focus_tree = {
 		y = 0
 		cost = 0
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_01
-			hidden_effect = {
-				add_stability = 0.05
-				add_political_power = 50
-			}
+			add_stability = 0.05
+			add_political_power = 50
 			country_event = { id = AOR_GER_after_victory.4 }
 		}
 	}
@@ -638,7 +643,7 @@ focus_tree = {
 	# 分支一：乡村
 	# =====================================================
 	focus = {
-		id = GER_country_problems #田野中的社民党员
+		id = GER_country_problems #社民党人，下乡去！
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_now_what
 		x = -6
@@ -666,9 +671,9 @@ focus_tree = {
 		prerequisite = { focus = GER_country_problems }
 		cancelable = no
 		completion_reward = {
+			add_political_power = 20
 			custom_effect_tooltip = GER_av_tt_04
 			hidden_effect = {
-				add_political_power = 20
 				subtract_from_variable = { GER_socialization_counterrevolution = 36 }
 				GER_socialization_refresh_bars = yes
 				GER_prf_extend_counter_2 = yes
@@ -687,7 +692,7 @@ focus_tree = {
 		prerequisite = { focus = GER_country_problems }
 		completion_reward = {
 			custom_effect_tooltip = GER_av_tt_05
-			hidden_effect = { add_political_power = -15 }
+			add_political_power = -15
 		}
 	}
 
@@ -700,10 +705,10 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_country_problems }
 		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 10
 			custom_effect_tooltip = GER_av_tt_06
 			hidden_effect = {
-				add_stability = 0.05
-				add_political_power = 10
 				GER_prf_discontent_agri_aid = yes
 				set_temp_variable = { yh_agenda = 11 }  # 行政焦点《农业复苏计划》
 				GER_yihui_unlock_agenda = yes
@@ -720,6 +725,12 @@ focus_tree = {
 		cost = 3
 		prerequisite = { focus = GER_social_security_act }
 		prerequisite = { focus = GER_watch_far_right }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_yihui_no_bill_in_deliberation_tt
+				NOT = { check_variable = { GER_yihui_bill_stage = 1 } }
+			}
+		}
 		completion_reward = {
 			custom_effect_tooltip = GER_av_tt_07
 			country_event = { id = AOR_GER_socialization_amendment.1 }
@@ -739,11 +750,9 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_agricultural_subsidy }
 		completion_reward = {
+			add_stability = 0.05
 			custom_effect_tooltip = GER_av_tt_08
-			hidden_effect = {
-				add_stability = 0.05
-				GER_prf_discontent_rescue = yes
-			}
+			hidden_effect = { GER_prf_discontent_rescue = yes }
 		}
 	}
 
@@ -781,9 +790,9 @@ focus_tree = {
 		cost = 1
 		prerequisite = { focus = GER_now_what }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_02
 			add_political_power = 15
-			GER_prf_grant_diplomacy_versatile = yes
+			custom_effect_tooltip = GER_av_tt_02
+			hidden_effect = { GER_prf_grant_diplomacy_versatile = yes }
 		}
 	}
 
@@ -796,7 +805,6 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_trade_with_soviet_russia }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_10
 			country_event = { id = AOR_GER_after_victory.1 }
 		}
 	}
@@ -810,7 +818,6 @@ focus_tree = {
 		cost = 3
 		prerequisite = { focus = GER_trade_with_soviet_russia }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_11
 			country_event = { id = AOR_GER_after_victory.2 }
 		}
 	}
@@ -824,7 +831,6 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_trade_with_soviet_russia }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_12
 			country_event = { id = AOR_GER_after_victory.3 }
 		}
 	}
@@ -838,11 +844,8 @@ focus_tree = {
 		cost = 1
 		prerequisite = { focus = GER_traders_are_welcomed }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_13
-			hidden_effect = {
-				add_stability = -0.03
-				add_political_power = 15
-			}
+			add_stability = -0.03
+			add_political_power = 15
 			GER_prf_add_reparations_relief = yes
 		}
 	}
@@ -870,11 +873,8 @@ focus_tree = {
 		cost = 1
 		prerequisite = { focus = GER_diplomacy_placeholder_1 }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_15
-			hidden_effect = {
-				add_stability = -0.05
-				add_political_power = 100
-			}
+			add_stability = -0.05
+			add_political_power = 100
 		}
 	}
 
@@ -891,8 +891,8 @@ focus_tree = {
 		prerequisite = { focus = GER_now_what }
 		completion_reward = {
 			custom_effect_tooltip = GER_av_tt_16
+			add_political_power = 50
 			hidden_effect = {
-				add_political_power = 50
 				GER_region_open_map_keep_values = yes  # 地区博弈全图开放：已开放地区的数值原样保留
 			}
 			country_event = { id = AOR_GER_after_victory.5 }
@@ -900,7 +900,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_coastal_city_expansion #独立的“亚历山大港“
+		id = GER_coastal_city_expansion #独立的“亚历山大港”
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = -2
@@ -919,7 +919,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GER_ruhr_coordination #为“近西班牙“组建议会
+		id = GER_ruhr_coordination #为“近西班牙”组建议会
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = 0
@@ -927,14 +927,13 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_qu_pulushi }
 		completion_reward = {
-			custom_effect_tooltip = GER_av_tt_18
-			set_country_flag = GER_prf_ruhr_mission_active
-			activate_mission = GER_prf_ruhr_mission
+			# 42 天限时精神「调整地区的努力」；移除时由 on_remove 给科隆市与右岸莱茵兰「新生的鲁尔」
+			add_timed_idea = { idea = GER_prf_ruhr_effort_idea days = 42 }
 		}
 	}
 
 	focus = {
-		id = GER_bavaria_reorganization #安抚“高卢人“
+		id = GER_bavaria_reorganization #安抚“高卢人”
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = 2
@@ -942,17 +941,15 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = GER_qu_pulushi }
 		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
 			custom_effect_tooltip = GER_av_tt_19
-			hidden_effect = {
-				add_stability = 0.05
-				add_political_power = 50
-				GER_prf_bavaria_buff = yes
-			}
+			hidden_effect = { GER_prf_bavaria_buff = yes }
 		}
 	}
 
 	focus = {
-		id = GER_yao_zao_fan_a #稳定西南
+		id = GER_yao_zao_fan_a #戡平“叙利亚”
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = -1
@@ -962,11 +959,9 @@ focus_tree = {
 		prerequisite = { focus = GER_ruhr_coordination }
 		cancelable = no
 		completion_reward = {
+			add_political_power = -10
 			custom_effect_tooltip = GER_av_tt_20
-			hidden_effect = {
-				add_political_power = -10
-				GER_prf_lock_counters_45 = yes
-			}
+			hidden_effect = { GER_prf_lock_counters_45 = yes }
 		}
 	}
 
@@ -981,16 +976,14 @@ focus_tree = {
 		prerequisite = { focus = GER_bavaria_reorganization }
 		cancelable = no
 		completion_reward = {
+			add_political_power = -15
 			custom_effect_tooltip = GER_av_tt_21
-			hidden_effect = {
-				add_political_power = -15
-				GER_prf_lock_counters_70 = yes
-			}
+			hidden_effect = { GER_prf_lock_counters_70 = yes }
 		}
 	}
 
 	focus = {
-		id = GER_combine_the_companies #组建托拉斯
+		id = GER_combine_the_companies #组建生产的“元老院”
 		allow_branch = { AOR_GER_post_victory_visible = yes }
 		relative_position_id = GER_qu_pulushi
 		x = 0
@@ -1000,8 +993,7 @@ focus_tree = {
 		prerequisite = { focus = GER_support_agri_workers }
 		completion_reward = {
 			custom_effect_tooltip = GER_av_tt_22
-			set_country_flag = GER_prf_trust_mission_active
-			activate_mission = GER_prf_trust_mission
+			add_timed_idea = { idea = GER_prf_trust_prepare_idea days = 70 }
 		}
 	}
 
@@ -1052,12 +1044,10 @@ focus_tree = {
 		prerequisite = { focus = GER_wait_for_results }
 		completion_reward = {
 			custom_effect_tooltip = GER_p4_tt_01
-			hidden_effect = {
-				add_stability = 0.05
-				add_war_support = -0.05
-				add_political_power = 35
-				GER_soc_extend_all_counters_21 = yes
-			}
+			hidden_effect = { GER_soc_extend_all_counters_21 = yes }
+			add_stability = 0.05
+			add_war_support = -0.05
+			add_political_power = 35
 		}
 	}
 
@@ -1309,7 +1299,10 @@ focus_tree = {
 
 	# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 	# 党改革与波鸿代表大会（20 节点 · 3 组互斥 · 手动上限 16 项 · 满配 49 点）
-	# model：cost = 0 点数直兑；available 校验改革点数；select_effect 扣点并记账
+	# model：cost = 0 点数直兑。扣点和记账都在 GER_prf_buy_Fxx（只扣一次）
+	# 国策槽空着：选中即扣点并当场完成（select_effect）
+	# 国策槽被占用：点「跳过」扣点兑换，不影响进行中的国策（bypass；引擎不发 completion_reward，所以事件写在 bypass_effect 里）
+	# available 认已付款的旗标，扣点后点数不足也不会被取消
 	# 效果全部在 1920.9.4 结算时并入独立党改革动态民族精神，故 completion_reward 只触发事件
 	# 分歧一：集中制 / 联邦制　分歧二：革命的核心 / 运动台柱　分歧三：小心维持 / 不能畏畏缩缩
 	# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
@@ -1331,31 +1324,61 @@ focus_tree = {
 		id = GER_Improve_the_Partys_central_organizations
 		icon = GFX_GER_Improve_the_Partys_central_organizations
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 0
 		y = 1
 		prerequisite = { focus = GER_Bochum_General_Assembly }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_3
-				check_variable = {
-					var = GER_party_reform_points
-					value = 3
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F02
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F02
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Bochum_General_Assembly
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F02 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 3 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F02
+			hidden_effect = {
+				GER_prf_buy_F02 = yes
+				complete_national_focus = GER_Improve_the_Partys_central_organizations
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_3
 			custom_effect_tooltip = GER_prf_tt_F02
 		}
 	}
@@ -1365,31 +1388,62 @@ focus_tree = {
 		id = GER_Encourage_grassroots_participation
 		icon = GFX_GER_Encourage_grassroots_participation
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -4
 		y = 1
 		prerequisite = { focus = GER_Bochum_General_Assembly }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_3
-				check_variable = {
-					var = GER_party_reform_points
-					value = 3
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F03
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F03
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Bochum_General_Assembly
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F03 = yes
+				country_event = { id = AOR_GER_bochum_congress.9 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 3 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F03
+			hidden_effect = {
+				GER_prf_buy_F03 = yes
+				complete_national_focus = GER_Encourage_grassroots_participation
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_3
 			custom_effect_tooltip = GER_prf_tt_F03
 			country_event = { id = AOR_GER_bochum_congress.9 }
 		}
@@ -1400,31 +1454,62 @@ focus_tree = {
 		id = GER_Emphasize_discipline
 		icon = GFX_GER_Emphasize_discipline
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 0
 		y = 3
 		prerequisite = { focus = GER_Improve_the_Partys_central_organizations }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F04
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F04
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Improve_the_Partys_central_organizations
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F04 = yes
+				country_event = { id = AOR_GER_bochum_congress.10 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F04
+			hidden_effect = {
+				GER_prf_buy_F04 = yes
+				complete_national_focus = GER_Emphasize_discipline
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F04
 			country_event = { id = AOR_GER_bochum_congress.10 }
 		}
@@ -1435,6 +1520,8 @@ focus_tree = {
 		id = GER_adopt_a_centralized_system
 		icon = GFX_GER_adopt_a_centralized_system
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -1
@@ -1442,26 +1529,54 @@ focus_tree = {
 		prerequisite = { focus = GER_Improve_the_Partys_central_organizations }
 		mutually_exclusive = { focus = GER_adopt_a_federal_system }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_4
-				check_variable = {
-					var = GER_party_reform_points
-					value = 4
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F05
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F05
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Improve_the_Partys_central_organizations
+				NOT = { has_completed_focus = GER_adopt_a_federal_system }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F05 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 4 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F05
-			set_country_flag = GER_party_reform_grp1_central
+			hidden_effect = {
+				GER_prf_buy_F05 = yes
+				complete_national_focus = GER_adopt_a_centralized_system
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_4
 			custom_effect_tooltip = GER_prf_tt_F05
 		}
 	}
@@ -1471,6 +1586,8 @@ focus_tree = {
 		id = GER_adopt_a_federal_system
 		icon = GFX_GER_adopt_a_federal_system
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 1
@@ -1478,25 +1595,54 @@ focus_tree = {
 		prerequisite = { focus = GER_Improve_the_Partys_central_organizations }
 		mutually_exclusive = { focus = GER_adopt_a_centralized_system }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F06
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F06
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Improve_the_Partys_central_organizations
+				NOT = { has_completed_focus = GER_adopt_a_centralized_system }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F06 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F06
+			hidden_effect = {
+				GER_prf_buy_F06 = yes
+				complete_national_focus = GER_adopt_a_federal_system
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F06
 		}
 	}
@@ -1506,32 +1652,62 @@ focus_tree = {
 		id = GER_Proactive_strategy
 		icon = GFX_GER_Proactive_strategy
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 4
 		y = 1
 		prerequisite = { focus = GER_Bochum_General_Assembly }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_5
-				check_variable = {
-					var = GER_party_reform_points
-					value = 5
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F07
+					check_variable = {
+						var = GER_party_reform_points
+						value = 5
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F07
+					check_variable = {
+						var = GER_party_reform_points
+						value = 5
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Bochum_General_Assembly
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F07 = yes
+				country_event = { id = AOR_GER_bochum_congress.11 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 5 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F07
-			set_country_flag = GER_party_reform_key_proactive
+			hidden_effect = {
+				GER_prf_buy_F07 = yes
+				complete_national_focus = GER_Proactive_strategy
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_5
 			custom_effect_tooltip = GER_prf_tt_F07
 			country_event = { id = AOR_GER_bochum_congress.11 }
 		}
@@ -1542,6 +1718,8 @@ focus_tree = {
 		id = GER_Together_as_the_pillars_of_the_socialist_movement
 		icon = GFX_GER_Together_as_the_pillars_of_the_socialist_movement
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 1
@@ -1549,25 +1727,54 @@ focus_tree = {
 		prerequisite = { focus = GER_Emphasize_discipline }
 		mutually_exclusive = { focus = GER_The_Party_is_the_core_of_the_revolution }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F08
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F08
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Emphasize_discipline
+				NOT = { has_completed_focus = GER_The_Party_is_the_core_of_the_revolution }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F08 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F08
+			hidden_effect = {
+				GER_prf_buy_F08 = yes
+				complete_national_focus = GER_Together_as_the_pillars_of_the_socialist_movement
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F08
 		}
 	}
@@ -1577,6 +1784,8 @@ focus_tree = {
 		id = GER_The_Party_is_the_core_of_the_revolution
 		icon = GFX_GER_The_Party_is_the_core_of_the_revolution
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -1
@@ -1584,26 +1793,54 @@ focus_tree = {
 		prerequisite = { focus = GER_Emphasize_discipline }
 		mutually_exclusive = { focus = GER_Together_as_the_pillars_of_the_socialist_movement }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_4
-				check_variable = {
-					var = GER_party_reform_points
-					value = 4
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F09
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F09
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Emphasize_discipline
+				NOT = { has_completed_focus = GER_Together_as_the_pillars_of_the_socialist_movement }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F09 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 4 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F09
-			set_country_flag = GER_party_reform_grp2_core
+			hidden_effect = {
+				GER_prf_buy_F09 = yes
+				complete_national_focus = GER_The_Party_is_the_core_of_the_revolution
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_4
 			custom_effect_tooltip = GER_prf_tt_F09
 		}
 	}
@@ -1613,6 +1850,8 @@ focus_tree = {
 		id = GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained
 		icon = GFX_GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 3
@@ -1620,25 +1859,55 @@ focus_tree = {
 		prerequisite = { focus = GER_Proactive_strategy }
 		mutually_exclusive = { focus = GER_The_struggle_to_build_socialism_cant_be_timid }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F10
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F10
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Proactive_strategy
+				NOT = { has_completed_focus = GER_The_struggle_to_build_socialism_cant_be_timid }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F10 = yes
+				country_event = { id = AOR_GER_bochum_congress.12 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F10
+			hidden_effect = {
+				GER_prf_buy_F10 = yes
+				complete_national_focus = GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F10
 			country_event = { id = AOR_GER_bochum_congress.12 }
 		}
@@ -1649,6 +1918,8 @@ focus_tree = {
 		id = GER_The_struggle_to_build_socialism_cant_be_timid
 		icon = GFX_GER_The_struggle_to_build_socialism_cant_be_timid
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 5
@@ -1656,26 +1927,55 @@ focus_tree = {
 		prerequisite = { focus = GER_Proactive_strategy }
 		mutually_exclusive = { focus = GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_3
-				check_variable = {
-					var = GER_party_reform_points
-					value = 3
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F11
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F11
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Proactive_strategy
+				NOT = { has_completed_focus = GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F11 = yes
+				country_event = { id = AOR_GER_bochum_congress.13 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 3 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F11
-			set_country_flag = GER_party_reform_grp3_timid
+			hidden_effect = {
+				GER_prf_buy_F11 = yes
+				complete_national_focus = GER_The_struggle_to_build_socialism_cant_be_timid
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_3
 			custom_effect_tooltip = GER_prf_tt_F11
 			country_event = { id = AOR_GER_bochum_congress.13 }
 		}
@@ -1686,31 +1986,61 @@ focus_tree = {
 		id = GER_Oppose_chauvinism_and_militarism
 		icon = GFX_GER_Oppose_chauvinism_and_militarism
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 4
 		y = 3
 		prerequisite = { focus = GER_Proactive_strategy }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F12
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F12
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Proactive_strategy
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F12 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F12
+			hidden_effect = {
+				GER_prf_buy_F12 = yes
+				complete_national_focus = GER_Oppose_chauvinism_and_militarism
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F12
 		}
 	}
@@ -1720,31 +2050,62 @@ focus_tree = {
 		id = GER_Encourage_youth_organizations
 		icon = GFX_GER_Encourage_youth_organizations
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -5
 		y = 2
 		prerequisite = { focus = GER_Encourage_grassroots_participation }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F13
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F13
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Encourage_grassroots_participation
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F13 = yes
+				country_event = { id = AOR_GER_bochum_congress.19 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F13
+			hidden_effect = {
+				GER_prf_buy_F13 = yes
+				complete_national_focus = GER_Encourage_youth_organizations
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F13
 			country_event = { id = AOR_GER_bochum_congress.19 }
 		}
@@ -1755,31 +2116,61 @@ focus_tree = {
 		id = GER_Attract_non_socialist_workers
 		icon = GFX_GER_Attract_non_socialist_workers
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -3
 		y = 4
 		prerequisite = { focus = GER_The_Alliance_of_Mental_and_Physical_Workers }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F14
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F14
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_The_Alliance_of_Mental_and_Physical_Workers
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F14 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F14
+			hidden_effect = {
+				GER_prf_buy_F14 = yes
+				complete_national_focus = GER_Attract_non_socialist_workers
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F14
 		}
 	}
@@ -1789,31 +2180,62 @@ focus_tree = {
 		id = GER_Support_women_organizations
 		icon = GFX_GER_Support_women_organizations
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -3
 		y = 2
 		prerequisite = { focus = GER_Encourage_grassroots_participation }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_2
-				check_variable = {
-					var = GER_party_reform_points
-					value = 2
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F15
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F15
+					check_variable = {
+						var = GER_party_reform_points
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Encourage_grassroots_participation
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F15 = yes
+				country_event = { id = AOR_GER_bochum_congress.20 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 2 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F15
+			hidden_effect = {
+				GER_prf_buy_F15 = yes
+				complete_national_focus = GER_Support_women_organizations
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_2
 			custom_effect_tooltip = GER_prf_tt_F15
 			country_event = { id = AOR_GER_bochum_congress.20 }
 		}
@@ -1824,6 +2246,8 @@ focus_tree = {
 		id = GER_The_partys_organization_is_being_redirected
 		icon = GFX_GER_The_partys_organization_is_being_redirected
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 0
@@ -1833,26 +2257,54 @@ focus_tree = {
 			focus = GER_Together_as_the_pillars_of_the_socialist_movement 
 		}
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_5
-				check_variable = {
-					var = GER_party_reform_points
-					value = 5
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F16
+					check_variable = {
+						var = GER_party_reform_points
+						value = 5
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F16
+					check_variable = {
+						var = GER_party_reform_points
+						value = 5
+						compare = greater_than_or_equals
+					}
+				}
+				OR = { has_completed_focus = GER_The_Party_is_the_core_of_the_revolution has_completed_focus = GER_Together_as_the_pillars_of_the_socialist_movement }
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F16 = yes
+				country_event = { id = AOR_GER_bochum_congress.14 }
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 5 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F16
-			set_country_flag = GER_party_reform_key_reorg
+			hidden_effect = {
+				GER_prf_buy_F16 = yes
+				complete_national_focus = GER_The_partys_organization_is_being_redirected
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_5
 			custom_effect_tooltip = GER_prf_tt_F16
 			country_event = { id = AOR_GER_bochum_congress.14 }
 		}
@@ -1863,31 +2315,61 @@ focus_tree = {
 		id = GER_Unite_the_unemployed
 		icon = GFX_GER_Unite_the_unemployed
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -5
 		y = 4
 		prerequisite = { focus = GER_The_Alliance_of_Mental_and_Physical_Workers }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_1
-				check_variable = {
-					var = GER_party_reform_points
-					value = 1
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F17
+					check_variable = {
+						var = GER_party_reform_points
+						value = 1
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F17
+					check_variable = {
+						var = GER_party_reform_points
+						value = 1
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_The_Alliance_of_Mental_and_Physical_Workers
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F17 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 1 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F17
+			hidden_effect = {
+				GER_prf_buy_F17 = yes
+				complete_national_focus = GER_Unite_the_unemployed
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_1
 			custom_effect_tooltip = GER_prf_tt_F17
 		}
 	}
@@ -1897,32 +2379,61 @@ focus_tree = {
 		id = GER_Reaffirm_the_goal_of_the_dictatorship_of_the_proletariat
 		icon = GFX_GER_Reaffirm_the_goal_of_the_dictatorship_of_the_proletariat
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 5
 		y = 4
 		prerequisite = { focus = GER_Oppose_chauvinism_and_militarism }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_4
-				check_variable = {
-					var = GER_party_reform_points
-					value = 4
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F18
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F18
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Oppose_chauvinism_and_militarism
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F18 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 4 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F18
-			set_country_flag = GER_party_reform_key_dictatorship
+			hidden_effect = {
+				GER_prf_buy_F18 = yes
+				complete_national_focus = GER_Reaffirm_the_goal_of_the_dictatorship_of_the_proletariat
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_4
 			custom_effect_tooltip = GER_prf_tt_F18
 		}
 	}
@@ -1932,31 +2443,61 @@ focus_tree = {
 		id = GER_The_Alliance_of_Mental_and_Physical_Workers
 		icon = GFX_GER_The_Alliance_of_Mental_and_Physical_Workers
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = -4
 		y = 3
 		prerequisite = { focus = GER_Encourage_grassroots_participation }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_3
-				check_variable = {
-					var = GER_party_reform_points
-					value = 3
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F19
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F19
+					check_variable = {
+						var = GER_party_reform_points
+						value = 3
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Encourage_grassroots_participation
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F19 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 3 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F19
+			hidden_effect = {
+				GER_prf_buy_F19 = yes
+				complete_national_focus = GER_The_Alliance_of_Mental_and_Physical_Workers
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_3
 			custom_effect_tooltip = GER_prf_tt_F19
 		}
 	}
@@ -1966,31 +2507,61 @@ focus_tree = {
 		id = GER_Establish_an_alliance_with_the_peasants
 		icon = GFX_GER_Establish_an_alliance_with_the_peasants
 		cost = 0
+		cancel_if_invalid = no
+		cancelable = yes
 		allow_branch = { AOR_GER_party_reform_visible = yes }
 		relative_position_id = GER_Bochum_General_Assembly
 		x = 3
 		y = 4
 		prerequisite = { focus = GER_Oppose_chauvinism_and_militarism }
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_prf_req_active
-				has_country_flag = GER_party_reform_active
+			if = {
+				limit = { NOT = { has_country_flag = GER_party_reform_active } }
+				custom_trigger_tooltip = {
+					tooltip = GER_prf_req_active
+					has_country_flag = GER_party_reform_active
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = GER_prf_req_points_4
-				check_variable = {
-					var = GER_party_reform_points
-					value = 4
-					compare = greater_than_or_equals
+				OR = {
+					has_country_flag = GER_prf_done_F20
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
 				}
 			}
 		}
+		bypass = {
+			hidden_trigger = {
+				has_country_flag = GER_party_reform_active
+				OR = {
+					has_country_flag = GER_prf_done_F20
+					check_variable = {
+						var = GER_party_reform_points
+						value = 4
+						compare = greater_than_or_equals
+					}
+				}
+				has_completed_focus = GER_Oppose_chauvinism_and_militarism
+			}
+		}
+		enable_automatic_bypass = no
+		bypass_effect = {
+			hidden_effect = {
+				GER_prf_buy_F20 = yes
+			}
+		}
 		select_effect = {
-			subtract_from_variable = { GER_party_reform_points = 4 }
-			add_to_variable = { GER_party_reform_completed_count = 1 }
-			set_country_flag = GER_prf_done_F20
+			hidden_effect = {
+				GER_prf_buy_F20 = yes
+				complete_national_focus = GER_Establish_an_alliance_with_the_peasants
+			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = GER_prf_buy_tt_4
 			custom_effect_tooltip = GER_prf_tt_F20
 		}
 	}

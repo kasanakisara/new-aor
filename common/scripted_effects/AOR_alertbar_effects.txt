@@ -1,0 +1,871 @@
+########################################################################
+# AOR 自定义顶栏提醒栏 · 核心通用框架与德国（GER）同步逻辑
+# 仿照 TNO TNO_alertbar 架构设计，支持任意国家/机制扩展
+#
+# ID 编号表（德国 GER）：
+#   1  = 重大立法正在进行（审议 / 表决）
+#   2  = 议会行政焦点空闲
+#   3  = 国中之国有新情况（事件驱动，打开即消，绝不常驻）
+#   4  = 巴伐利亚危机
+#   5  = 第一次西里西亚危机
+#   6  = 第二次西里西亚危机
+#   7  = 国防法危机
+#   8  = 国中之国：反革命秘密抵抗行动
+#   9  = 党改革运动正在进行
+#   10 = 工会竞争 / 改革正在进行
+#   11 = 工厂委员会 / 社会化修正案群众运动
+#   12 = 地区粮食工作（初启 / 粮食不足 / 农业下滑预警）
+#   13 = SPD 党内团结度过低预警
+#   14 = SPD 党史新篇章解锁（一次性，打开即消）
+#   15 = 党的征召（塔罗牌可抽取 / 待使用）
+#   16 = 德国内战：军区武装可整编 / 待下放
+#   20..29 = 社会化运动 10 部门专属提醒：
+#     20 铁路运输 | 21 采矿业 | 22 电力业 | 23 银行业 | 24 军事工业
+#     25 金属加工 | 26 化学工业 | 27 电气工业 | 28 造船工业 | 29 农业
+########################################################################
+
+AOR_initialize_alerts = {
+	clear_array = AOR_alerts
+	clear_array = AOR_alert_suppressed_ids
+	clear_array = AOR_alert_suppressed_days
+	set_variable = { AOR_alertbar_dirty = 0 }
+	AOR_alert_update_gui = yes
+}
+
+AOR_alert_update_gui = {
+	if = {
+		limit = { is_ai = no }
+		add_to_variable = { AOR_alertbar_dirty = 0.001 }
+	}
+}
+
+# 添加提醒（若未被右键暂隐且尚未在队列中）
+# 调用前设置：set_temp_variable = { alert_id = <ID> }
+AOR_add_alert_unless_exists = {
+	if = {
+		limit = {
+			NOT = { is_in_array = { AOR_alerts = alert_id } }
+			NOT = { is_in_array = { AOR_alert_suppressed_ids = alert_id } }
+		}
+		add_to_array = { array = AOR_alerts value = alert_id }
+		AOR_alert_update_gui = yes
+	}
+}
+
+# 强制添加提醒（忽略暂隐表，常用于重要状态升级或调试预览）
+AOR_add_alert_force = {
+	AOR_unsuppress_alert = yes
+	if = {
+		limit = { NOT = { is_in_array = { AOR_alerts = alert_id } } }
+		add_to_array = { array = AOR_alerts value = alert_id }
+		AOR_alert_update_gui = yes
+	}
+}
+
+# 移除指定 ID 的全部提醒
+AOR_remove_alert = {
+	set_temp_variable = { aor_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { aor_idx < AOR_alerts^num } }
+		if = {
+			limit = { check_variable = { AOR_alerts^aor_idx = alert_id } }
+			remove_from_array = { array = AOR_alerts index = aor_idx }
+			subtract_from_temp_variable = { aor_idx = 1 }
+			set_temp_variable = { aor_removed = 1 }
+		}
+		add_to_temp_variable = { aor_idx = 1 }
+	}
+	if = {
+		limit = { check_variable = { aor_removed = 1 } }
+		AOR_alert_update_gui = yes
+	}
+}
+
+# 解除指定 ID 的暂隐状态
+AOR_unsuppress_alert = {
+	set_temp_variable = { aor_sidx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { aor_sidx < AOR_alert_suppressed_ids^num } }
+		if = {
+			limit = { check_variable = { AOR_alert_suppressed_ids^aor_sidx = alert_id } }
+			remove_from_array = { array = AOR_alert_suppressed_ids index = aor_sidx }
+			remove_from_array = { array = AOR_alert_suppressed_days index = aor_sidx }
+			subtract_from_temp_variable = { aor_sidx = 1 }
+		}
+		add_to_temp_variable = { aor_sidx = 1 }
+	}
+}
+
+# 每日递减暂隐天数
+AOR_alert_suppression_daily_tick = {
+	set_temp_variable = { aor_sidx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { aor_sidx < AOR_alert_suppressed_ids^num } }
+		subtract_from_variable = { AOR_alert_suppressed_days^aor_sidx = 1 }
+		if = {
+			limit = { check_variable = { AOR_alert_suppressed_days^aor_sidx < 1 } }
+			remove_from_array = { array = AOR_alert_suppressed_ids index = aor_sidx }
+			remove_from_array = { array = AOR_alert_suppressed_days index = aor_sidx }
+			subtract_from_temp_variable = { aor_sidx = 1 }
+		}
+		add_to_temp_variable = { aor_sidx = 1 }
+	}
+}
+
+# ==================== 左键点击路由 ====================
+AOR_alert_click = {
+	# 1: 重大立法正在进行 -> 打开议会并直接定位重大立法窗口
+	if = {
+		limit = { check_variable = { alert_id = 1 } }
+		GER_Reichstag_initialize = yes
+		set_country_flag = GER_main_GUI_open
+		set_country_flag = GER_yihui_bill_open
+		clr_country_flag = GER_yihui_laws_open
+		add_to_variable = { GER_yihui_bill_dirty = 1 }
+	}
+	# 2: 议会行政焦点空闲 -> 打开议会主界面
+	else_if = {
+		limit = { check_variable = { alert_id = 2 } }
+		GER_Reichstag_initialize = yes
+		set_country_flag = GER_main_GUI_open
+		clr_country_flag = GER_yihui_bill_open
+		clr_country_flag = GER_yihui_laws_open
+		add_to_variable = { GER_yihui_bill_dirty = 1 }
+	}
+	# 3: 国中之国有新情况 -> 打开地区博弈并立刻消除该一次性提醒
+	else_if = {
+		limit = { check_variable = { alert_id = 3 } }
+		set_country_flag = GER_region_game_open
+		GER_region_game_sync_frames = yes
+		GER_region_game_sync_selected = yes
+		AOR_GER_clear_region_news_alert = yes
+	}
+	# 4: 巴伐利亚危机 -> 打开地区博弈并选中巴伐利亚(9)
+	else_if = {
+		limit = { check_variable = { alert_id = 4 } }
+		set_country_flag = GER_region_game_open
+		set_variable = { GER_region_selected = 9 }
+		GER_region_game_sync_frames = yes
+		GER_region_game_sync_selected = yes
+	}
+	# 5 / 6: 第一次 / 第二次西里西亚危机 -> 打开地区博弈并选中西里西亚(7)
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { alert_id = 5 }
+				check_variable = { alert_id = 6 }
+			}
+		}
+		set_country_flag = GER_region_game_open
+		set_variable = { GER_region_selected = 7 }
+		GER_region_game_sync_frames = yes
+		GER_region_game_sync_selected = yes
+	}
+	# 7: 国防法危机 -> 打开地区博弈
+	else_if = {
+		limit = { check_variable = { alert_id = 7 } }
+		set_country_flag = GER_region_game_open
+		GER_region_game_sync_frames = yes
+		GER_region_game_sync_selected = yes
+	}
+	# 8: 国中之国反革命秘密抵抗 -> 打开地区博弈并自动定位倒计时最紧急的地区
+	else_if = {
+		limit = { check_variable = { alert_id = 8 } }
+		set_country_flag = GER_region_game_open
+		if = {
+			limit = { check_variable = { AOR_cr_urgent_region > 0 } }
+			set_variable = { GER_region_selected = AOR_cr_urgent_region }
+		}
+		GER_region_game_sync_frames = yes
+		GER_region_game_sync_selected = yes
+	}
+	# 14: SPD 党史新篇章解锁 -> 打开党史面板并立刻标为已读
+	else_if = {
+		limit = { check_variable = { alert_id = 14 } }
+		set_country_flag = GER_SPD_history_open
+		AOR_GER_clear_spd_history_alert = yes
+	}
+	# 15: 党的征召（塔罗牌） -> 直接打开塔罗牌界面
+	else_if = {
+		limit = { check_variable = { alert_id = 15 } }
+		clr_country_flag = AOR_tarot_test_open
+		AOR_tarot_refresh_draw_state = yes
+		set_country_flag = AOR_tarot_flight_open
+		clr_country_flag = AOR_tarot_album_open
+		clr_country_flag = AOR_tarot_suits_open
+	}
+	# 16: 德国内战军区武装 -> 直接打开军区界面
+	else_if = {
+		limit = { check_variable = { alert_id = 16 } }
+		set_country_flag = MIL_open
+		clr_country_flag = MIL_overview_open
+		MIL_mp_sync = yes
+	}
+	# 其余挂在原版决议界面的提醒（9,10,11,12,13,20..29）：左键无额外副作用，悬停提示引导按 Shift+Q
+	AOR_alert_update_gui = yes
+}
+
+# ==================== 右键暂隐 / 关闭 ====================
+AOR_alert_right_click = {
+	# 先从展示数组移除
+	remove_from_array = { array = AOR_alerts index = alert_idx }
+
+	# 若是“国中之国新情况”(3) 或 “党史新篇章”(14)，直接清除对应未读状态
+	if = {
+		limit = { check_variable = { alert_id = 3 } }
+		clr_country_flag = AOR_alert_region_news_unread
+	}
+	else_if = {
+		limit = { check_variable = { alert_id = 14 } }
+		clr_country_flag = AOR_alert_spd_history_unread
+		if = {
+			limit = { has_country_flag = GER_party_reform_congress_done }
+			set_country_flag = AOR_alert_spd_history_1920_seen
+		}
+	}
+	else_if = {
+		limit = { check_variable = { alert_id = 12 } }
+		set_country_flag = AOR_alert_agri_intro_seen
+	}
+
+	# 根据提醒类型设置右键暂隐天数（0 = 一次性提醒无需进抑制表）
+	set_temp_variable = { aor_sup_days = 14 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { alert_id = 3 }
+				check_variable = { alert_id = 14 }
+			}
+		}
+		set_temp_variable = { aor_sup_days = 0 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { alert_id = 1 }
+				check_variable = { alert_id = 4 }
+				check_variable = { alert_id = 5 }
+				check_variable = { alert_id = 6 }
+				check_variable = { alert_id = 7 }
+				check_variable = { alert_id = 8 }
+				check_variable = { alert_id = 11 }
+				check_variable = { alert_id = 16 }
+			}
+		}
+		set_temp_variable = { aor_sup_days = 7 }
+	}
+
+	if = {
+		limit = {
+			check_variable = { aor_sup_days > 0 }
+			NOT = { is_in_array = { AOR_alert_suppressed_ids = alert_id } }
+		}
+		add_to_array = { array = AOR_alert_suppressed_ids value = alert_id }
+		add_to_array = { array = AOR_alert_suppressed_days value = aor_sup_days }
+	}
+	AOR_alert_update_gui = yes
+}
+
+# ==================== 便捷外部接口（供其他事件 / 按钮调用） ====================
+AOR_GER_clear_region_news_alert = {
+	clr_country_flag = AOR_alert_region_news_unread
+	set_temp_variable = { alert_id = 3 }
+	AOR_remove_alert = yes
+}
+
+AOR_GER_clear_spd_history_alert = {
+	clr_country_flag = AOR_alert_spd_history_unread
+	if = {
+		limit = { has_country_flag = GER_party_reform_congress_done }
+		set_country_flag = AOR_alert_spd_history_1920_seen
+	}
+	set_temp_variable = { alert_id = 14 }
+	AOR_remove_alert = yes
+}
+
+# 未来每当新增 SPD 党史条目解锁时，只需在对应事件/国策调用此 effect 即可自动弹顶栏提醒
+AOR_GER_notify_spd_history_update = {
+	set_country_flag = AOR_alert_spd_history_unread
+	set_temp_variable = { alert_id = 14 }
+	AOR_add_alert_force = yes
+}
+
+# ==================== 德国（GER）每日全量同步逻辑 ====================
+AOR_GER_sync_alerts = {
+	if = {
+		limit = {
+			original_tag = GER
+			is_ai = no
+			NOT = { has_country_flag = AOR_alertbar_debug_lock }
+		}
+
+		# ---------- [1] 重大立法正在进行 ----------
+		if = {
+			limit = {
+				check_variable = { GER_yihui_bill_id > 0 }
+				OR = {
+					check_variable = { GER_yihui_bill_stage = 1 }
+					check_variable = { GER_yihui_bill_stage = 2 }
+				}
+			}
+			# 新法案启动或审议转入表决时自动解除暂隐
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { AOR_prev_bill_id = GER_yihui_bill_id } }
+						NOT = { check_variable = { AOR_prev_bill_stage = GER_yihui_bill_stage } }
+					}
+				}
+				set_temp_variable = { alert_id = 1 }
+				AOR_unsuppress_alert = yes
+			}
+			set_variable = { AOR_prev_bill_id = GER_yihui_bill_id }
+			set_variable = { AOR_prev_bill_stage = GER_yihui_bill_stage }
+			set_temp_variable = { alert_id = 1 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_variable = { AOR_prev_bill_id = 0 }
+			set_variable = { AOR_prev_bill_stage = 0 }
+			set_temp_variable = { alert_id = 1 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [4] 巴伐利亚危机 ----------
+		if = {
+			limit = { has_country_flag = GER_region_bavaria_phase }
+			if = {
+				limit = { check_variable = { GER_region_bavaria_stage > AOR_prev_bavaria_stage } }
+				set_temp_variable = { alert_id = 4 }
+				AOR_unsuppress_alert = yes
+				if = {
+					limit = { NOT = { has_country_flag = GER_region_game_open } }
+					set_variable = { AOR_region_news_type = 2 }
+					set_country_flag = AOR_alert_region_news_unread
+				}
+			}
+			set_variable = { AOR_prev_bavaria_stage = GER_region_bavaria_stage }
+			set_temp_variable = { alert_id = 4 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_variable = { AOR_prev_bavaria_stage = 0 }
+			set_temp_variable = { alert_id = 4 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [5] 第一次西里西亚危机 ----------
+		if = {
+			limit = { has_country_flag = GER_region_silesia_phase }
+			if = {
+				limit = { check_variable = { GER_region_silesia_stage > AOR_prev_silesia_stage } }
+				set_temp_variable = { alert_id = 5 }
+				AOR_unsuppress_alert = yes
+				if = {
+					limit = { NOT = { has_country_flag = GER_region_game_open } }
+					set_variable = { AOR_region_news_type = 2 }
+					set_country_flag = AOR_alert_region_news_unread
+				}
+			}
+			set_variable = { AOR_prev_silesia_stage = GER_region_silesia_stage }
+			set_temp_variable = { alert_id = 5 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_variable = { AOR_prev_silesia_stage = 0 }
+			set_temp_variable = { alert_id = 5 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [6] 第二次西里西亚危机 ----------
+		if = {
+			limit = {
+				has_country_flag = AOR_GER_silesia2_started
+				NOT = { has_country_flag = GER_silesia2_settled }
+			}
+			if = {
+				limit = {
+					has_country_flag = GER_silesia2_phase
+					NOT = { has_country_flag = AOR_prev_silesia2_phase }
+				}
+				set_country_flag = AOR_prev_silesia2_phase
+				set_temp_variable = { alert_id = 6 }
+				AOR_unsuppress_alert = yes
+			}
+			set_temp_variable = { alert_id = 6 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			clr_country_flag = AOR_prev_silesia2_phase
+			set_temp_variable = { alert_id = 6 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [7] 国防法危机 ----------
+		if = {
+			limit = {
+				has_country_flag = GER_dl_crisis_open
+				NOT = { has_country_flag = GER_dl_settled }
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = { has_country_flag = GER_dl_can_act NOT = { has_country_flag = AOR_prev_dl_can_act } }
+						AND = { has_country_flag = GER_dl_can_officers NOT = { has_country_flag = AOR_prev_dl_can_officers } }
+					}
+				}
+				if = { limit = { has_country_flag = GER_dl_can_act } set_country_flag = AOR_prev_dl_can_act }
+				if = { limit = { has_country_flag = GER_dl_can_officers } set_country_flag = AOR_prev_dl_can_officers }
+				set_temp_variable = { alert_id = 7 }
+				AOR_unsuppress_alert = yes
+				if = {
+					limit = { NOT = { has_country_flag = GER_region_game_open } }
+					set_variable = { AOR_region_news_type = 2 }
+					set_country_flag = AOR_alert_region_news_unread
+				}
+			}
+			set_temp_variable = { alert_id = 7 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 7 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [8] 国中之国：反革命秘密抵抗行动 ----------
+		AOR_GER_scan_region_counterrev = yes
+		if = {
+			limit = {
+				NOT = { has_country_flag = AOR_GER_civil_war_started }
+				check_variable = { AOR_cr_active_count > 0 }
+			}
+			# 若任一地区跌入 <=7 天紧急红光区，自动解除暂隐
+			if = {
+				limit = {
+					check_variable = { AOR_cr_min_days < 8 }
+					NOT = { has_country_flag = AOR_prev_cr_urgent }
+				}
+				set_country_flag = AOR_prev_cr_urgent
+				set_temp_variable = { alert_id = 8 }
+				AOR_unsuppress_alert = yes
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { AOR_cr_min_days < 8 } } }
+				clr_country_flag = AOR_prev_cr_urgent
+			}
+			set_temp_variable = { alert_id = 8 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			clr_country_flag = AOR_prev_cr_urgent
+			set_temp_variable = { alert_id = 8 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [11] 工厂委员会 / 社会化修正案群众运动 ----------
+		if = {
+			limit = { has_country_flag = GER_fc_movement_active }
+			set_temp_variable = { alert_id = 11 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 11 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [20..29] 社会化运动：10 部门动态分流 ----------
+		AOR_GER_sync_socialization_alerts = yes
+
+		# ---------- [9] 党改革运动正在进行 ----------
+		if = {
+			limit = { has_country_flag = GER_party_reform_active }
+			set_temp_variable = { alert_id = 9 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 9 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [10] 工会竞争 / 改革正在进行 ----------
+		if = {
+			limit = {
+				has_country_flag = GER_SPD_union_reform_open
+				NOT = { has_country_flag = GER_union_rewards_active }
+			}
+			set_temp_variable = { alert_id = 10 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 10 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [12] 地区粮食工作（仅在初启或粮食/农业偏低时预警，防常驻） ----------
+		if = {
+			limit = {
+				has_country_flag = GER_agri_started
+				NOT = { has_country_flag = AOR_GER_civil_war_started }
+				OR = {
+					NOT = { has_country_flag = AOR_alert_agri_intro_seen }
+					check_variable = { GER_food_surplus < 10 }
+					check_variable = { GER_agri_development < 40 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { GER_food_surplus < 10 }
+					NOT = { has_country_flag = AOR_prev_food_critical }
+				}
+				set_country_flag = AOR_prev_food_critical
+				set_temp_variable = { alert_id = 12 }
+				AOR_unsuppress_alert = yes
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { GER_food_surplus < 10 } } }
+				clr_country_flag = AOR_prev_food_critical
+			}
+			set_temp_variable = { alert_id = 12 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			clr_country_flag = AOR_prev_food_critical
+			set_temp_variable = { alert_id = 12 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [13] SPD 党内团结度过低预警 ----------
+		if = {
+			limit = {
+				has_country_flag = GER_SPD_unity_initialized
+				check_variable = { GER_SPD_unity < 50 }
+			}
+			if = {
+				limit = {
+					check_variable = { GER_SPD_unity < 30 }
+					NOT = { has_country_flag = AOR_prev_unity_critical }
+				}
+				set_country_flag = AOR_prev_unity_critical
+				set_temp_variable = { alert_id = 13 }
+				AOR_unsuppress_alert = yes
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { GER_SPD_unity < 30 } } }
+				clr_country_flag = AOR_prev_unity_critical
+			}
+			set_temp_variable = { alert_id = 13 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			clr_country_flag = AOR_prev_unity_critical
+			set_temp_variable = { alert_id = 13 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [2] 议会行政焦点空闲 ----------
+		if = {
+			limit = {
+				NOT = { has_country_flag = GER_yihui_canceled_final }
+				has_country_flag = GER_yihui_agenda_v2
+				check_variable = { GER_yihui_running_count < GER_yihui_focus_capacity }
+				AOR_GER_has_idle_yihui_agenda = yes
+			}
+			set_temp_variable = { alert_id = 2 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 2 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [3] 国中之国有新情况（事件驱动，不因空闲常驻） ----------
+		AOR_GER_detect_region_news = yes
+		if = {
+			limit = {
+				has_country_flag = AOR_alert_region_news_unread
+				NOT = { has_country_flag = GER_region_game_open }
+				NOT = { has_country_flag = AOR_GER_civil_war_started }
+			}
+			set_temp_variable = { alert_id = 3 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			clr_country_flag = AOR_alert_region_news_unread
+			set_temp_variable = { alert_id = 3 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [14] SPD 党史新篇章解锁 ----------
+		if = {
+			limit = {
+				has_country_flag = GER_party_reform_congress_done
+				NOT = { has_country_flag = AOR_alert_spd_history_1920_seen }
+			}
+			set_country_flag = AOR_alert_spd_history_unread
+		}
+		if = {
+			limit = {
+				has_country_flag = AOR_alert_spd_history_unread
+				NOT = { has_country_flag = GER_SPD_history_open }
+			}
+			set_temp_variable = { alert_id = 14 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			if = {
+				limit = { has_country_flag = GER_SPD_history_open }
+				AOR_GER_clear_spd_history_alert = yes
+			}
+			else = {
+				set_temp_variable = { alert_id = 14 }
+				AOR_remove_alert = yes
+			}
+		}
+
+		# ---------- [15] 党的征召（塔罗牌可抽取 / 待使用） ----------
+		if = {
+			limit = {
+				AOR_tarot_not_on_cooldown = yes
+				OR = {
+					AND = {
+						NOT = { has_country_flag = AOR_tarot_flight_played }
+						AOR_tarot_has_enough_pp = yes
+					}
+					AND = {
+						has_country_flag = AOR_tarot_flight_played
+						NOT = { has_country_flag = AOR_tarot_flight_confirmed }
+					}
+				}
+			}
+			set_temp_variable = { alert_id = 15 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 15 }
+			AOR_remove_alert = yes
+		}
+
+		# ---------- [16] 德国内战：军区武装 ----------
+		if = {
+			limit = {
+				has_country_flag = MIL_initialized
+				OR = {
+					check_variable = { MIL_regular > 0 }
+					check_variable = { MIL_worker > 0 }
+					AND = {
+						check_variable = { MIL_mp > 11349.99 }
+						check_variable = { MIL_army_total < MIL_army_cap }
+					}
+				}
+			}
+			set_temp_variable = { alert_id = 16 }
+			AOR_add_alert_unless_exists = yes
+		}
+		else = {
+			set_temp_variable = { alert_id = 16 }
+			AOR_remove_alert = yes
+		}
+
+		# 队列非空时每日轻刷新一次，保证呼吸光状态与倒计时文本同步
+		if = {
+			limit = { check_variable = { AOR_alerts^num > 0 } }
+			AOR_alert_update_gui = yes
+		}
+	}
+}
+
+# ==================== 社会化 10 部门专属提醒同步 ====================
+AOR_GER_sync_socialization_alerts = {
+	set_temp_variable = { aor_soc_target = 0 }
+	if = {
+		limit = {
+			has_country_flag = GER_socialization_law_passed
+			NOT = { has_country_flag = GER_socialization_finished }
+			check_variable = { GER_socialization_active_industry < 10 }
+			OR = {
+				NOT = { check_variable = { GER_socialization_active_industry = 9 } }
+				NOT = { GER_soc_agri_is_waiting = yes }
+			}
+		}
+		set_temp_variable = { aor_soc_target = 20 }
+		add_to_temp_variable = { aor_soc_target = GER_socialization_active_industry }
+	}
+
+	# 清除非当前部门的社会化图标（20..29）
+	set_temp_variable = { aor_sid = 20 }
+	while_loop_effect = {
+		limit = { check_variable = { aor_sid < 30 } }
+		if = {
+			limit = { NOT = { check_variable = { aor_sid = aor_soc_target } } }
+			set_temp_variable = { alert_id = aor_sid }
+			AOR_remove_alert = yes
+		}
+		add_to_temp_variable = { aor_sid = 1 }
+	}
+
+	# 若当前有活跃部门，挂载其专属图标；切入新部门时自动解除旧暂隐
+	if = {
+		limit = { check_variable = { aor_soc_target > 19 } }
+		if = {
+			limit = { NOT = { check_variable = { AOR_prev_soc_alert_id = aor_soc_target } } }
+			set_variable = { AOR_prev_soc_alert_id = aor_soc_target }
+			set_temp_variable = { alert_id = aor_soc_target }
+			AOR_unsuppress_alert = yes
+		}
+		set_temp_variable = { alert_id = aor_soc_target }
+		AOR_add_alert_unless_exists = yes
+	}
+	else = {
+		set_variable = { AOR_prev_soc_alert_id = 0 }
+	}
+}
+
+# ==================== 扫描 16 个地区反革命倒计时 ====================
+AOR_GER_scan_region_counterrev = {
+	set_variable = { AOR_cr_active_count = 0 }
+	set_variable = { AOR_cr_min_days = 999 }
+	set_variable = { AOR_cr_urgent_region = 0 }
+
+	if = { limit = { check_variable = { GER_region_R01_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R01_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R01_cr_days } set_variable = { AOR_cr_urgent_region = 1 } } }
+	if = { limit = { check_variable = { GER_region_R02_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R02_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R02_cr_days } set_variable = { AOR_cr_urgent_region = 2 } } }
+	if = { limit = { check_variable = { GER_region_R03_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R03_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R03_cr_days } set_variable = { AOR_cr_urgent_region = 3 } } }
+	if = { limit = { check_variable = { GER_region_R04_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R04_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R04_cr_days } set_variable = { AOR_cr_urgent_region = 4 } } }
+	if = { limit = { check_variable = { GER_region_R05_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R05_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R05_cr_days } set_variable = { AOR_cr_urgent_region = 5 } } }
+	if = { limit = { check_variable = { GER_region_R06_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R06_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R06_cr_days } set_variable = { AOR_cr_urgent_region = 6 } } }
+	if = { limit = { check_variable = { GER_region_R07_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R07_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R07_cr_days } set_variable = { AOR_cr_urgent_region = 7 } } }
+	if = { limit = { check_variable = { GER_region_R08_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R08_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R08_cr_days } set_variable = { AOR_cr_urgent_region = 8 } } }
+	if = { limit = { check_variable = { GER_region_R09_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R09_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R09_cr_days } set_variable = { AOR_cr_urgent_region = 9 } } }
+	if = { limit = { check_variable = { GER_region_R10_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R10_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R10_cr_days } set_variable = { AOR_cr_urgent_region = 10 } } }
+	if = { limit = { check_variable = { GER_region_R11_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R11_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R11_cr_days } set_variable = { AOR_cr_urgent_region = 11 } } }
+	if = { limit = { check_variable = { GER_region_R12_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R12_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R12_cr_days } set_variable = { AOR_cr_urgent_region = 12 } } }
+	if = { limit = { check_variable = { GER_region_R13_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R13_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R13_cr_days } set_variable = { AOR_cr_urgent_region = 13 } } }
+	if = { limit = { check_variable = { GER_region_R14_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R14_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R14_cr_days } set_variable = { AOR_cr_urgent_region = 14 } } }
+	if = { limit = { check_variable = { GER_region_R15_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R15_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R15_cr_days } set_variable = { AOR_cr_urgent_region = 15 } } }
+	if = { limit = { check_variable = { GER_region_R16_cr_days > 0 } } add_to_variable = { AOR_cr_active_count = 1 } if = { limit = { check_variable = { GER_region_R16_cr_days < AOR_cr_min_days } } set_variable = { AOR_cr_min_days = GER_region_R16_cr_days } set_variable = { AOR_cr_urgent_region = 16 } } }
+}
+
+# ==================== 检测“国中之国有新情况”（防常驻状态差分） ====================
+AOR_GER_detect_region_news = {
+	# 1. 全国地图刚刚全开
+	if = {
+		limit = {
+			has_country_flag = GER_region_map_opened
+			NOT = { has_country_flag = AOR_alert_region_map_seen }
+		}
+		set_country_flag = AOR_alert_region_map_seen
+		set_variable = { AOR_region_news_type = 1 }
+		if = {
+			limit = { NOT = { has_country_flag = GER_region_game_open } }
+			set_country_flag = AOR_alert_region_news_unread
+		}
+	}
+
+	# 2. 统计各地区控制阶梯总和，检测是否有地区跨越控制度阈值（0/25/50/75/100）
+	set_temp_variable = { aor_tier_sum = 0 }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R01_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R02_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R03_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R04_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R05_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R06_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R07_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R08_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R09_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R10_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R11_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R12_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R13_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R14_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R15_tier }
+	add_to_temp_variable = { aor_tier_sum = GER_region_R16_tier }
+
+	if = {
+		limit = {
+			has_country_flag = GER_region_map_opened
+			has_country_flag = AOR_region_tier_baseline_init
+			NOT = { check_variable = { aor_tier_sum = AOR_prev_tier_sum } }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = GER_region_game_open } }
+			set_variable = { AOR_region_news_type = 3 }
+			set_country_flag = AOR_alert_region_news_unread
+		}
+	}
+	set_variable = { AOR_prev_tier_sum = aor_tier_sum }
+	if = {
+		limit = { has_country_flag = GER_region_map_opened }
+		set_country_flag = AOR_region_tier_baseline_init
+	}
+
+	# 3. 检测已投入的地区行动是否刚刚完成（进行中行动计数减少）
+	set_temp_variable = { aor_act_cnt = 0 }
+	if = { limit = { OR = { check_variable = { GER_region_R01_act_1 > 0 } check_variable = { GER_region_R01_act_2 > 0 } check_variable = { GER_region_R01_act_3 > 0 } check_variable = { GER_region_R01_act_4 > 0 } check_variable = { GER_region_R01_act_5 > 0 } check_variable = { GER_region_R01_act_6 > 0 } check_variable = { GER_region_R01_act_7 > 0 } check_variable = { GER_region_R01_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R02_act_1 > 0 } check_variable = { GER_region_R02_act_2 > 0 } check_variable = { GER_region_R02_act_3 > 0 } check_variable = { GER_region_R02_act_4 > 0 } check_variable = { GER_region_R02_act_5 > 0 } check_variable = { GER_region_R02_act_6 > 0 } check_variable = { GER_region_R02_act_7 > 0 } check_variable = { GER_region_R02_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R03_act_1 > 0 } check_variable = { GER_region_R03_act_2 > 0 } check_variable = { GER_region_R03_act_3 > 0 } check_variable = { GER_region_R03_act_4 > 0 } check_variable = { GER_region_R03_act_5 > 0 } check_variable = { GER_region_R03_act_6 > 0 } check_variable = { GER_region_R03_act_7 > 0 } check_variable = { GER_region_R03_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R04_act_1 > 0 } check_variable = { GER_region_R04_act_2 > 0 } check_variable = { GER_region_R04_act_3 > 0 } check_variable = { GER_region_R04_act_4 > 0 } check_variable = { GER_region_R04_act_5 > 0 } check_variable = { GER_region_R04_act_6 > 0 } check_variable = { GER_region_R04_act_7 > 0 } check_variable = { GER_region_R04_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R05_act_1 > 0 } check_variable = { GER_region_R05_act_2 > 0 } check_variable = { GER_region_R05_act_3 > 0 } check_variable = { GER_region_R05_act_4 > 0 } check_variable = { GER_region_R05_act_5 > 0 } check_variable = { GER_region_R05_act_6 > 0 } check_variable = { GER_region_R05_act_7 > 0 } check_variable = { GER_region_R05_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R06_act_1 > 0 } check_variable = { GER_region_R06_act_2 > 0 } check_variable = { GER_region_R06_act_3 > 0 } check_variable = { GER_region_R06_act_4 > 0 } check_variable = { GER_region_R06_act_5 > 0 } check_variable = { GER_region_R06_act_6 > 0 } check_variable = { GER_region_R06_act_7 > 0 } check_variable = { GER_region_R06_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R07_act_1 > 0 } check_variable = { GER_region_R07_act_2 > 0 } check_variable = { GER_region_R07_act_3 > 0 } check_variable = { GER_region_R07_act_4 > 0 } check_variable = { GER_region_R07_act_5 > 0 } check_variable = { GER_region_R07_act_6 > 0 } check_variable = { GER_region_R07_act_7 > 0 } check_variable = { GER_region_R07_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R08_act_1 > 0 } check_variable = { GER_region_R08_act_2 > 0 } check_variable = { GER_region_R08_act_3 > 0 } check_variable = { GER_region_R08_act_4 > 0 } check_variable = { GER_region_R08_act_5 > 0 } check_variable = { GER_region_R08_act_6 > 0 } check_variable = { GER_region_R08_act_7 > 0 } check_variable = { GER_region_R08_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R09_act_1 > 0 } check_variable = { GER_region_R09_act_2 > 0 } check_variable = { GER_region_R09_act_3 > 0 } check_variable = { GER_region_R09_act_4 > 0 } check_variable = { GER_region_R09_act_5 > 0 } check_variable = { GER_region_R09_act_6 > 0 } check_variable = { GER_region_R09_act_7 > 0 } check_variable = { GER_region_R09_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R10_act_1 > 0 } check_variable = { GER_region_R10_act_2 > 0 } check_variable = { GER_region_R10_act_3 > 0 } check_variable = { GER_region_R10_act_4 > 0 } check_variable = { GER_region_R10_act_5 > 0 } check_variable = { GER_region_R10_act_6 > 0 } check_variable = { GER_region_R10_act_7 > 0 } check_variable = { GER_region_R10_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R11_act_1 > 0 } check_variable = { GER_region_R11_act_2 > 0 } check_variable = { GER_region_R11_act_3 > 0 } check_variable = { GER_region_R11_act_4 > 0 } check_variable = { GER_region_R11_act_5 > 0 } check_variable = { GER_region_R11_act_6 > 0 } check_variable = { GER_region_R11_act_7 > 0 } check_variable = { GER_region_R11_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R12_act_1 > 0 } check_variable = { GER_region_R12_act_2 > 0 } check_variable = { GER_region_R12_act_3 > 0 } check_variable = { GER_region_R12_act_4 > 0 } check_variable = { GER_region_R12_act_5 > 0 } check_variable = { GER_region_R12_act_6 > 0 } check_variable = { GER_region_R12_act_7 > 0 } check_variable = { GER_region_R12_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R13_act_1 > 0 } check_variable = { GER_region_R13_act_2 > 0 } check_variable = { GER_region_R13_act_3 > 0 } check_variable = { GER_region_R13_act_4 > 0 } check_variable = { GER_region_R13_act_5 > 0 } check_variable = { GER_region_R13_act_6 > 0 } check_variable = { GER_region_R13_act_7 > 0 } check_variable = { GER_region_R13_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R14_act_1 > 0 } check_variable = { GER_region_R14_act_2 > 0 } check_variable = { GER_region_R14_act_3 > 0 } check_variable = { GER_region_R14_act_4 > 0 } check_variable = { GER_region_R14_act_5 > 0 } check_variable = { GER_region_R14_act_6 > 0 } check_variable = { GER_region_R14_act_7 > 0 } check_variable = { GER_region_R14_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R15_act_1 > 0 } check_variable = { GER_region_R15_act_2 > 0 } check_variable = { GER_region_R15_act_3 > 0 } check_variable = { GER_region_R15_act_4 > 0 } check_variable = { GER_region_R15_act_5 > 0 } check_variable = { GER_region_R15_act_6 > 0 } check_variable = { GER_region_R15_act_7 > 0 } check_variable = { GER_region_R15_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+	if = { limit = { OR = { check_variable = { GER_region_R16_act_1 > 0 } check_variable = { GER_region_R16_act_2 > 0 } check_variable = { GER_region_R16_act_3 > 0 } check_variable = { GER_region_R16_act_4 > 0 } check_variable = { GER_region_R16_act_5 > 0 } check_variable = { GER_region_R16_act_6 > 0 } check_variable = { GER_region_R16_act_7 > 0 } check_variable = { GER_region_R16_act_20 > 0 } } } add_to_temp_variable = { aor_act_cnt = 1 } }
+
+	if = {
+		limit = { check_variable = { aor_act_cnt < AOR_prev_act_cnt } }
+		if = {
+			limit = { NOT = { has_country_flag = GER_region_game_open } }
+			set_variable = { AOR_region_news_type = 4 }
+			set_country_flag = AOR_alert_region_news_unread
+		}
+	}
+	set_variable = { AOR_prev_act_cnt = aor_act_cnt }
+}
+
+# ==================== 调试预览工具 ====================
+AOR_GER_debug_preview_core_alerts = {
+	set_country_flag = AOR_alertbar_debug_lock
+	AOR_initialize_alerts = yes
+	set_temp_variable = { alert_id = 1 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 2 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 3 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 4 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 5 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 6 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 7 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 8 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 9 }  AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 10 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 11 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 12 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 13 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 14 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 15 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 16 } AOR_add_alert_force = yes
+}
+
+AOR_GER_debug_preview_soc_alerts = {
+	set_country_flag = AOR_alertbar_debug_lock
+	AOR_initialize_alerts = yes
+	set_temp_variable = { alert_id = 20 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 21 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 22 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 23 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 24 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 25 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 26 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 27 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 28 } AOR_add_alert_force = yes
+	set_temp_variable = { alert_id = 29 } AOR_add_alert_force = yes
+}
+
+AOR_GER_debug_restore_live_alerts = {
+	clr_country_flag = AOR_alertbar_debug_lock
+	AOR_initialize_alerts = yes
+	AOR_GER_sync_alerts = yes
+}

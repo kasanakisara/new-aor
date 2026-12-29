@@ -1,0 +1,51 @@
+scripted_gui = {
+	AOR_alertbar = {
+		window_name = "AOR_alertbar"
+		context_type = player_context
+		parent_window_token = top_bar
+		dirty = AOR_alertbar_dirty
+		ai_enabled = { always = no }
+
+		visible = {
+			is_ai = no
+			check_variable = { AOR_alerts^num > 0 }
+		}
+
+		dynamic_lists = {
+			AOR_alerts_list = {
+				array = AOR_alerts
+				change_scope = no
+				entry_container = AOR_alert_entry
+				index = alert_idx
+				value = alert_id
+			}
+		}
+
+		properties = {
+			alert = {
+				image = "[Get_AOR_alert_GFX]"
+			}
+		}
+
+		triggers = {
+			red_alert_glow_visible = {
+				AOR_alert_is_red_glow = yes
+			}
+			yellow_alert_glow_visible = {
+				AOR_alert_is_yellow_glow = yes
+			}
+			green_alert_glow_visible = {
+				AOR_alert_is_green_glow = yes
+			}
+		}
+
+		effects = {
+			alert_click = {
+				AOR_alert_click = yes
+			}
+			alert_right_click = {
+				AOR_alert_right_click = yes
+			}
+		}
+	}
+}

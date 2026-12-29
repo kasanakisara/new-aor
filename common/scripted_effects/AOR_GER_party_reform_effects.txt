@@ -36,6 +36,166 @@ GER_party_reform_start = {
 	complete_national_focus = GER_Bochum_General_Assembly
 }
 
+# 党改革国策付款：扣点、计数、记旗标。已付过的不再扣（国策的 select_effect 与 bypass_effect 共用）
+GER_prf_buy_F02 = { # GER_Improve_the_Partys_central_organizations
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F02 } }
+		subtract_from_variable = { GER_party_reform_points = 3 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F02
+	}
+}
+GER_prf_buy_F03 = { # GER_Encourage_grassroots_participation
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F03 } }
+		subtract_from_variable = { GER_party_reform_points = 3 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F03
+	}
+}
+GER_prf_buy_F04 = { # GER_Emphasize_discipline
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F04 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F04
+	}
+}
+GER_prf_buy_F05 = { # GER_adopt_a_centralized_system
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F05 } }
+		subtract_from_variable = { GER_party_reform_points = 4 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F05
+		set_country_flag = GER_party_reform_grp1_central
+	}
+}
+GER_prf_buy_F06 = { # GER_adopt_a_federal_system
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F06 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F06
+	}
+}
+GER_prf_buy_F07 = { # GER_Proactive_strategy
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F07 } }
+		subtract_from_variable = { GER_party_reform_points = 5 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F07
+		set_country_flag = GER_party_reform_key_proactive
+	}
+}
+GER_prf_buy_F08 = { # GER_Together_as_the_pillars_of_the_socialist_movement
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F08 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F08
+	}
+}
+GER_prf_buy_F09 = { # GER_The_Party_is_the_core_of_the_revolution
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F09 } }
+		subtract_from_variable = { GER_party_reform_points = 4 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F09
+		set_country_flag = GER_party_reform_grp2_core
+	}
+}
+GER_prf_buy_F10 = { # GER_The_struggle_to_build_socialism_needs_to_be_carefully_maintained
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F10 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F10
+	}
+}
+GER_prf_buy_F11 = { # GER_The_struggle_to_build_socialism_cant_be_timid
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F11 } }
+		subtract_from_variable = { GER_party_reform_points = 3 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F11
+		set_country_flag = GER_party_reform_grp3_timid
+	}
+}
+GER_prf_buy_F12 = { # GER_Oppose_chauvinism_and_militarism
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F12 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F12
+	}
+}
+GER_prf_buy_F13 = { # GER_Encourage_youth_organizations
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F13 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F13
+	}
+}
+GER_prf_buy_F14 = { # GER_Attract_non_socialist_workers
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F14 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F14
+	}
+}
+GER_prf_buy_F15 = { # GER_Support_women_organizations
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F15 } }
+		subtract_from_variable = { GER_party_reform_points = 2 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F15
+	}
+}
+GER_prf_buy_F16 = { # GER_The_partys_organization_is_being_redirected
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F16 } }
+		subtract_from_variable = { GER_party_reform_points = 5 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F16
+		set_country_flag = GER_party_reform_key_reorg
+	}
+}
+GER_prf_buy_F17 = { # GER_Unite_the_unemployed
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F17 } }
+		subtract_from_variable = { GER_party_reform_points = 1 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F17
+	}
+}
+GER_prf_buy_F18 = { # GER_Reaffirm_the_goal_of_the_dictatorship_of_the_proletariat
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F18 } }
+		subtract_from_variable = { GER_party_reform_points = 4 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F18
+		set_country_flag = GER_party_reform_key_dictatorship
+	}
+}
+GER_prf_buy_F19 = { # GER_The_Alliance_of_Mental_and_Physical_Workers
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F19 } }
+		subtract_from_variable = { GER_party_reform_points = 3 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F19
+	}
+}
+GER_prf_buy_F20 = { # GER_Establish_an_alliance_with_the_peasants
+	if = {
+		limit = { NOT = { has_country_flag = GER_prf_done_F20 } }
+		subtract_from_variable = { GER_party_reform_points = 4 }
+		add_to_variable = { GER_party_reform_completed_count = 1 }
+		set_country_flag = GER_prf_done_F20
+	}
+}
+
 # 双周结算：工会三档基数 + 决议附加
 GER_party_reform_tick = {
 	if = {
@@ -62,17 +222,15 @@ GER_party_reform_lock = {
 	set_country_flag = GER_party_reform_locked
 }
 
-# 三档结局判定：彻底成功 → 部分胜利 → 失败
-GER_party_reform_settle = {
-	# 大会③投票后才置位：历史面板的 1920 波鸿纲领一页以此为准显示
+# 三档结局判定：彻底成功 → 部分胜利 → 失败。
+# 大会③（AOR_GER_bochum_congress.5）的 immediate 先跑 prepare 算好全部数值，按钮再跑 settle，
+# 这样悬停时原生文本读到的就是真实数值。
+GER_party_reform_prepare = {
+	# 历史面板的 1920 波鸿纲领一页以此为准显示
 	set_country_flag = GER_party_reform_congress_done
-	# 党改革结束（不论结果）：解锁地区行动《组织重心向工厂转移》
-	set_country_flag = GER_SPD_party_reform_done
 	if = {
 		limit = { check_variable = { GER_party_reform_completed_count > 15 } }
 		set_country_flag = GER_party_reform_result_full
-		GER_party_reform_grant_spirit = yes
-		country_event = { id = AOR_GER_bochum_congress.6 }
 	}
 	else_if = {
 		limit = {
@@ -82,18 +240,52 @@ GER_party_reform_settle = {
 			has_country_flag = GER_party_reform_key_dictatorship
 		}
 		set_country_flag = GER_party_reform_result_partial
-		GER_party_reform_grant_spirit = yes
-		country_event = { id = AOR_GER_bochum_congress.7 }
 	}
-	else = {
-		set_country_flag = GER_party_reform_result_fail
-		GER_party_reform_grant_spirit = yes
-		country_event = { id = AOR_GER_bochum_congress.8 }
-	}
+	else = { set_country_flag = GER_party_reform_result_fail }
+	GER_party_reform_calc_spirit = yes
 }
 
-# 发放独立动态民族精神：三档基础 + 已点国策的数值叠加
-GER_party_reform_grant_spirit = {
+GER_party_reform_settle = {
+	# 一次性效果
+	if = {
+		limit = { check_variable = { GER_prf_once_pp > 0 } }
+		add_political_power = GER_prf_once_pp
+	}
+	# 脑体力劳动者的联盟：无产阶级组织度 +10、团结中低层职员政治点数花费 -3
+	if = {
+		limit = { has_country_flag = GER_prf_done_F19 }
+		custom_effect_tooltip = GER_prf_once_F19_tt
+		hidden_effect = {
+			add_to_variable = { GER_socialization_organization = 10 }
+			GER_socialization_refresh_bars = yes
+			if = {
+				limit = { check_variable = { GER_soc_cost_staff > 3 } }
+				subtract_from_variable = { GER_soc_cost_staff = 3 }
+			}
+			else = { set_variable = { GER_soc_cost_staff = 0 } }
+		}
+	}
+	add_dynamic_modifier = { modifier = GER_party_reform_spirit }
+	# 党改革结束（不论结果）：解锁地区行动《组织重心向工厂转移》
+	custom_effect_tooltip = GER_prf_settle_unlock_tt
+	hidden_effect = {
+		set_country_flag = GER_SPD_party_reform_done
+		set_country_flag = GER_party_reform_spirit_granted
+	}
+	if = {
+		limit = { has_country_flag = GER_party_reform_result_full }
+		country_event = { id = AOR_GER_bochum_congress.6 }
+	}
+	else_if = {
+		limit = { has_country_flag = GER_party_reform_result_partial }
+		country_event = { id = AOR_GER_bochum_congress.7 }
+	}
+	else = { country_event = { id = AOR_GER_bochum_congress.8 } }
+}
+
+# 计算动态民族精神与一次性效果的数值：三档基础 + 已点国策叠加（只写变量，不发放）
+GER_party_reform_calc_spirit = {
+	set_variable = { GER_prf_once_pp = 0 }
 	set_variable = { GER_prf_pp_factor = 0 }
 	set_variable = { GER_prf_pp_gain = 0 }
 	set_variable = { GER_prf_stability_weekly = 0 }
@@ -146,7 +338,7 @@ GER_party_reform_grant_spirit = {
 	# 党的组织重新定向（关键国策）：一次性 +50 政治点数
 	if = {
 		limit = { has_country_flag = GER_prf_done_F16 }
-		add_political_power = 50
+		add_to_variable = { GER_prf_once_pp = 50 }
 	}
 	set_variable = { GER_prf_max_bi = 0 }
 	set_variable = { GER_prf_min_bi = 0 }
@@ -179,53 +371,36 @@ GER_party_reform_grant_spirit = {
 		limit = { has_country_flag = GER_prf_done_F19 }
 		set_variable = { GER_prf_soc_bi = 1 }
 	}
-	# ── 已点国策的一次性效果 ──
-	# 脑体力劳动者的联盟：无产阶级组织度 +10、团结中低层职员政治点数花费 -3
-	if = {
-		limit = { has_country_flag = GER_prf_done_F19 }
-		add_to_variable = { GER_socialization_organization = 10 }
-		GER_socialization_refresh_bars = yes
-		if = {
-			limit = { check_variable = { GER_soc_cost_staff > 3 } }
-			subtract_from_variable = { GER_soc_cost_staff = 3 }
-		}
-		else = { set_variable = { GER_soc_cost_staff = 0 } }
-	}
-	# 共同作为社会主义运动的台柱：工会/苏维埃/协会/地区行动效果 +5%
-	if = {
-		limit = { has_country_flag = GER_prf_done_F08 }
-		add_to_variable = { GER_region_soc_points_factor = 0.05 }
-	}
+	# 脑体力劳动者的联盟的一次性效果在 GER_party_reform_settle；
+	# 共同作为社会主义运动的台柱（地区行动 +5%）在 GER_region_game_effects.txt 每次重算 GER_region_soc_points_factor 时加
 	# ── 按作者 2026-11-28 指示改写的三项 ──
 	# 反对沙文主义、军国主义：左/中派影响力微量自然增长 + 一次性政治点数
 	if = {
 		limit = { has_country_flag = GER_prf_done_F12 }
 		add_to_variable = { GER_prf_left_bi = 0.05 }
 		add_to_variable = { GER_prf_center_bi = 0.05 }
-		add_political_power = 20
+		add_to_variable = { GER_prf_once_pp = 20 }
 	}
 	# 吸引非社会主义工人：同上
 	if = {
 		limit = { has_country_flag = GER_prf_done_F14 }
 		add_to_variable = { GER_prf_left_bi = 0.05 }
 		add_to_variable = { GER_prf_center_bi = 0.05 }
-		add_political_power = 20
+		add_to_variable = { GER_prf_once_pp = 20 }
 	}
 	# 支持妇女组织：同上
 	if = {
 		limit = { has_country_flag = GER_prf_done_F15 }
 		add_to_variable = { GER_prf_left_bi = 0.05 }
 		add_to_variable = { GER_prf_center_bi = 0.05 }
-		add_political_power = 20
+		add_to_variable = { GER_prf_once_pp = 20 }
 	}
 	# 团结失业者：党内团结度小量自然增长（原「极右翼/纳粹支持度」改为本项）
 	if = {
 		limit = { has_country_flag = GER_prf_done_F17 }
 		add_to_variable = { GER_prf_unity_weekly = 0.2 }
 	}
-	# 强调纪律：议会焦点 -3 天，改由 on_daily_GER 的守卫块在每次激活时施加（见 on_actions）
-	add_dynamic_modifier = { modifier = GER_party_reform_spirit }
-	set_country_flag = GER_party_reform_spirit_granted
+	# 强调纪律：行政焦点 -3 天，见 GER_yihui_agenda_effects.txt
 }
 
 # 每两周：按已点国策把点数累加进对应派系/社会化系统

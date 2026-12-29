@@ -2,20 +2,71 @@
 # 党改革与波鸿代表大会 · 动态文本
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 
-# 动态民族精神的效果说明：按三档结局切换
+# 动态民族精神的自定义效果：有哪条写哪条（政治点数、稳定度由引擎自己渲染，不在这里写）
 defined_text = {
-	name = Get_PRF_spirit_tier
-	text = {
-		trigger = { has_country_flag = GER_party_reform_result_full }
-		localization_key = GER_prf_spirit_tier_full
-	}
-	text = {
-		trigger = { has_country_flag = GER_party_reform_result_partial }
-		localization_key = GER_prf_spirit_tier_partial
-	}
-	text = {
-		localization_key = GER_prf_spirit_tier_fail
-	}
+	name = Get_PRF_sp_org
+	text = { trigger = { check_variable = { GER_prf_organization_weekly > 0 } } localization_key = GER_prf_sp_org }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_unity
+	text = { trigger = { check_variable = { GER_prf_unity_weekly > 0 } } localization_key = GER_prf_sp_unity }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_left
+	text = { trigger = { check_variable = { GER_prf_left_bi > 0 } } localization_key = GER_prf_sp_left }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_center
+	text = { trigger = { check_variable = { GER_prf_center_bi > 0 } } localization_key = GER_prf_sp_center }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_right
+	text = { trigger = { check_variable = { GER_prf_right_bi < 0 } } localization_key = GER_prf_sp_right }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_max
+	text = { trigger = { check_variable = { GER_prf_max_bi > 0 } } localization_key = GER_prf_sp_max }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_min
+	text = { trigger = { check_variable = { GER_prf_min_bi > 0 } } localization_key = GER_prf_sp_min }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_second
+	text = { trigger = { check_variable = { GER_prf_second_bi > 0 } } localization_key = GER_prf_sp_second }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_soc
+	text = { trigger = { check_variable = { GER_prf_soc_bi > 0 } } localization_key = GER_prf_sp_soc }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_agri
+	text = { trigger = { has_country_flag = GER_prf_done_F20 } localization_key = GER_prf_sp_agri }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_region
+	text = { trigger = { has_country_flag = GER_prf_done_F08 } localization_key = GER_prf_sp_region }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_strike
+	text = { trigger = { has_country_flag = GER_prf_done_F11 } localization_key = GER_prf_sp_strike }
+	text = { localization_key = GER_union_empty }
+}
+defined_text = {
+	name = Get_PRF_sp_agenda
+	text = { trigger = { has_country_flag = GER_prf_done_F04 } localization_key = GER_prf_sp_agenda }
+	text = { localization_key = GER_union_empty }
 }
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●

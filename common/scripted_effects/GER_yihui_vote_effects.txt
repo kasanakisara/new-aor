@@ -194,6 +194,67 @@ GER_yihui_vote_socialization = {
 	GER_yihui_vote_check_passed = yes
 }
 
+# 法案 #7《社会化法案修正案》：先按当前倾向逐席掷骰，再改票使赞成过不过半与接受度（>= 50）一致
+GER_yihui_vote_amendment = {
+	if = {
+		limit = { has_country_flag = GER_sa_dzp_loyal }
+		set_variable = { GER_yihui_bill_py^4 = 85 }
+		set_variable = { GER_yihui_bill_pn^4 = 5 }
+	}
+	else = {
+		set_variable = { GER_yihui_bill_py^4 = 15 }
+		set_variable = { GER_yihui_bill_pn^4 = 70 }
+	}
+	GER_yihui_vote_roll_live = yes
+	if = {
+		limit = { NOT = { check_variable = { GER_sa_acceptance < 50 } } }
+		set_temp_variable = { yh_margin = 5 }
+		GER_yihui_vote_ensure_pass = yes
+	}
+	else = {
+		set_temp_variable = { yh_margin = 5 }
+		GER_yihui_vote_ensure_fail = yes
+	}
+	GER_yihui_vote_check_passed = yes
+}
+
+# 让赞成票不过半（比半数少 yh_margin 票以上）：从 SPD 右翼和其他党团的赞成票里随机改投反对
+GER_yihui_vote_ensure_fail = {
+	set_temp_variable = { yh_half = GER_yihui_vote^num }
+	divide_temp_variable = { yh_half = 2 }
+	subtract_from_temp_variable = { yh_half = yh_margin }
+	set_temp_variable = { yh_last = GER_yihui_vote^num }
+	subtract_from_temp_variable = { yh_last = 1 }
+	while_loop_effect = {
+		limit = { check_variable = { GER_yihui_vote_yes > yh_half } }
+		set_temp_variable = { yh_i = random }
+		multiply_temp_variable = { yh_i = yh_last }
+		round_temp_variable = yh_i
+		if = {
+			limit = {
+				check_variable = { GER_yihui_vote^yh_i = 1 }
+				check_variable = { GER_Reichstag_seat_frame^yh_i > 2 }
+			}
+			set_variable = { GER_yihui_vote^yh_i = 2 }
+			subtract_from_variable = { GER_yihui_vote_yes = 1 }
+			add_to_variable = { GER_yihui_vote_no = 1 }
+		}
+	}
+	# SPD 左翼和中派自己就过半时，上面改不够，再从所有赞成票里改成弃权
+	while_loop_effect = {
+		limit = { check_variable = { GER_yihui_vote_yes > yh_half } }
+		set_temp_variable = { yh_i = random }
+		multiply_temp_variable = { yh_i = yh_last }
+		round_temp_variable = yh_i
+		if = {
+			limit = { check_variable = { GER_yihui_vote^yh_i = 1 } }
+			set_variable = { GER_yihui_vote^yh_i = 3 }
+			subtract_from_variable = { GER_yihui_vote_yes = 1 }
+			add_to_variable = { GER_yihui_vote_abst = 1 }
+		}
+	}
+}
+
 # ==== 审议期：8 个党团实时赞成率 / 预计票数 / 实盘表决 ====
 # 党团编号 1..8（下标 0 占位，数组长度 9）
 #   GER_yihui_bill_py^p        赞成率 (0..100)
@@ -292,6 +353,7 @@ GER_yihui_bill_init_party_odds = {
 # 按当前各党团席位 × 实时赞成/反对率，重算预计赞成 / 反对席位
 GER_yihui_bill_recalc_est = {
 	GER_yihui_bill_ensure_party_arrays = yes
+	set_temp_variable = { yh_old_est = GER_yihui_bill_est_yes }
 	set_variable = { GER_yihui_bill_est_yes = 0 }
 	set_variable = { GER_yihui_bill_est_no = 0 }
 	for_each_loop = {
@@ -356,6 +418,20 @@ GER_yihui_bill_recalc_est = {
 	add_to_variable = { GER_yihui_bill_pass_rate = 50 }
 	clamp_variable = { var = GER_yihui_bill_pass_rate min = 0 max = 100 }
 	round_variable = GER_yihui_bill_pass_rate
+	# 法案 #7《社会化法案修正案》：成功率就是事件链的接受度，全局行动按席位变化累加上去
+	if = {
+		limit = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 1 }
+		}
+		set_temp_variable = { yh_est_diff = GER_yihui_bill_est_yes }
+		subtract_from_temp_variable = { yh_est_diff = yh_old_est }
+		multiply_temp_variable = { yh_est_diff = 2 }
+		add_to_variable = { GER_sa_acceptance = yh_est_diff }
+		clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+		set_variable = { GER_yihui_bill_pass_rate = GER_sa_acceptance }
+		set_variable = { GER_sa_integrity = GER_yihui_bill_integrity }
+	}
 	GER_yihui_bill_calc_action_previews = yes
 }
 
@@ -394,12 +470,20 @@ GER_yihui_bill_sim_party_delta = {
 # 辅助：由模拟总赞成席位 yh_sim_yes 算出相对当前 GER_yihui_bill_pass_rate 的变化值 yh_sim_delta
 GER_yihui_bill_sim_to_delta = {
 	set_temp_variable = { yh_sim_rate = yh_sim_yes }
-	subtract_from_temp_variable = { yh_sim_rate = GER_yihui_bill_majority }
-	multiply_temp_variable = { yh_sim_rate = 2 }
-	add_to_temp_variable = { yh_sim_rate = 50 }
+	if = {
+		limit = { check_variable = { GER_yihui_bill_id = 7 } }
+		subtract_from_temp_variable = { yh_sim_rate = GER_yihui_bill_est_yes }
+		multiply_temp_variable = { yh_sim_rate = 2 }
+		add_to_temp_variable = { yh_sim_rate = GER_yihui_bill_pass_rate }
+	}
+	else = {
+		subtract_from_temp_variable = { yh_sim_rate = GER_yihui_bill_majority }
+		multiply_temp_variable = { yh_sim_rate = 2 }
+		add_to_temp_variable = { yh_sim_rate = 50 }
+	}
 	if = { limit = { check_variable = { yh_sim_rate < 0 } } set_temp_variable = { yh_sim_rate = 0 } }
 	if = { limit = { check_variable = { yh_sim_rate > 100 } } set_temp_variable = { yh_sim_rate = 100 } }
-	round_temp_variable = yh_sim_rate
+	if = { limit = { NOT = { check_variable = { GER_yihui_bill_id = 7 } } } round_temp_variable = yh_sim_rate }
 	set_temp_variable = { yh_sim_delta = yh_sim_rate }
 	subtract_from_temp_variable = { yh_sim_delta = GER_yihui_bill_pass_rate }
 }

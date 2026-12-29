@@ -23,6 +23,7 @@ AOR_GER_civil_war_outbreak = {
 		AOR_GER_cw_setup_republic = yes
 		AOR_GER_cw_setup_rhineland = yes
 		AOR_GER_cw_split_army = yes
+		AOR_GER_cw_comintern_generals = yes
 		AOR_GER_cw_declare_war = yes
 		GER_region_game_sync_frames = yes
 		mark_focus_tree_layout_dirty = yes
@@ -401,6 +402,16 @@ AOR_GER_cw_setup_rhineland = {
 # 国防军分裂。倒戈比例看国防法危机的结局（先 PRE 后 BAV，BAV 从剩下的里面取）：
 #   军队失控 50% / 20%，军队右转 40% / 15%，工人军队 20% / 10%，其他 30% / 10%
 # 将领不按比例走，按名单走
+# 共产国际将领：开局不出现，内战爆发时全部加入德意志社会主义共和国（仍用 GER 标签）
+AOR_GER_cw_comintern_generals = {
+	if = { limit = { NOT = { has_character = GER_AF_Mikhail_Lukin } } recruit_character = GER_AF_Mikhail_Lukin }
+	if = { limit = { NOT = { has_character = GER_AF_Boris_Burenin } } recruit_character = GER_AF_Boris_Burenin }
+	if = { limit = { NOT = { has_character = GER_AF_Aleksandr_Cherepanov } } recruit_character = GER_AF_Aleksandr_Cherepanov }
+	if = { limit = { NOT = { has_character = GER_AF_Dmitry_Zhloba } } recruit_character = GER_AF_Dmitry_Zhloba }
+	if = { limit = { NOT = { has_character = GER_AF_Antonina_Palshina } } recruit_character = GER_AF_Antonina_Palshina }
+	if = { limit = { NOT = { has_character = GER_AF_Iordan_Pehlivanov } } recruit_character = GER_AF_Iordan_Pehlivanov }
+}
+
 AOR_GER_cw_split_army = {
 	if = {
 		limit = { has_country_flag = GER_dl_army_lost_control }

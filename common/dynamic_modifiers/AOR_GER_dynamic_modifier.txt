@@ -49,6 +49,7 @@ GER_1920_ambitious_plan = {
 	production_factory_max_efficiency_factor = GER_1920_ap_max_eff
 	production_factory_efficiency_gain_factor = GER_1920_ap_eff_gain
 	industrial_capacity_factory = GER_1920_ap_output
+	custom_modifier_tooltip = GER_1920_ap_after_tt
 }
 
 # 新增：1920 经济线 —— 地区精神「经济重整」（国家财税管理体系）
@@ -86,17 +87,42 @@ GER_party_reform_spirit = {
 GER_prf_diplomacy_versatile = {
 	enable = { always = yes }
 	political_power_gain = GER_av_dipl_pp_gain
-	factory_output = GER_av_dipl_factory
+	political_power_factor = GER_av_dipl_pp_factor
+	industrial_capacity_factory = GER_av_dipl_factory
 	consumer_goods_factor = GER_av_dipl_consumer
 	production_factory_max_efficiency_factor = GER_av_dipl_max_eff
-	custom_modifier_tooltip = GER_av_dipl_tt
+	min_export = GER_av_dipl_export
+	trade_opinion_factor = GER_av_dipl_trade
 }
 
 # 凡尔赛赔款松绑：抵掉「GER_Versailles_reparations_shackles」的出口与贸易惩罚
 GER_prf_versailles_relief = {
 	enable = { always = yes }
-	min_export = GER_av_reparations_export
-	trade_opinion_factor = GER_av_reparations_trade
+	icon = GFX_idea_GER_Versailles_reparations_shackles
+	min_export = -0.05
+	trade_opinion_factor = 0.05
+}
+
+# 《不满蔓延》（州作用域，永久）：《农业救助一揽子计划》《营救与赔偿》依次换成追加效果后的版本
+GER_prf_discontent = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BRA_neglected_state
+	state_production_speed_buildings_factor = -0.10
+	local_building_slots_factor = -0.45
+}
+GER_prf_discontent_2 = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BRA_neglected_state
+	state_production_speed_buildings_factor = -0.10
+	local_building_slots_factor = -0.10
+	local_manpower = 0.10
+	state_resources_factor = 0.05
+}
+GER_prf_discontent_3 = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BRA_neglected_state
+	local_manpower = 0.25
+	state_resources_factor = 0.05
 }
 # 巴伐利亚临时 buff（州作用域，100 天）
 GER_prf_bavaria_boost = {

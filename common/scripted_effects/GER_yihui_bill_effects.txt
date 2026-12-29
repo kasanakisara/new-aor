@@ -589,6 +589,7 @@ GER_yihui_bill_daily = {
 				check_variable = { GER_yihui_bill_delib_days < 1 }
 				NOT = { check_variable = { GER_yihui_bill_id = 3 } }
 				NOT = { check_variable = { GER_yihui_bill_id = 4 } }
+				NOT = { check_variable = { GER_yihui_bill_id = 7 } }
 			}
 			GER_yihui_bill_finalize_vote = yes
 		}
@@ -874,6 +875,94 @@ GER_yihui_bill_constitution_start = {
 	GER_yihui_bill_recalc_est = yes
 	GER_yihui_bill_open = yes
 	add_to_variable = { GER_yihui_bill_dirty = 1 }
+}
+
+# ==== 法案 #7《社会化法案修正案》（事件链 AOR_GER_socialization_amendment.1-.15）====
+# 立法成功率 = GER_sa_acceptance（法案接受度），成果保留率 = GER_sa_integrity，两项都 >= 50 才通过（判定在 .13）
+# 不自动表决，由 .14 / .15 调 GER_sa_bill_vote；事件改数值前先 pull、改完 push
+# 全局行动可用：预计赞成席位每变 1 席，接受度变 2%（见 GER_yihui_bill_recalc_est）
+GER_sa_bill_start = {
+	set_temp_variable = { yh_bill = 7 }
+	set_temp_variable = { yh_delib_days = 23 }
+	set_temp_variable = { yh_integrity = 60 }
+	GER_yihui_bill_start_deliberation = yes
+	set_variable = { GER_sa_acceptance = 50 }
+	set_variable = { GER_sa_integrity = 60 }
+	clr_country_flag = GER_sa_dzp_loyal
+	GER_sa_bill_push = yes
+	GER_yihui_bill_open = yes
+}
+
+# 席位变动后重算审议中法案的预计票数（GER_Reichstag_refresh 末尾调用）
+# 法案 #7 的接受度只由事件和全局行动改，席位变动不算进去；法案 #4 必定通过，成功率固定 100
+GER_yihui_bill_resync_seats = {
+	if = {
+		limit = {
+			check_variable = { GER_yihui_bill_stage = 1 }
+			check_variable = { GER_yihui_bill_id > 0 }
+			NOT = { check_variable = { GER_yihui_bill_id = 4 } }
+		}
+		set_temp_variable = { yh_sa_keep = GER_sa_acceptance }
+		GER_yihui_bill_recalc_est = yes
+		if = {
+			limit = { check_variable = { GER_yihui_bill_id = 7 } }
+			set_variable = { GER_sa_acceptance = yh_sa_keep }
+			set_variable = { GER_yihui_bill_pass_rate = yh_sa_keep }
+			GER_yihui_bill_calc_action_previews = yes
+		}
+		GER_yihui_bill_refresh = yes
+	}
+}
+
+GER_sa_bill_pull = {
+	if = {
+		limit = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 1 }
+		}
+		set_variable = { GER_sa_integrity = GER_yihui_bill_integrity }
+	}
+}
+
+GER_sa_bill_push = {
+	if = {
+		limit = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 1 }
+		}
+		set_variable = { GER_yihui_bill_pass_rate = GER_sa_acceptance }
+		set_variable = { GER_yihui_bill_integrity = GER_sa_integrity }
+		GER_yihui_bill_calc_action_previews = yes
+		GER_yihui_bill_refresh = yes
+	}
+}
+
+# 逐席表决；赞成过不过半与接受度是否达到 50 一致
+GER_sa_bill_vote = {
+	if = {
+		limit = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 1 }
+		}
+		set_variable = { GER_yihui_bill_stage = 2 }
+		set_variable = { GER_yihui_bill_delib_days = 0 }
+		set_variable = { GER_yihui_bill_days = 30 }
+		GER_Reichstag_initialize = yes
+		GER_yihui_vote_amendment = yes
+		GER_yihui_bill_build = yes
+		GER_yihui_bill_open = yes
+	}
+}
+
+# 转入社会运动：法案撤出议会
+GER_sa_bill_withdraw = {
+	if = {
+		limit = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 1 }
+		}
+		GER_yihui_bill_clear = yes
+	}
 }
 
 # 表决结果

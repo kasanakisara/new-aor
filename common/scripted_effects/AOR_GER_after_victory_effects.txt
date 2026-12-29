@@ -5,95 +5,115 @@
 # 《外交多面手》：由国策「过去，现在，和未来」发放
 GER_prf_grant_diplomacy_versatile = {
 	set_variable = { GER_av_dipl_pp_gain = 0.05 }
+	set_variable = { GER_av_dipl_pp_factor = 0 }
 	set_variable = { GER_av_dipl_factory = 0 }
 	set_variable = { GER_av_dipl_consumer = 0 }
 	set_variable = { GER_av_dipl_max_eff = 0 }
+	set_variable = { GER_av_dipl_export = 0 }
+	set_variable = { GER_av_dipl_trade = 0 }
 	add_dynamic_modifier = { modifier = GER_prf_diplomacy_versatile }
 }
 
-# 凡尔赛赔款筹码：由国策「…不过表面功夫」发放，仅在有赔款束缚时生效
+# 凡尔赛赔款松绑：由国策「…不过表面功夫」发放，仅在有赔款束缚时生效
 GER_prf_add_reparations_relief = {
 	if = {
 		limit = { has_idea = GER_Versailles_reparations_shackles }
-		set_variable = { GER_av_reparations_export = -0.05 }
-		set_variable = { GER_av_reparations_trade = 0.05 }
 		add_dynamic_modifier = { modifier = GER_prf_versailles_relief }
 	}
 }
 
-# 《不满蔓延》：在任意一个基建 < 4 的州挂上地区 debuff
-# 州级修饰器写小数（0.10 = 10%）：建造速度 -10%、最大工厂槽 -45%
+# 《不满蔓延》：在任意一个基建 < 4 的州挂上地区修正
 GER_prf_apply_discontent_debuff = {
 	random_owned_state = {
 		limit = { infrastructure < 4 }
-		add_state_modifier = {
-			modifier = {
-				state_production_speed_buildings_factor = -0.10
-				local_building_slots_factor = -0.45
-			}
-		}
+		add_dynamic_modifier = { modifier = GER_prf_discontent }
 		set_state_flag = GER_prf_discontent_state
 	}
 }
 
-# 农业救助一揽子计划：《不满蔓延》追加效果（叠加到同一州，与基础值相抵）
+# 农业救助一揽子计划：《不满蔓延》追加 工厂数 +35%、人力 +10%、资源 +5%
 GER_prf_discontent_agri_aid = {
 	every_owned_state = {
 		limit = { has_state_flag = GER_prf_discontent_state }
-		add_state_modifier = {
-			modifier = {
-				local_building_slots_factor = 0.35
-				local_manpower = 0.10
-				state_resources_factor = 0.05
-			}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = GER_prf_discontent } }
+			remove_dynamic_modifier = { modifier = GER_prf_discontent }
 		}
+		add_dynamic_modifier = { modifier = GER_prf_discontent_2 }
 	}
 }
 
-# 营救与赔偿：《不满蔓延》追加效果
+# 营救与赔偿（前置是农业救助）：《不满蔓延》再追加 建设速度 +10%、工厂数 +10%、人力 +15%
 GER_prf_discontent_rescue = {
 	every_owned_state = {
 		limit = { has_state_flag = GER_prf_discontent_state }
-		add_state_modifier = {
-			modifier = {
-				state_production_speed_buildings_factor = 0.10
-				local_building_slots_factor = 0.10
-				local_manpower = 0.15
-			}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = GER_prf_discontent_2 } }
+			remove_dynamic_modifier = { modifier = GER_prf_discontent_2 }
 		}
+		add_dynamic_modifier = { modifier = GER_prf_discontent_3 }
 	}
 }
-# 做法：第一次抽中后打 state flag，第二次排除已标记的州，最后清理标记
-GER_prf_raise_two_lowest_infra = {
-	random_owned_state = {
-		limit = {
-			infrastructure < 3
-			NOT = { has_state_flag = GER_prf_infra_pick_1 }
-			NOT = { has_state_flag = GER_prf_infra_pick_2 }
-		}
-		add_building_construction = {
-			type = infrastructure
-			level = 1
-			instant_build = yes
-		}
-		set_state_flag = GER_prf_infra_pick_1
-	}
-	random_owned_state = {
-		limit = {
-			infrastructure < 3
-			NOT = { has_state_flag = GER_prf_infra_pick_1 }
-			NOT = { has_state_flag = GER_prf_infra_pick_2 }
-		}
-		add_building_construction = {
-			type = infrastructure
-			level = 1
-			instant_build = yes
-		}
-		set_state_flag = GER_prf_infra_pick_2
-	}
+
+# 新生的鲁尔：科隆市 859、右岸莱茵兰 51（「调整地区的努力」移除时发放）
+GER_prf_grant_new_ruhr = {
 	every_owned_state = {
-		clr_state_flag = GER_prf_infra_pick_1
-		clr_state_flag = GER_prf_infra_pick_2
+		limit = {
+			OR = {
+				state = 859
+				state = 51
+			}
+		}
+		add_dynamic_modifier = { modifier = GER_prf_new_ruhr }
+	}
+}
+
+# 基建等级最低的两个州各 +1：从 0 级往上逐级找，抽中的打标记，第二次不再选它
+GER_prf_raise_two_lowest_infra = {
+	GER_prf_raise_lowest_infra = yes
+	GER_prf_raise_lowest_infra = yes
+	every_owned_state = { clr_state_flag = GER_prf_infra_pick }
+}
+GER_prf_raise_lowest_infra = {
+	if = {
+		limit = { any_owned_state = { infrastructure < 1 NOT = { has_state_flag = GER_prf_infra_pick } } }
+		random_owned_state = {
+			limit = { infrastructure < 1 NOT = { has_state_flag = GER_prf_infra_pick } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			set_state_flag = GER_prf_infra_pick
+		}
+	}
+	else_if = {
+		limit = { any_owned_state = { infrastructure < 2 NOT = { has_state_flag = GER_prf_infra_pick } } }
+		random_owned_state = {
+			limit = { infrastructure < 2 NOT = { has_state_flag = GER_prf_infra_pick } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			set_state_flag = GER_prf_infra_pick
+		}
+	}
+	else_if = {
+		limit = { any_owned_state = { infrastructure < 3 NOT = { has_state_flag = GER_prf_infra_pick } } }
+		random_owned_state = {
+			limit = { infrastructure < 3 NOT = { has_state_flag = GER_prf_infra_pick } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			set_state_flag = GER_prf_infra_pick
+		}
+	}
+	else_if = {
+		limit = { any_owned_state = { infrastructure < 4 NOT = { has_state_flag = GER_prf_infra_pick } } }
+		random_owned_state = {
+			limit = { infrastructure < 4 NOT = { has_state_flag = GER_prf_infra_pick } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			set_state_flag = GER_prf_infra_pick
+		}
+	}
+	else_if = {
+		limit = { any_owned_state = { infrastructure < 5 NOT = { has_state_flag = GER_prf_infra_pick } } }
+		random_owned_state = {
+			limit = { infrastructure < 5 NOT = { has_state_flag = GER_prf_infra_pick } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			set_state_flag = GER_prf_infra_pick
+		}
 	}
 }
 
@@ -526,7 +546,7 @@ GER_soc_extend_all_counters_21 = {
 	if = { limit = { has_active_mission = GER_soc_agri_counter_white_militia } add_days_mission_timeout = { mission = GER_soc_agri_counter_white_militia days = 21 } }
 }
 
-# 反革命封锁：45 天（稳定西南）。地区博弈里西南 = 巴登-符腾堡 R10、黑森 R11
+# 反革命封锁：45 天（戡平“叙利亚”）。地区博弈里西南 = 巴登-符腾堡 R10、黑森 R11
 GER_prf_lock_counters_45 = {
 	if = {
 		limit = { check_variable = { GER_prf_counter_lock < 45 } }
@@ -564,7 +584,7 @@ GER_prf_lock_counters_70 = {
 	GER_region_game_sync_frames = yes
 }
 
-# 独立的“亚历山大港“：不来梅 R01、梅克伦堡 R04，支持 +1、控制 +2
+# 独立的“亚历山大港”：不来梅 R01、梅克伦堡 R04，支持 +1、控制 +2
 GER_prf_bremen_mecklenburg = {
 	set_temp_variable = { GER_region_delta = 1 }
 	GER_region_R01_add_support = yes
@@ -574,7 +594,7 @@ GER_prf_bremen_mecklenburg = {
 	GER_region_R04_add_control = yes
 	GER_region_game_sync_frames = yes
 }
-# 安抚“高卢人“：巴伐利亚各州建造速度 +20%
+# 安抚“高卢人”：巴伐利亚各州建造速度 +20%
 GER_prf_bavaria_buff = {
 	every_owned_state = {
 		limit = {
@@ -589,6 +609,22 @@ GER_prf_bavaria_buff = {
 		add_dynamic_modifier = {
 			modifier = GER_prf_bavaria_boost
 			days = 100
+		}
+	}
+}
+
+# 西里西亚的国际委员会（AOR_GER_versailles.13 / .14，SIL 作用域）：SIL 开局领导人是谢德曼，移交后换成国际联盟，头像同石勒苏益格的国际委员会
+AOR_GER_plebiscite_commission_leader = {
+	if = {
+		limit = { NOT = { has_country_flag = AOR_GER_plebiscite_commission_leader_set } }
+		set_country_flag = AOR_GER_plebiscite_commission_leader_set
+		create_country_leader = {
+			name = AOR_GER_league_of_nations
+			desc = ""
+			picture = "gfx/leaders/NSH/ac4um-9k4z7.dds"
+			expire = "1965.1.1"
+			ideology = liberalism
+			traits = { }
 		}
 	}
 }

@@ -371,6 +371,7 @@ ideas = {
 				industrial_capacity_factory = 0.15
 				research_speed_factor = 0.10
 				production_speed_buildings_factor = 0.10
+				custom_modifier_tooltip = GER_1920_reshape_after_tt
 			}
 		}
 
@@ -424,31 +425,57 @@ ideas = {
 			}
 		}
 
-		#社会化委员会的工作：160 天限时任务「减缓阵痛的努力」的期间效果（稳定 +5%、建设速度 +5%、民用工厂占用 10）
+		#社会化委员会的工作：160 天限时精神；移除后「经济重建成效」追加 每日政治点数 +0.05、每月人口 +3%、可征募人口 +5%
 		GER_1920_soc_commission_work_idea = {
 			picture = GER_when_economy_dies
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
+			on_remove = {
+				GER_1920_econ_recovery_add = yes
+				add_to_variable = { GER_econ_rec_pp_gain = 0.05 }
+				add_to_variable = { GER_econ_rec_monthly_pop = 0.03 }
+				add_to_variable = { GER_econ_rec_manpower = 0.05 }
+			}
 			modifier = {
 				stability_factor = 0.05
 				production_speed_buildings_factor = 0.05
 				civilian_factory_use = 10
+				custom_modifier_tooltip = GER_1920_slow_counterrev_after_tt
 			}
 		}
 
-		#议会焦点「经济部门'标准化'」：100 天限时精神「筛选工作」的期间效果
+		#行政焦点「经济部门“标准化”」：100 天限时精神「筛选工作」；移除后「经济重建成效」追加效果，并随机削弱两项反革命行动
 		GER_1920_econ_dept_standardization_idea = {
 			picture = GER_when_economy_dies
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
+			on_remove = {
+				GER_1920_econ_recovery_add = yes
+				add_to_variable = { GER_econ_rec_research = 0.05 }
+				add_to_variable = { GER_econ_rec_build_speed = 0.05 }
+				add_to_variable = { GER_econ_rec_factory_output = 0.05 }
+				GER_1920_cr_weaken_two_random = yes
+			}
 			modifier = {
 				consumer_goods_factor = 0.10
+				custom_modifier_tooltip = GER_1920_econ_dept_after_tt
 			}
 		}
 
-		#议会焦点「紧急财产税」：70 天限时精神「紧急收税策略」的期间效果
+		#国防法《工人与军队的胜利》：增加工人军增长速度
+		GER_dl_workers_army_idea = {
+			picture = citizen_militia_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 500
+			}
+		}
+
+		#行政焦点「紧急财产税」：70 天限时精神「紧急收税策略」
 		GER_1920_emergency_tax_policy = {
 			picture = GER_when_economy_dies
 			allowed = { always = no }

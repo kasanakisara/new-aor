@@ -364,12 +364,22 @@ country_event = {
 	}
 }
 
+# 隐藏：「雄心勃勃的经济计划」200 天到期，换成「经济刚性」
+country_event = {
+	id = AOR_GER_economy_1920.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		GER_1920_finish_ambitious_plan = yes
+	}
+}
+
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 # 第二国际
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 
-# 柏林会议
+# 林荫漫步
 country_event = {
 	id = AOR_GER_Second_International.1
 	title = AOR_GER_Second_International.1.t
@@ -686,36 +696,38 @@ country_event = {
 	fire_only_once = yes
 
 	immediate = {
-		set_country_flag = AOR_GER_schleswig_handover
-		set_global_flag = AOR_GER_schleswig_handover
+		hidden_effect = {
+			set_country_flag = AOR_GER_schleswig_handover
+			set_global_flag = AOR_GER_schleswig_handover
 
-		# 北区 839 与弗伦斯堡 1043 移交国际委员会
-		# 开局已去掉 NSH 核心，先补核心再释放
-		839 = { add_core_of = NSH }
-		1043 = { add_core_of = NSH }
-		1125 = { add_core_of = NSH }
-		release = NSH
-		if = {
-			limit = { NOT = { NSH = { owns_state = 839 } } }
-			NSH = { transfer_state = 839 }
-		}
-		if = {
-			limit = { NOT = { NSH = { owns_state = 1043 } } }
-			NSH = { transfer_state = 1043 }
-		}
-		if = {
-			limit = { NOT = { NSH = { owns_state = 1125 } } }
-			NSH = { transfer_state = 1125 }
-		}
+			# 北区 839 与弗伦斯堡 1043 移交国际委员会
+			# 开局已去掉 NSH 核心，先补核心再释放
+			839 = { add_core_of = NSH }
+			1043 = { add_core_of = NSH }
+			1125 = { add_core_of = NSH }
+			release = NSH
+			if = {
+				limit = { NOT = { NSH = { owns_state = 839 } } }
+				NSH = { transfer_state = 839 }
+			}
+			if = {
+				limit = { NOT = { NSH = { owns_state = 1043 } } }
+				NSH = { transfer_state = 1043 }
+			}
+			if = {
+				limit = { NOT = { NSH = { owns_state = 1125 } } }
+				NSH = { transfer_state = 1125 }
+			}
 
-		# 国际委员会的担保方
-		if = {
-			limit = { ENG = { exists = yes } }
-			ENG = { give_guarantee = NSH }
-		}
-		if = {
-			limit = { FRA = { exists = yes } }
-			FRA = { give_guarantee = NSH }
+			# 国际委员会的担保方
+			if = {
+				limit = { ENG = { exists = yes } }
+				ENG = { give_guarantee = NSH }
+			}
+			if = {
+				limit = { FRA = { exists = yes } }
+				FRA = { give_guarantee = NSH }
+			}
 		}
 	}
 
@@ -772,30 +784,32 @@ country_event = {
 	fire_only_once = yes
 
 	immediate = {
-		# 北区 839 → 丹麦
-		DEN = {
-			transfer_state = 839
-			add_state_core = 839
-		}
-		# 中区（弗伦斯堡 1043）→ 德国
-		GER = {
-			transfer_state = 1043
-			transfer_state = 1125
-			add_state_core = 1043
-			add_state_core = 1125
-		}
-		if = {
-			limit = { SHL = { exists = yes } }
-			SHL = {
+		hidden_effect = {
+			# 北区 839 → 丹麦
+			DEN = {
+				transfer_state = 839
+				add_state_core = 839
+			}
+			# 中区（弗伦斯堡 1043）→ 德国
+			GER = {
+				transfer_state = 1043
+				transfer_state = 1125
 				add_state_core = 1043
-				}
+				add_state_core = 1125
+			}
+			if = {
+				limit = { SHL = { exists = yes } }
+				SHL = {
+					add_state_core = 1043
+					}
+			}
+			set_country_flag = AOR_schleswig_settled
 		}
-		set_country_flag = AOR_schleswig_settled
 	}
 
 	option = {
 		name = AOR_GER_versailles.10.a
-		country_event = { id = AOR_news_router.45 }
+		hidden_effect = { country_event = { id = AOR_news_router.45 } }
 	}
 }
 
@@ -891,7 +905,7 @@ country_event = {
 				limit = { SIL = { exists = yes } 1134 = { is_owned_by = GER } }
 				SIL = { transfer_state = 1134 }
 			}
-			SIL = { set_cosmetic_tag = AOR_GER_plebiscite_commission load_focus_tree = AOR_general }
+			SIL = { set_cosmetic_tag = AOR_GER_plebiscite_commission load_focus_tree = AOR_general AOR_GER_plebiscite_commission_leader = yes }
 			if = { limit = { SIL = { exists = yes } ENG = { exists = yes NOT = { has_guaranteed = SIL } } } ENG = { give_guarantee = SIL } }
 			if = { limit = { SIL = { exists = yes } FRA = { exists = yes NOT = { has_guaranteed = SIL } } } FRA = { give_guarantee = SIL } }
 		}
@@ -923,7 +937,7 @@ country_event = {
 				limit = { SIL = { exists = yes } 864 = { is_owned_by = GER } }
 				SIL = { transfer_state = 864 }
 			}
-			SIL = { set_cosmetic_tag = AOR_GER_plebiscite_commission load_focus_tree = AOR_general }
+			SIL = { set_cosmetic_tag = AOR_GER_plebiscite_commission load_focus_tree = AOR_general AOR_GER_plebiscite_commission_leader = yes }
 			if = { limit = { SIL = { exists = yes } ENG = { exists = yes NOT = { has_guaranteed = SIL } } } ENG = { give_guarantee = SIL } }
 			if = { limit = { SIL = { exists = yes } FRA = { exists = yes NOT = { has_guaranteed = SIL } } } FRA = { give_guarantee = SIL } }
 			set_variable = { GER_region_OV_EP_southwest_shown = 1 }
@@ -2683,7 +2697,9 @@ country_event = {
 # 1920.7.1 由 common/on_actions/AOR_GER_weimar_on_actions.txt 启动，之后各事件自己按天数排期。
 # 7.1 的分支按巴伐利亚危机结局（GER_region_bavaria_result）挑：1 完美 / 2 较好 / 3 较坏 / 4 最坏。
 # 9.25、10.18、11.1 的事件会解锁决议（common/decisions/AOR_GER_SPD_decisions.txt 里的 国防法 组）。
-# 11.27 结算：按 制定草案 / 压制骚乱 / 修订国防法 / 宣布军队中立 / 工人军官团占比 和巴伐利亚结局挑四个结局。
+# 五条决议点下去就记旗标（90 天只是进度显示）；修订国防法与宣布军队中立只能二选一。
+# 11.27 结算：按 制定草案 / 压制骚乱 / 柏林调停 / 修订国防法 / 宣布军队中立 / 工人军官团占比 和巴伐利亚结局挑四个结局。
+# 塞克特在 10.18 军方公开对立之后到 11.27 结算之前不能雇佣（条件在 common/characters/GER_armed_forces.txt）。
 # 配图：gfx/event_pictures/GER/AOR_GER_defense_law_<事件编号>.png（210x176），在 interface/AOR_GER_events.gfx 注册。
 
 # 国防军骚动事件
@@ -2896,9 +2912,9 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.11.a
 		custom_effect_tooltip = AOR_GER_defense_law.11.tt
-		subtract_from_variable = { GER_yihui_inertia = 10 }
-		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 		hidden_effect = {
+			subtract_from_variable = { GER_yihui_inertia = 10 }
+			if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 			set_country_flag = GER_dl_can_officers   # 解锁「修正国防法条例：工人军官团占比」
 			country_event = { id = AOR_GER_defense_law.12 days = 6 } # 1920.10.24
 		}
@@ -2936,6 +2952,7 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.13.a
 		add_stability = 0.05
+		hidden_effect = { set_country_flag = GER_dl_mediated }
 	}
 }
 # 柏林械斗落幕，右翼退伍军人胜利
@@ -3013,6 +3030,7 @@ country_event = {
 				limit = {
 					has_country_flag = GER_dl_draft
 					has_country_flag = GER_dl_suppress
+					has_country_flag = GER_dl_mediated
 					has_country_flag = GER_dl_amend
 					has_country_flag = GER_dl_workers_officers
 					NOT = { has_country_flag = GER_dl_neutral }
@@ -3024,7 +3042,6 @@ country_event = {
 				limit = {
 					has_country_flag = GER_dl_draft
 					has_country_flag = GER_dl_suppress
-					has_country_flag = GER_dl_amend
 					has_country_flag = GER_dl_neutral
 				}
 				country_event = { id = AOR_GER_defense_law.20 }
@@ -3032,8 +3049,9 @@ country_event = {
 			else_if = {
 				limit = {
 					OR = {
-						AND = { has_country_flag = GER_dl_amend has_country_flag = GER_dl_neutral }
-						OR = { check_variable = { GER_region_bavaria_result = 1 } check_variable = { GER_region_bavaria_result = 2 } }
+						has_country_flag = GER_dl_neutral
+						check_variable = { GER_region_bavaria_result = 1 }
+						check_variable = { GER_region_bavaria_result = 2 }
 					}
 				}
 				country_event = { id = AOR_GER_defense_law.21 }
@@ -3053,15 +3071,10 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.19.a
 		set_country_flag = AOR_GER_post_victory_unlocked
-		add_political_power = 20
+		add_political_power = 150
+		add_ideas = GER_dl_workers_army_idea
 		custom_effect_tooltip = AOR_GER_defense_law.19.personnel_tt
-		subtract_from_variable = { GER_yihui_inertia = 10 }
-		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 		hidden_effect = {
-			set_temp_variable = { GER_region_delta = -5 }
-			GER_region_R06_add_control = yes
-			GER_region_R16_add_control = yes
-			GER_region_game_sync_frames = yes
 			set_country_flag = GER_dl_workers_army
 			set_country_flag = GER_dl_scheuch_defense_minister
 			set_country_flag = GER_dl_seeckt_in_command
@@ -3089,8 +3102,16 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.20.a
 		set_country_flag = AOR_GER_post_victory_unlocked
+		add_political_power = 20
+		custom_effect_tooltip = AOR_GER_defense_law.20.tt
 		custom_effect_tooltip = AOR_GER_defense_law.20.personnel_tt
 		hidden_effect = {
+			subtract_from_variable = { GER_yihui_inertia = 10 }
+			if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
+			set_temp_variable = { GER_region_delta = -5 }
+			GER_region_R06_add_control = yes
+			GER_region_R16_add_control = yes
+			GER_region_game_sync_frames = yes
 			set_country_flag = GER_reinhardt_resigned
 			set_country_flag = GER_dl_seeckt_leads_ministry
 			if = { limit = { has_character = GER_AF_Walther_Reinhardt } retire_character = GER_AF_Walther_Reinhardt }
@@ -3116,10 +3137,11 @@ country_event = {
 	option = {
 		name = AOR_GER_defense_law.21.a
 		set_country_flag = AOR_GER_post_victory_unlocked
+		custom_effect_tooltip = AOR_GER_defense_law.21.tt
 		custom_effect_tooltip = AOR_GER_defense_law.21.personnel_tt
-		subtract_from_variable = { GER_yihui_inertia = 5 }
-		if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 		hidden_effect = {
+			subtract_from_variable = { GER_yihui_inertia = 5 }
+			if = { limit = { check_variable = { GER_yihui_inertia < 0 } } set_variable = { GER_yihui_inertia = 0 } }
 			set_country_flag = GER_reinhardt_resigned
 			set_country_flag = GER_dl_seeckt_leads_ministry
 			set_country_flag = GER_dl_army_rightward_shift
@@ -4106,10 +4128,11 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	immediate = {
-		GER_party_reform_start = yes
+		hidden_effect = { GER_party_reform_start = yes }
 	}
 	option = {
 		name = AOR_GER_bochum_congress.1.a
+		custom_effect_tooltip = AOR_GER_bochum_congress.1.a_tt
 	}
 }
 
@@ -4122,7 +4145,7 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	immediate = {
-		GER_party_reform_lock = yes
+		hidden_effect = { GER_party_reform_lock = yes }
 	}
 	option = {
 		name = AOR_GER_bochum_congress.2.a
@@ -4166,6 +4189,9 @@ country_event = {
 	picture = GFX_AOR_GER_silesia_crisis_8
 	is_triggered_only = yes
 	fire_only_once = yes
+	immediate = {
+		hidden_effect = { GER_party_reform_prepare = yes }
+	}
 	option = {
 		name = AOR_GER_bochum_congress.5.a
 		GER_party_reform_settle = yes
@@ -4311,11 +4337,10 @@ country_event = {
 	picture = GFX_AOR_GER_factory_council_4
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		add_to_variable = { GER_party_reform_points = 1 }
-	}
 	option = {
 		name = AOR_GER_bochum_congress.15.a
+		custom_effect_tooltip = AOR_GER_bochum_congress.15.a_tt
+		hidden_effect = { add_to_variable = { GER_party_reform_points = 1 } }
 	}
 }
 
@@ -4341,11 +4366,10 @@ country_event = {
 	picture = GFX_AOR_GER_bochum_congress_17
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		add_to_variable = { GER_party_reform_points = 2 }
-	}
 	option = {
 		name = AOR_GER_bochum_congress.17.a
+		custom_effect_tooltip = AOR_GER_bochum_congress.17.a_tt
+		hidden_effect = { add_to_variable = { GER_party_reform_points = 2 } }
 	}
 }
 
@@ -4357,16 +4381,17 @@ country_event = {
 	picture = GFX_AOR_GER_bochum_congress_18
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		if = {
-			limit = { check_variable = { GER_SPD_left_support > 0.5 } }
-			subtract_from_variable = { GER_SPD_left_support = 0.5 }
-		}
-		else = { set_variable = { GER_SPD_left_support = 0 } }
-		GER_SPD_refresh_support_effect = yes
-	}
 	option = {
 		name = AOR_GER_bochum_congress.18.a
+		custom_effect_tooltip = AOR_GER_bochum_congress.18.a_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { GER_SPD_left_support > 0.5 } }
+				subtract_from_variable = { GER_SPD_left_support = 0.5 }
+			}
+			else = { set_variable = { GER_SPD_left_support = 0 } }
+			GER_SPD_refresh_support_effect = yes
+		}
 	}
 }
 
@@ -4422,11 +4447,14 @@ country_event = {
 	picture = GFX_AOR_GER_after_victory_1
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		add_to_variable = { GER_av_reparations_export = -0.05 }
-		add_to_variable = { GER_av_reparations_trade = -0.15 }
+	option = {
+		name = AOR_GER_after_victory.1.a
+		custom_effect_tooltip = AOR_GER_after_victory.1.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_av_dipl_export = -0.05 }
+			add_to_variable = { GER_av_dipl_trade = -0.15 }
+		}
 	}
-	option = { name = AOR_GER_after_victory.1.a }
 }
 
 country_event = {
@@ -4436,11 +4464,14 @@ country_event = {
 	picture = GFX_AOR_GER_after_victory_2
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		add_to_variable = { GER_av_dipl_consumer = -0.05 }
-		add_to_variable = { GER_av_dipl_max_eff = 0.05 }
+	option = {
+		name = AOR_GER_after_victory.2.a
+		custom_effect_tooltip = AOR_GER_after_victory.2.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_av_dipl_consumer = -0.05 }
+			add_to_variable = { GER_av_dipl_max_eff = 0.05 }
+		}
 	}
-	option = { name = AOR_GER_after_victory.2.a }
 }
 
 country_event = {
@@ -4450,11 +4481,14 @@ country_event = {
 	picture = GFX_AOR_GER_after_victory_3
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		add_to_variable = { GER_av_dipl_pp_gain = 0.03 }
-		add_to_variable = { GER_av_dipl_factory = -0.05 }
+	option = {
+		name = AOR_GER_after_victory.3.a
+		custom_effect_tooltip = AOR_GER_after_victory.3.a_tt
+		hidden_effect = {
+			add_to_variable = { GER_av_dipl_pp_factor = 0.03 }
+			add_to_variable = { GER_av_dipl_factory = -0.05 }
+		}
 	}
-	option = { name = AOR_GER_after_victory.3.a }
 }
 
 country_event = {
@@ -4464,17 +4498,20 @@ country_event = {
 	picture = GFX_AOR_GER_after_victory_4
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
+	option = {
+		name = AOR_GER_after_victory.4.a
 		# 国中之国追加效果：适役人口 +5%、堑壕上限 -10%（《迈向力和美的王国》已经移除它的话不做）
 		if = {
 			limit = { has_idea = GER_state_within_a_state }
-			swap_ideas = {
-				remove_idea = GER_state_within_a_state
-				add_idea = GER_state_within_a_state_2
+			custom_effect_tooltip = AOR_GER_after_victory.4.a_tt
+			hidden_effect = {
+				swap_ideas = {
+					remove_idea = GER_state_within_a_state
+					add_idea = GER_state_within_a_state_2
+				}
 			}
 		}
 	}
-	option = { name = AOR_GER_after_victory.4.a }
 }
 
 country_event = {
@@ -4484,14 +4521,17 @@ country_event = {
 	picture = GFX_AOR_GER_after_victory_5
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		set_temp_variable = { GER_region_delta = 3 }
-		GER_region_R06_add_support = yes
-		set_temp_variable = { GER_region_delta = 5 }
-		GER_region_R06_add_control = yes
-		GER_region_game_sync_frames = yes
+	option = {
+		name = AOR_GER_after_victory.5.a
+		custom_effect_tooltip = AOR_GER_after_victory.5.a_tt
+		hidden_effect = {
+			set_temp_variable = { GER_region_delta = 3 }
+			GER_region_R06_add_support = yes
+			set_temp_variable = { GER_region_delta = 5 }
+			GER_region_R06_add_control = yes
+			GER_region_game_sync_frames = yes
+		}
 	}
-	option = { name = AOR_GER_after_victory.5.a }
 }
 
 country_event = {
@@ -4501,10 +4541,10 @@ country_event = {
 	picture = GFX_AOR_GER_after_victory_6
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
+	option = {
+		name = AOR_GER_after_victory.6.a
 		add_political_power = 15
 	}
-	option = { name = AOR_GER_after_victory.6.a }
 }
 
 # ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
@@ -4536,6 +4576,7 @@ country_event = {
 		name = AOR_GER_socialization_amendment.1.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.1.a_tt
 		hidden_effect = {
+			GER_sa_bill_start = yes
 			country_event = { id = AOR_GER_socialization_amendment.2 days = 3 }
 		}
 	}
@@ -4568,11 +4609,13 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			random_list = {
 				1 = { set_variable = { GER_sa_acceptance = 12.5 } }
 				1 = { set_variable = { GER_sa_acceptance = 15 } }
 				1 = { set_variable = { GER_sa_acceptance = 17.5 } }
 			}
+			GER_sa_bill_push = yes
 		}
 	}
 
@@ -4595,11 +4638,13 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			random_list = {
 				1 = { set_variable = { GER_sa_acceptance = 25 } }
 				1 = { set_variable = { GER_sa_acceptance = 30 } }
 				1 = { set_variable = { GER_sa_acceptance = 35 } }
 			}
+			GER_sa_bill_push = yes
 		}
 	}
 
@@ -4625,11 +4670,13 @@ country_event = {
 		name = AOR_GER_socialization_amendment.5.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.5.a_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			set_variable = { GER_soc_amend_exempt_metalworking = 250 }
 			subtract_from_variable = { GER_sa_integrity = 5 }
 			add_to_variable = { GER_sa_acceptance = 5 }
 			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.6 days = 3 }
 		}
 	}
@@ -4640,12 +4687,14 @@ country_event = {
 		add_political_power = -20
 		custom_effect_tooltip = AOR_GER_socialization_amendment.5.b_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			random_list = {
 				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
 			}
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.6 days = 3 }
 		}
 	}
@@ -4664,11 +4713,13 @@ country_event = {
 		name = AOR_GER_socialization_amendment.6.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.6.a_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			set_variable = { GER_soc_amend_exempt_chemicals = 150 }
 			subtract_from_variable = { GER_sa_integrity = 7.5 }
 			add_to_variable = { GER_sa_acceptance = 5 }
 			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.7 days = 3 }
 		}
 	}
@@ -4679,12 +4730,14 @@ country_event = {
 		add_political_power = -25
 		custom_effect_tooltip = AOR_GER_socialization_amendment.6.b_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			random_list = {
 				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
 			}
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.7 days = 3 }
 		}
 	}
@@ -4703,11 +4756,13 @@ country_event = {
 		name = AOR_GER_socialization_amendment.7.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.7.a_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			set_variable = { GER_soc_amend_exempt_electrical = 250 }
 			subtract_from_variable = { GER_sa_integrity = 10 }
 			add_to_variable = { GER_sa_acceptance = 7 }
 			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.9 days = 3 }
 		}
 	}
@@ -4718,12 +4773,14 @@ country_event = {
 		add_political_power = -20
 		custom_effect_tooltip = AOR_GER_socialization_amendment.7.b_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
 			random_list = {
 				1 = { subtract_from_variable = { GER_sa_acceptance = 5 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 7.5 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
 			}
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.9 days = 3 }
 		}
 	}
@@ -4791,6 +4848,8 @@ country_event = {
 		add_political_power = 10
 		custom_effect_tooltip = AOR_GER_socialization_amendment.11.a_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
+			set_country_flag = GER_sa_dzp_loyal
 			random_list = {
 				1 = { add_to_variable = { GER_sa_acceptance = 15 } }
 				1 = { add_to_variable = { GER_sa_acceptance = 20 } }
@@ -4799,6 +4858,7 @@ country_event = {
 			clamp_variable = { var = GER_sa_acceptance min = 0 max = 100 }
 			add_to_variable = { GER_yihui_cohesion = 10 }
 			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.13 days = 5 }
 		}
 	}
@@ -4817,6 +4877,8 @@ country_event = {
 		add_political_power = -20
 		custom_effect_tooltip = AOR_GER_socialization_amendment.12.a_tt
 		hidden_effect = {
+			GER_sa_bill_pull = yes
+			clr_country_flag = GER_sa_dzp_loyal
 			random_list = {
 				1 = { subtract_from_variable = { GER_sa_acceptance = 10 } }
 				1 = { subtract_from_variable = { GER_sa_acceptance = 12.5 } }
@@ -4829,6 +4891,7 @@ country_event = {
 				1 = { subtract_from_variable = { GER_yihui_cohesion = 25 } }
 			}
 			clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+			GER_sa_bill_push = yes
 			country_event = { id = AOR_GER_socialization_amendment.13 days = 5 }
 		}
 	}
@@ -4841,6 +4904,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		GER_sa_bill_pull = yes
 		if = {
 			limit = {
 				NOT = { check_variable = { GER_sa_acceptance < 50 } }
@@ -4866,6 +4930,7 @@ country_event = {
 		name = AOR_GER_socialization_amendment.14.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.14.a_tt
 		hidden_effect = {
+			GER_sa_bill_vote = yes
 			country_event = { id = AOR_GER_socialization_amendment.16 days = 3 }
 		}
 	}
@@ -4882,6 +4947,7 @@ country_event = {
 	option = {
 		name = AOR_GER_socialization_amendment.15.a
 		hidden_effect = {
+			GER_sa_bill_vote = yes
 			country_event = { id = AOR_GER_socialization_amendment.17 days = 1 }
 		}
 	}
@@ -4890,6 +4956,7 @@ country_event = {
 		name = AOR_GER_socialization_amendment.15.b
 		custom_effect_tooltip = AOR_GER_socialization_amendment.15.b_tt
 		hidden_effect = {
+			GER_sa_bill_withdraw = yes
 			GER_sa_movement_start = yes
 		}
 	}
@@ -5113,6 +5180,9 @@ country_event = {
 		custom_effect_tooltip = AOR_GER_1922_crisis.5.a_tt
 		hidden_effect = {
 			set_country_flag = GER_scheidemann_assassinated
+			# 谢德曼的塔罗牌：不再抽到，牌册里变灰、换成逝世后的介绍
+			set_global_flag = GER_SPD_tarot_philipp_scheidemann_dead
+			AOR_tarot_card_15_disable = yes
 			if = { limit = { has_character = GER_03_03_Philipp_Scheidemann } retire_character = GER_03_03_Philipp_Scheidemann }
 			if = { limit = { has_character = GER_09_06_Philipp_Scheidemann } retire_character = GER_09_06_Philipp_Scheidemann }
 			country_event = { id = AOR_GER_1922_crisis.6 days = 13 }
@@ -5207,7 +5277,7 @@ country_event = {
 	}
 }
 
-# 10. 1922.2.25 《别了》（奥古斯特·倍倍尔辞世；胡戈·哈泽暂代国家领导人；次日全球新闻，3 日后军事准备报告，30 日后《我的一生》第四卷）
+# 10. 1922.2.25 《祝福》（奥古斯特·倍倍尔辞世；胡戈·哈泽暂代国家领导人；次日全球新闻，3 日后军事准备报告，30 日后《我的一生》第四卷）
 country_event = {
 	id = AOR_GER_1922_crisis.10
 	title = AOR_GER_1922_crisis.10.t
@@ -5221,6 +5291,9 @@ country_event = {
 		custom_effect_tooltip = AOR_GER_1922_crisis.10.a_tt
 		hidden_effect = {
 			set_country_flag = GER_bebel_deceased
+			# 倍倍尔的塔罗牌：不再抽到，牌册里变灰、换成逝世后的介绍
+			set_global_flag = GER_SPD_tarot_august_bebel_dead
+			AOR_tarot_card_05_disable = yes
 			# 倍倍尔辞世后，国家领导人暂时由胡戈·哈泽接任
 			if = {
 				limit = { has_character = GER_03_02_Hugo_Haase }

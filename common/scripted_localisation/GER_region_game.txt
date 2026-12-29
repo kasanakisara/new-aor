@@ -703,19 +703,19 @@ defined_text = {
     text = { trigger = { check_variable = { v = 24 } } localization_key = GER_region_panel_row_24_status }
     text = { trigger = { check_variable = { v = 25 } } localization_key = GER_region_panel_row_25_status }
     text = { trigger = { check_variable = { v = 101 } check_variable = { GER_dl_show_days_draft > 0 } } localization_key = GER_defense_law_cost_draft_days }
-    text = { trigger = { check_variable = { v = 101 } NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_draft_red }
+    text = { trigger = { check_variable = { v = 101 } NOT = { has_political_power > 29.99 } } localization_key = GER_defense_law_cost_draft_red }
     text = { trigger = { check_variable = { v = 101 } } localization_key = GER_defense_law_cost_draft_gold }
     text = { trigger = { check_variable = { v = 102 } check_variable = { GER_dl_show_days_suppress > 0 } } localization_key = GER_defense_law_cost_suppress_days }
-    text = { trigger = { check_variable = { v = 102 } NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_suppress_red }
+    text = { trigger = { check_variable = { v = 102 } NOT = { has_political_power > 29.99 } } localization_key = GER_defense_law_cost_suppress_red }
     text = { trigger = { check_variable = { v = 102 } } localization_key = GER_defense_law_cost_suppress_gold }
     text = { trigger = { check_variable = { v = 103 } check_variable = { GER_dl_show_days_officers > 0 } } localization_key = GER_defense_law_cost_officers_days }
-    text = { trigger = { check_variable = { v = 103 } NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_officers_red }
+    text = { trigger = { check_variable = { v = 103 } NOT = { has_political_power > 49.99 } } localization_key = GER_defense_law_cost_officers_red }
     text = { trigger = { check_variable = { v = 103 } } localization_key = GER_defense_law_cost_officers_gold }
     text = { trigger = { check_variable = { v = 104 } check_variable = { GER_dl_show_days_amend > 0 } } localization_key = GER_defense_law_cost_amend_days }
-    text = { trigger = { check_variable = { v = 104 } NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_amend_red }
+    text = { trigger = { check_variable = { v = 104 } NOT = { has_political_power > 49.99 } } localization_key = GER_defense_law_cost_amend_red }
     text = { trigger = { check_variable = { v = 104 } } localization_key = GER_defense_law_cost_amend_gold }
     text = { trigger = { check_variable = { v = 105 } check_variable = { GER_dl_show_days_neutral > 0 } } localization_key = GER_defense_law_cost_neutral_days }
-    text = { trigger = { check_variable = { v = 105 } NOT = { has_political_power > 24.99 } } localization_key = GER_defense_law_cost_neutral_red }
+    text = { trigger = { check_variable = { v = 105 } NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_neutral_red }
     text = { trigger = { check_variable = { v = 105 } } localization_key = GER_defense_law_cost_neutral_gold }
     text = { localization_key = GER_region_panel_empty }
 }
@@ -1046,32 +1046,58 @@ defined_text = {
     text = { trigger = { has_country_flag = GER_silesia_autonomy } localization_key = GER_region_bitta_autonomy_text }
     text = { localization_key = GER_region_panel_empty }
 }
+# 国防法决议悬停里的先决条件：尚未执行过某条
+defined_text = {
+    name = GER_defense_law_check_draft
+    text = { trigger = { NOT = { has_country_flag = GER_dl_draft } } localization_key = GER_region_check_yes }
+    text = { localization_key = GER_region_check_no }
+}
+defined_text = {
+    name = GER_defense_law_check_suppress
+    text = { trigger = { NOT = { has_country_flag = GER_dl_suppress } } localization_key = GER_region_check_yes }
+    text = { localization_key = GER_region_check_no }
+}
+defined_text = {
+    name = GER_defense_law_check_officers
+    text = { trigger = { NOT = { has_country_flag = GER_dl_workers_officers } } localization_key = GER_region_check_yes }
+    text = { localization_key = GER_region_check_no }
+}
+defined_text = {
+    name = GER_defense_law_check_amend
+    text = { trigger = { NOT = { has_country_flag = GER_dl_amend } } localization_key = GER_region_check_yes }
+    text = { localization_key = GER_region_check_no }
+}
+defined_text = {
+    name = GER_defense_law_check_neutral
+    text = { trigger = { NOT = { has_country_flag = GER_dl_neutral } } localization_key = GER_region_check_yes }
+    text = { localization_key = GER_region_check_no }
+}
 defined_text = {
     name = GER_defense_law_cost_draft
-    text = { trigger = { NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_draft_red }
+    text = { trigger = { NOT = { has_political_power > 29.99 } } localization_key = GER_defense_law_cost_draft_red }
     text = { localization_key = GER_defense_law_cost_draft_gold }
 }
 
 defined_text = {
     name = GER_defense_law_cost_suppress
-    text = { trigger = { NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_suppress_red }
+    text = { trigger = { NOT = { has_political_power > 29.99 } } localization_key = GER_defense_law_cost_suppress_red }
     text = { localization_key = GER_defense_law_cost_suppress_gold }
 }
 
 defined_text = {
     name = GER_defense_law_cost_officers
-    text = { trigger = { NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_officers_red }
+    text = { trigger = { NOT = { has_political_power > 49.99 } } localization_key = GER_defense_law_cost_officers_red }
     text = { localization_key = GER_defense_law_cost_officers_gold }
 }
 
 defined_text = {
     name = GER_defense_law_cost_amend
-    text = { trigger = { NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_amend_red }
+    text = { trigger = { NOT = { has_political_power > 49.99 } } localization_key = GER_defense_law_cost_amend_red }
     text = { localization_key = GER_defense_law_cost_amend_gold }
 }
 
 defined_text = {
     name = GER_defense_law_cost_neutral
-    text = { trigger = { NOT = { has_political_power > 24.99 } } localization_key = GER_defense_law_cost_neutral_red }
+    text = { trigger = { NOT = { has_political_power > 4.99 } } localization_key = GER_defense_law_cost_neutral_red }
     text = { localization_key = GER_defense_law_cost_neutral_gold }
 }

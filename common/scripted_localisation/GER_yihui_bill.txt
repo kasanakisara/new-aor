@@ -100,6 +100,23 @@ defined_text = {
 		localization_key = GER_yihui_bill_6_name_failed
 	}
 	text = { trigger = { check_variable = { GER_yihui_bill_id = 6 } } localization_key = GER_yihui_bill_6_name }
+	text = {
+		trigger = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 2 }
+			check_variable = { GER_yihui_vote_passed = 1 }
+			NOT = { check_variable = { GER_yihui_bill_integrity < 50 } }
+		}
+		localization_key = GER_yihui_bill_7_name_passed
+	}
+	text = {
+		trigger = {
+			check_variable = { GER_yihui_bill_id = 7 }
+			check_variable = { GER_yihui_bill_stage = 2 }
+		}
+		localization_key = GER_yihui_bill_7_name_failed
+	}
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } } localization_key = GER_yihui_bill_7_name }
 	text = { localization_key = GER_yihui_empty }
 }
 
@@ -114,6 +131,7 @@ defined_text = {
 	text = { trigger = { check_variable = { GER_yihui_bill_id = 4 } } localization_key = GER_yihui_bill_4_tt }
 	text = { trigger = { check_variable = { GER_yihui_bill_id = 5 } } localization_key = GER_yihui_bill_5_tt }
 	text = { trigger = { check_variable = { GER_yihui_bill_id = 6 } } localization_key = GER_yihui_bill_6_tt }
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } } localization_key = GER_yihui_bill_7_tt }
 	text = { localization_key = GER_yihui_empty }
 }
 
@@ -123,8 +141,42 @@ defined_text = {
 	text = { localization_key = GER_yihui_empty }
 }
 
+# 侧栏第一行：审议截止
+defined_text = {
+	name = GER_yihui_bill_deadline_val_text
+	text = { trigger = { check_variable = { GER_yihui_bill_stage = 1 } } localization_key = GER_yihui_bill_deadline_days }
+	text = { trigger = { check_variable = { GER_yihui_bill_stage = 2 } } localization_key = GER_yihui_bill_deadline_voted }
+	text = { localization_key = GER_yihui_bill_val_dash }
+}
+
+# 《工厂委员会法》另有成果保留率门槛，勾叉与 AOR_GER_factory_council.21 的判定一致
+defined_text = {
+	name = GER_yihui_bill_int_check
+	text = { trigger = { NOT = { check_variable = { GER_yihui_bill_integrity < 50 } } } localization_key = GER_yihui_bill_check_yes }
+	text = { localization_key = GER_yihui_bill_check_no }
+}
+defined_text = {
+	name = GER_yihui_bill_int_need_text
+	text = { trigger = { OR = { check_variable = { GER_yihui_bill_id = 3 } check_variable = { GER_yihui_bill_id = 7 } } } localization_key = GER_yihui_bill_int_need }
+	text = { localization_key = GER_yihui_empty }
+}
+
+# 《社会化法案修正案》两项都要 50%，与 AOR_GER_socialization_amendment.13 的判定一致
+defined_text = {
+	name = GER_yihui_bill_pass_check
+	text = { trigger = { NOT = { check_variable = { GER_yihui_bill_pass_rate < 50 } } } localization_key = GER_yihui_bill_check_yes }
+	text = { localization_key = GER_yihui_bill_check_no }
+}
+defined_text = {
+	name = GER_yihui_bill_pass_need_text
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } } localization_key = GER_yihui_bill_pass_need }
+	text = { localization_key = GER_yihui_empty }
+}
+
 defined_text = {
 	name = GER_yihui_bill_pass_val_text
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } NOT = { check_variable = { GER_yihui_bill_pass_rate < 50 } } } localization_key = GER_yihui_bill_val_pass_high_1 }
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } } localization_key = GER_yihui_bill_val_pass_low_1 }
 	text = { trigger = { check_variable = { GER_yihui_bill_stage > 0 } NOT = { check_variable = { GER_yihui_bill_pass_rate < 60 } } } localization_key = GER_yihui_bill_val_pass_high }
 	text = { trigger = { check_variable = { GER_yihui_bill_stage > 0 } NOT = { check_variable = { GER_yihui_bill_pass_rate < 40 } } } localization_key = GER_yihui_bill_val_pass_mid }
 	text = { trigger = { check_variable = { GER_yihui_bill_stage > 0 } } localization_key = GER_yihui_bill_val_pass_low }
@@ -133,6 +185,8 @@ defined_text = {
 
 defined_text = {
 	name = GER_yihui_bill_int_val_text
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } NOT = { check_variable = { GER_yihui_bill_integrity < 50 } } } localization_key = GER_yihui_bill_val_int_ok_1 }
+	text = { trigger = { check_variable = { GER_yihui_bill_id = 7 } } localization_key = GER_yihui_bill_val_int_low_1 }
 	text = { trigger = { check_variable = { GER_yihui_bill_stage > 0 } NOT = { check_variable = { GER_yihui_bill_integrity < 50 } } } localization_key = GER_yihui_bill_val_int_ok }
 	text = { trigger = { check_variable = { GER_yihui_bill_stage > 0 } } localization_key = GER_yihui_bill_val_int_low }
 	text = { localization_key = GER_yihui_bill_val_dash }
