@@ -1,27 +1,150 @@
 # AOR: dependency-audited scripted functions.
 
+# 行业目标点数只在这里改。期限在 GER_socialization.txt 的 advance_industry / initialize / reset
+# 前五个行业期限合计 370 天：什么都不点，约 1921.2.12 进入金属加工（钢四没有闰年）
 GER_socialization_refresh_targets = {
-    set_variable = { GER_soc_target_metalworking = 800 }
-    set_variable = { GER_soc_target_chemicals = 500 }
+    set_variable = { GER_soc_target_railway = 210 }
+    set_variable = { GER_soc_target_mining = 280 }
+    set_variable = { GER_soc_target_power = 340 }
+    set_variable = { GER_soc_target_banking = 170 }
+    set_variable = { GER_soc_target_armaments = 170 }
+    set_variable = { GER_soc_target_metalworking = 650 }
+    set_variable = { GER_soc_target_chemicals = 700 }
     set_variable = { GER_soc_target_electrical = 750 }
+    set_variable = { GER_soc_target_shipbuilding = 220 }
+    # 《社会化法案修正案》的降幅；对某个行业妥协时少降一些
+    set_variable = { GER_sa_cut_metalworking = 250 }
+    set_variable = { GER_sa_cut_chemicals = 250 }
+    set_variable = { GER_sa_cut_electrical = 250 }
+    if = {
+        limit = { check_variable = { GER_soc_amend_exempt_metalworking > 0 } }
+        subtract_from_variable = { GER_sa_cut_metalworking = GER_soc_amend_exempt_metalworking }
+    }
+    if = {
+        limit = { check_variable = { GER_soc_amend_exempt_chemicals > 0 } }
+        subtract_from_variable = { GER_sa_cut_chemicals = GER_soc_amend_exempt_chemicals }
+    }
+    if = {
+        limit = { check_variable = { GER_soc_amend_exempt_electrical > 0 } }
+        subtract_from_variable = { GER_sa_cut_electrical = GER_soc_amend_exempt_electrical }
+    }
+    # 旧存档里可能留着更大的妥协值，至少降 100
+    clamp_variable = { var = GER_sa_cut_metalworking min = 100 max = 250 }
+    clamp_variable = { var = GER_sa_cut_chemicals min = 100 max = 250 }
+    clamp_variable = { var = GER_sa_cut_electrical min = 100 max = 250 }
     if = {
         limit = { has_country_flag = GER_socialization_amendment_passed }
-        set_variable = { GER_soc_target_metalworking = 450 }
-        set_variable = { GER_soc_target_chemicals = 300 }
-        set_variable = { GER_soc_target_electrical = 450 }
+        if = { limit = { NOT = { has_country_flag = GER_sa_full_target_metalworking } } subtract_from_variable = { GER_soc_target_metalworking = GER_sa_cut_metalworking } }
+        if = { limit = { NOT = { has_country_flag = GER_sa_full_target_chemicals } } subtract_from_variable = { GER_soc_target_chemicals = GER_sa_cut_chemicals } }
+        if = { limit = { NOT = { has_country_flag = GER_sa_full_target_electrical } } subtract_from_variable = { GER_soc_target_electrical = GER_sa_cut_electrical } }
+    }
+}
+
+# 修正案通过的行业效果（事件 socialization_amendment.16 / .18 共用），三个行业各算各的
+# 通过前已经社会化的：给额外加成；已经到期失败的：目标不降，每 30 天补 100 点直到完成（GER_sa_fill_daily）；其余的：目标点数按修正案下调
+GER_sa_apply_passed = {
+    if = { limit = { has_country_flag = GER_socialization_reward_metalworking } set_country_flag = GER_sa_bonus_metalworking }
+    if = { limit = { has_country_flag = GER_socialization_reward_chemicals } set_country_flag = GER_sa_bonus_chemicals }
+    if = { limit = { has_country_flag = GER_socialization_reward_electrical } set_country_flag = GER_sa_bonus_electrical }
+    set_country_flag = GER_socialization_amendment_passed
+    clr_country_flag = GER_socialization_amendment_failed
+    if = { limit = { check_variable = { GER_socialization_active_industry > 5 } check_variable = { GER_socialization_metalworking_failed > 0 } } set_country_flag = GER_sa_full_target_metalworking }
+    set_variable = { GER_sa_fill_days_metalworking = 0 }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 6 } check_variable = { GER_socialization_chemicals_failed > 0 } } set_country_flag = GER_sa_full_target_chemicals }
+    set_variable = { GER_sa_fill_days_chemicals = 0 }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 7 } check_variable = { GER_socialization_electrical_failed > 0 } } set_country_flag = GER_sa_full_target_electrical }
+    set_variable = { GER_sa_fill_days_electrical = 0 }
+    GER_socialization_refresh_targets = yes
+    GER_socialization_reconcile_rewards = yes
+}
+
+# 修正案通过后，失败的行业每 30 天补 100 点，补到目标就算完成。通过后才到期失败的同样适用；内战爆发后停止
+GER_sa_fill_daily = {
+    if = {
+        limit = { has_country_flag = GER_socialization_amendment_passed NOT = { has_country_flag = AOR_GER_civil_war_started } }
         if = {
-            limit = { check_variable = { GER_soc_amend_exempt_metalworking > 0 } }
-            add_to_variable = { GER_soc_target_metalworking = GER_soc_amend_exempt_metalworking }
+            limit = { check_variable = { GER_socialization_active_industry > 5 } check_variable = { GER_socialization_metalworking_failed > 0 } }
+            add_to_variable = { GER_sa_fill_days_metalworking = 1 }
+            if = {
+                limit = { check_variable = { GER_sa_fill_days_metalworking > 29 } }
+                set_variable = { GER_sa_fill_days_metalworking = 0 }
+                add_to_variable = { GER_socialization_metalworking_points = 100 }
+                if = {
+                    limit = { NOT = { check_variable = { GER_socialization_metalworking_points < GER_soc_target_metalworking } } }
+                    clr_country_flag = GER_sa_full_target_metalworking
+                    GER_socialization_refresh_targets = yes
+                    set_variable = { GER_socialization_metalworking_points = GER_soc_target_metalworking }
+                    set_variable = { GER_socialization_metalworking_failed = 0 }
+                    GER_socialization_reconcile_rewards = yes
+                }
+            }
         }
         if = {
-            limit = { check_variable = { GER_soc_amend_exempt_chemicals > 0 } }
-            add_to_variable = { GER_soc_target_chemicals = GER_soc_amend_exempt_chemicals }
+            limit = { check_variable = { GER_socialization_active_industry > 6 } check_variable = { GER_socialization_chemicals_failed > 0 } }
+            add_to_variable = { GER_sa_fill_days_chemicals = 1 }
+            if = {
+                limit = { check_variable = { GER_sa_fill_days_chemicals > 29 } }
+                set_variable = { GER_sa_fill_days_chemicals = 0 }
+                add_to_variable = { GER_socialization_chemicals_points = 100 }
+                if = {
+                    limit = { NOT = { check_variable = { GER_socialization_chemicals_points < GER_soc_target_chemicals } } }
+                    clr_country_flag = GER_sa_full_target_chemicals
+                    GER_socialization_refresh_targets = yes
+                    set_variable = { GER_socialization_chemicals_points = GER_soc_target_chemicals }
+                    set_variable = { GER_socialization_chemicals_failed = 0 }
+                    GER_socialization_reconcile_rewards = yes
+                }
+            }
         }
         if = {
-            limit = { check_variable = { GER_soc_amend_exempt_electrical > 0 } }
-            add_to_variable = { GER_soc_target_electrical = GER_soc_amend_exempt_electrical }
+            limit = { check_variable = { GER_socialization_active_industry > 7 } check_variable = { GER_socialization_electrical_failed > 0 } }
+            add_to_variable = { GER_sa_fill_days_electrical = 1 }
+            if = {
+                limit = { check_variable = { GER_sa_fill_days_electrical > 29 } }
+                set_variable = { GER_sa_fill_days_electrical = 0 }
+                add_to_variable = { GER_socialization_electrical_points = 100 }
+                if = {
+                    limit = { NOT = { check_variable = { GER_socialization_electrical_points < GER_soc_target_electrical } } }
+                    clr_country_flag = GER_sa_full_target_electrical
+                    GER_socialization_refresh_targets = yes
+                    set_variable = { GER_socialization_electrical_points = GER_soc_target_electrical }
+                    set_variable = { GER_socialization_electrical_failed = 0 }
+                    GER_socialization_reconcile_rewards = yes
+                }
+            }
         }
     }
+}
+
+# 上面这个效果的提示，写在事件选项里（通过之前显示）
+GER_sa_passed_tooltip = {
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_metalworking }
+        custom_effect_tooltip = GER_sa_bonus_metalworking_tt
+    }
+    else_if = {
+        limit = { check_variable = { GER_socialization_active_industry > 5 } check_variable = { GER_socialization_metalworking_failed > 0 } }
+        custom_effect_tooltip = GER_sa_fill_metalworking_tt
+    }
+    else = { custom_effect_tooltip = GER_sa_cut_metalworking_tt }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_chemicals }
+        custom_effect_tooltip = GER_sa_bonus_chemicals_tt
+    }
+    else_if = {
+        limit = { check_variable = { GER_socialization_active_industry > 6 } check_variable = { GER_socialization_chemicals_failed > 0 } }
+        custom_effect_tooltip = GER_sa_fill_chemicals_tt
+    }
+    else = { custom_effect_tooltip = GER_sa_cut_chemicals_tt }
+    if = {
+        limit = { has_country_flag = GER_socialization_reward_electrical }
+        custom_effect_tooltip = GER_sa_bonus_electrical_tt
+    }
+    else_if = {
+        limit = { check_variable = { GER_socialization_active_industry > 7 } check_variable = { GER_socialization_electrical_failed > 0 } }
+        custom_effect_tooltip = GER_sa_fill_electrical_tt
+    }
+    else = { custom_effect_tooltip = GER_sa_cut_electrical_tt }
 }
 
 GER_socialization_award_railway = {
@@ -129,29 +252,38 @@ GER_socialization_award_shipbuilding = {
 }
 
 GER_socialization_award_active_industry = {
-    if = { limit = { check_variable = { GER_socialization_active_industry = 0 } check_variable = { GER_socialization_active_industry < 1 } check_variable = { GER_socialization_railway_points = 180 } } GER_socialization_award_railway = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 1 } check_variable = { GER_socialization_active_industry < 2 } check_variable = { GER_socialization_mining_points = 240 } } GER_socialization_award_mining = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 2 } check_variable = { GER_socialization_active_industry < 3 } check_variable = { GER_socialization_power_points = 300 } } GER_socialization_award_power = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 3 } check_variable = { GER_socialization_active_industry < 4 } check_variable = { GER_socialization_banking_points = 130 } } GER_socialization_award_banking = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 4 } check_variable = { GER_socialization_active_industry < 5 } check_variable = { GER_socialization_armaments_points = 130 } } GER_socialization_award_armaments = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 0 } check_variable = { GER_socialization_active_industry < 1 } check_variable = { GER_socialization_railway_points = GER_soc_target_railway } } GER_socialization_award_railway = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 1 } check_variable = { GER_socialization_active_industry < 2 } check_variable = { GER_socialization_mining_points = GER_soc_target_mining } } GER_socialization_award_mining = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 2 } check_variable = { GER_socialization_active_industry < 3 } check_variable = { GER_socialization_power_points = GER_soc_target_power } } GER_socialization_award_power = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 3 } check_variable = { GER_socialization_active_industry < 4 } check_variable = { GER_socialization_banking_points = GER_soc_target_banking } } GER_socialization_award_banking = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 4 } check_variable = { GER_socialization_active_industry < 5 } check_variable = { GER_socialization_armaments_points = GER_soc_target_armaments } } GER_socialization_award_armaments = yes }
     if = { limit = { check_variable = { GER_socialization_active_industry = 5 } check_variable = { GER_socialization_active_industry < 6 } check_variable = { GER_socialization_metalworking_points = GER_soc_target_metalworking } } GER_socialization_award_metalworking = yes }
     if = { limit = { check_variable = { GER_socialization_active_industry = 6 } check_variable = { GER_socialization_active_industry < 7 } check_variable = { GER_socialization_chemicals_points = GER_soc_target_chemicals } } GER_socialization_award_chemicals = yes }
     if = { limit = { check_variable = { GER_socialization_active_industry = 7 } check_variable = { GER_socialization_active_industry < 8 } check_variable = { GER_socialization_electrical_points = GER_soc_target_electrical } } GER_socialization_award_electrical = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry = 8 } check_variable = { GER_socialization_active_industry < 9 } check_variable = { GER_socialization_shipbuilding_points = 220 } } GER_socialization_award_shipbuilding = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry = 8 } check_variable = { GER_socialization_active_industry < 9 } check_variable = { GER_socialization_shipbuilding_points = GER_soc_target_shipbuilding } } GER_socialization_award_shipbuilding = yes }
     GER_socialization_refresh_industry_rewards = yes
 }
 
 GER_socialization_reconcile_rewards = {
     GER_socialization_refresh_targets = yes
-    if = { limit = { check_variable = { GER_socialization_active_industry > 0 } check_variable = { GER_socialization_railway_failed < 1 } check_variable = { GER_socialization_railway_points = 180 } } GER_socialization_award_railway = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry > 1 } check_variable = { GER_socialization_mining_failed < 1 } check_variable = { GER_socialization_mining_points = 240 } } GER_socialization_award_mining = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry > 2 } check_variable = { GER_socialization_power_failed < 1 } check_variable = { GER_socialization_power_points = 300 } } GER_socialization_award_power = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry > 3 } check_variable = { GER_socialization_banking_failed < 1 } check_variable = { GER_socialization_banking_points = 130 } } GER_socialization_award_banking = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry > 4 } check_variable = { GER_socialization_armaments_failed < 1 } check_variable = { GER_socialization_armaments_points = 130 } } GER_socialization_award_armaments = yes }
+    # 旧存档：已经完成的行业点数补到新目标，避免显示成失败
+    if = { limit = { has_country_flag = GER_socialization_reward_railway check_variable = { GER_socialization_railway_points < GER_soc_target_railway } } set_variable = { GER_socialization_railway_points = GER_soc_target_railway } }
+    if = { limit = { has_country_flag = GER_socialization_reward_mining check_variable = { GER_socialization_mining_points < GER_soc_target_mining } } set_variable = { GER_socialization_mining_points = GER_soc_target_mining } }
+    if = { limit = { has_country_flag = GER_socialization_reward_power check_variable = { GER_socialization_power_points < GER_soc_target_power } } set_variable = { GER_socialization_power_points = GER_soc_target_power } }
+    if = { limit = { has_country_flag = GER_socialization_reward_banking check_variable = { GER_socialization_banking_points < GER_soc_target_banking } } set_variable = { GER_socialization_banking_points = GER_soc_target_banking } }
+    if = { limit = { has_country_flag = GER_socialization_reward_armaments check_variable = { GER_socialization_armaments_points < GER_soc_target_armaments } } set_variable = { GER_socialization_armaments_points = GER_soc_target_armaments } }
+    if = { limit = { has_country_flag = GER_socialization_reward_metalworking check_variable = { GER_socialization_metalworking_points < GER_soc_target_metalworking } } set_variable = { GER_socialization_metalworking_points = GER_soc_target_metalworking } }
+    if = { limit = { has_country_flag = GER_socialization_reward_chemicals check_variable = { GER_socialization_chemicals_points < GER_soc_target_chemicals } } set_variable = { GER_socialization_chemicals_points = GER_soc_target_chemicals } }
+    if = { limit = { has_country_flag = GER_socialization_reward_electrical check_variable = { GER_socialization_electrical_points < GER_soc_target_electrical } } set_variable = { GER_socialization_electrical_points = GER_soc_target_electrical } }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 0 } check_variable = { GER_socialization_railway_failed < 1 } check_variable = { GER_socialization_railway_points = GER_soc_target_railway } } GER_socialization_award_railway = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 1 } check_variable = { GER_socialization_mining_failed < 1 } check_variable = { GER_socialization_mining_points = GER_soc_target_mining } } GER_socialization_award_mining = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 2 } check_variable = { GER_socialization_power_failed < 1 } check_variable = { GER_socialization_power_points = GER_soc_target_power } } GER_socialization_award_power = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 3 } check_variable = { GER_socialization_banking_failed < 1 } check_variable = { GER_socialization_banking_points = GER_soc_target_banking } } GER_socialization_award_banking = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 4 } check_variable = { GER_socialization_armaments_failed < 1 } check_variable = { GER_socialization_armaments_points = GER_soc_target_armaments } } GER_socialization_award_armaments = yes }
     if = { limit = { check_variable = { GER_socialization_active_industry > 5 } check_variable = { GER_socialization_metalworking_failed < 1 } check_variable = { GER_socialization_metalworking_points = GER_soc_target_metalworking } } GER_socialization_award_metalworking = yes }
     if = { limit = { check_variable = { GER_socialization_active_industry > 6 } check_variable = { GER_socialization_chemicals_failed < 1 } check_variable = { GER_socialization_chemicals_points = GER_soc_target_chemicals } } GER_socialization_award_chemicals = yes }
     if = { limit = { check_variable = { GER_socialization_active_industry > 7 } check_variable = { GER_socialization_electrical_failed < 1 } check_variable = { GER_socialization_electrical_points = GER_soc_target_electrical } } GER_socialization_award_electrical = yes }
-    if = { limit = { check_variable = { GER_socialization_active_industry > 8 } check_variable = { GER_socialization_shipbuilding_failed < 1 } check_variable = { GER_socialization_shipbuilding_points = 220 } } GER_socialization_award_shipbuilding = yes }
+    if = { limit = { check_variable = { GER_socialization_active_industry > 8 } check_variable = { GER_socialization_shipbuilding_failed < 1 } check_variable = { GER_socialization_shipbuilding_points = GER_soc_target_shipbuilding } } GER_socialization_award_shipbuilding = yes }
     GER_socialization_refresh_industry_rewards = yes
 }
 
@@ -186,6 +318,10 @@ GER_socialization_refresh_industry_rewards = {
     if = { limit = { has_country_flag = GER_socialization_reward_chemicals } set_variable = { GER_soc_reward_research_speed = 0.05 } set_variable = { GER_soc_reward_monthly_population = 0.10 } }
     if = { limit = { has_country_flag = GER_socialization_reward_electrical } add_to_variable = { GER_soc_reward_construction_speed = 0.08 } set_variable = { GER_soc_reward_building_slots = 0.10 } }
     if = { limit = { has_country_flag = GER_socialization_reward_shipbuilding } add_to_variable = { GER_soc_reward_dockyard_output = 0.10 } }
+    # 修正案通过前已经社会化的行业，各自的额外加成
+    if = { limit = { has_country_flag = GER_sa_bonus_metalworking } add_to_variable = { GER_soc_reward_factory_output = 0.10 } }
+    if = { limit = { has_country_flag = GER_sa_bonus_chemicals } add_to_variable = { GER_soc_reward_research_speed = 0.05 } }
+    if = { limit = { has_country_flag = GER_sa_bonus_electrical } add_to_variable = { GER_soc_reward_construction_speed = 0.10 } }
     if = {
         limit = {
             OR = {

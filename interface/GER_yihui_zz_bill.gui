@@ -32,6 +32,8 @@ guiTypes = {
 			max_slots_horizontal = 1
 			add_horizontal = no
 		}
+		# 审议截止：投票条正上方居中，只在审议期间有字，开始表决就消失
+		instantTextboxType = { name = "GER_yihui_bill_deadline" position = { x = 0 y = 335 } font = "hoi_16mbs" text = "GER_yihui_bill_deadline" maxWidth = 610 maxHeight = 20 format = centre alwaystransparent = yes }
 		iconType = { name = "GER_yihui_bill_slot" spriteType = "GFX_GER_yihui_bill_slot" position = { x = 95 y = 360 } alwaystransparent = yes }
 		gridboxtype = {
 			name = "GER_yihui_bill_va"
@@ -76,29 +78,27 @@ guiTypes = {
 		containerWindowType = {
 			name = "GER_yihui_bill_overview_box"
 			position = { x = 0 y = 0 }
-			size = { width = 328 height = 152 }
+			size = { width = 328 height = 128 }
 			background = { name = "GER_yihui_bill_overview_box_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
-			instantTextboxType = { name = "GER_yihui_bill_deadline_cap" position = { x = 20 y = 19 } font = "hoi_16mbs" text = "GER_yihui_bill_deadline_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_bill_deadline_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_deadline_val" position = { x = 120 y = 19 } font = "hoi_16mbs" text = "GER_yihui_bill_deadline_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_bill_deadline_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_pass_cap" position = { x = 20 y = 43 } font = "hoi_16mbs" text = "GER_yihui_bill_pass_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_bill_pass_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_pass_val" position = { x = 120 y = 43 } font = "hoi_16mbs" text = "GER_yihui_bill_pass_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_bill_pass_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_int_cap" position = { x = 20 y = 67 } font = "hoi_16mbs" text = "GER_yihui_bill_int_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_bill_integrity_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_int_val" position = { x = 120 y = 67 } font = "hoi_16mbs" text = "GER_yihui_bill_int_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_bill_integrity_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_cohesion_cap" position = { x = 20 y = 91 } font = "hoi_16mbs" text = "GER_yihui_pol_cohesion_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_pol_cohesion_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_cohesion_val" position = { x = 120 y = 91 } font = "hoi_16mbs" text = "GER_yihui_pol_cohesion_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_pol_cohesion_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_inertia_cap" position = { x = 20 y = 115 } font = "hoi_16mbs" text = "GER_yihui_pol_inertia_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_pol_inertia_tt" }
-			instantTextboxType = { name = "GER_yihui_bill_inertia_val" position = { x = 120 y = 115 } font = "hoi_16mbs" text = "GER_yihui_pol_inertia_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_pol_inertia_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_pass_cap" position = { x = 20 y = 19 } font = "hoi_16mbs" text = "GER_yihui_bill_pass_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_bill_pass_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_pass_val" position = { x = 120 y = 19 } font = "hoi_16mbs" text = "GER_yihui_bill_pass_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_bill_pass_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_int_cap" position = { x = 20 y = 43 } font = "hoi_16mbs" text = "GER_yihui_bill_int_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_bill_integrity_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_int_val" position = { x = 120 y = 43 } font = "hoi_16mbs" text = "GER_yihui_bill_int_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_bill_integrity_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_cohesion_cap" position = { x = 20 y = 67 } font = "hoi_16mbs" text = "GER_yihui_pol_cohesion_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_pol_cohesion_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_cohesion_val" position = { x = 120 y = 67 } font = "hoi_16mbs" text = "GER_yihui_pol_cohesion_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_pol_cohesion_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_inertia_cap" position = { x = 20 y = 91 } font = "hoi_16mbs" text = "GER_yihui_pol_inertia_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_pol_inertia_tt" }
+			instantTextboxType = { name = "GER_yihui_bill_inertia_val" position = { x = 120 y = 91 } font = "hoi_16mbs" text = "GER_yihui_pol_inertia_val" maxWidth = 188 maxHeight = 20 format = right pdx_tooltip = "GER_yihui_pol_inertia_tt" }
 		}
 		containerWindowType = {
 			name = "GER_yihui_bill_act_box"
-			position = { x = 0 y = 160 }
-			size = { width = 328 height = 459 }
+			position = { x = 0 y = 136 }
+			size = { width = 328 height = 483 }
 			background = { name = "GER_yihui_bill_act_box_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
 		}
-		buttonType = { name = "GER_yihui_bill_act_lobby_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_lobby" position = { x = 18 y = 178 } pdx_tooltip = "GER_yihui_bill_act_lobby_tt" clicksound = click_default }
-		buttonType = { name = "GER_yihui_bill_act_soften_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_soften" position = { x = 18 y = 280 } pdx_tooltip = "GER_yihui_bill_act_soften_tt" clicksound = click_default }
-		buttonType = { name = "GER_yihui_bill_act_harden_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_harden" position = { x = 18 y = 382 } pdx_tooltip = "GER_yihui_bill_act_harden_tt" clicksound = click_default }
-		buttonType = { name = "GER_yihui_bill_act_mobilize_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_mobilize" position = { x = 18 y = 484 } pdx_tooltip = "GER_yihui_bill_act_mobilize_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_bill_act_lobby_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_lobby" position = { x = 18 y = 154 } pdx_tooltip = "GER_yihui_bill_act_lobby_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_bill_act_soften_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_soften" position = { x = 18 y = 256 } pdx_tooltip = "GER_yihui_bill_act_soften_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_bill_act_harden_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_harden" position = { x = 18 y = 358 } pdx_tooltip = "GER_yihui_bill_act_harden_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_bill_act_mobilize_btn" quadTextureSprite = "GFX_GER_yihui_bill_act_mobilize" position = { x = 18 y = 460 } pdx_tooltip = "GER_yihui_bill_act_mobilize_tt" clicksound = click_default }
 	}
 
 	containerWindowType = {

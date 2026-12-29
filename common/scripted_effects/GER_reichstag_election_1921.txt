@@ -1,0 +1,402 @@
+# 1921 年 8 月 28 日国会大选。事件：events/AOR_GER_reichstag_election.txt；启动：common/on_actions/AOR_GER_weimar_on_actions.txt
+# 策划案：桌面\AOR资料\AOR_1921大选方案草案\1921大选席位方案.docx，改数值时两边一起改
+# 每一条里社民党加几席，别的党就少几席，合计永远是 459 席；社民党最后夹在 231 到 300 之间（过半 230，三分之二 306）
+#   GER_el21_spd / dzp / ddp / dvp / dnvp / other    各党新席位（other 含巴伐利亚人民党）
+#   GER_el21_left / center / right                   先当三派积分用，GER_el21_split_factions 之后是三派新席位
+#   GER_el21_target   1 工厂 2 乡村 3 办公室和店铺；GER_el21_target_ok   1 做到了
+#   GER_el21_rally    1 阶级斗争 2 保卫共和国 3 福利；GER_el21_rally_ok  1 做到了
+
+# 投票之后（8.30）调用：算出各党和三派的新席位，还不换议会
+GER_el21_calculate = {
+	set_variable = { GER_el21_spd = 259 }
+	set_variable = { GER_el21_dzp = 63 }
+	set_variable = { GER_el21_ddp = 16 }
+	set_variable = { GER_el21_dvp = 42 }
+	set_variable = { GER_el21_dnvp = 51 }
+	set_variable = { GER_el21_other = 28 }
+	GER_el21_add_crises = yes
+	GER_el21_add_regions = yes
+	GER_el21_add_state = yes
+	GER_el21_add_small = yes
+	GER_el21_clamp = yes
+	GER_el21_faction_points = yes
+	GER_el21_split_factions = yes
+}
+
+# 一、危机、立法与党改革
+GER_el21_add_crises = {
+	# 第一次西里西亚危机
+	if = { limit = { check_variable = { GER_region_silesia_result = 2 } } add_to_variable = { GER_el21_spd = -3 } add_to_variable = { GER_el21_dnvp = 2 } add_to_variable = { GER_el21_dvp = 1 } }	# 无能的政府？
+	if = { limit = { has_country_flag = GER_silesia_backed_bdo } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 支持自治组织游行
+	if = { limit = { check_variable = { GER_region_silesia_decisions > 1 } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 至少两条决议
+	# 工会选举
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories < 1 } } add_to_variable = { GER_el21_spd = -4 } add_to_variable = { GER_el21_dzp = 3 } add_to_variable = { GER_el21_dnvp = 1 } }	# 0 个工会焦点
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories = 1 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } }
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories = 2 } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories > 2 } } add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dzp = -1 } add_to_variable = { GER_el21_dnvp = -1 } }
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories > 2 } has_country_flag = GER_SPD_union_soviet_integration_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 苏维埃融合
+	# 《工厂委员会法》
+	if = { limit = { has_country_flag = GER_factory_council_law_passed } add_to_variable = { GER_el21_spd = 3 } add_to_variable = { GER_el21_dvp = -2 } add_to_variable = { GER_el21_ddp = -1 } }	# 议会或社会运动通过
+	if = { limit = { has_country_flag = GER_factory_council_law_failed NOT = { has_country_flag = GER_fc_law_used_movement } } add_to_variable = { GER_el21_spd = -2 } add_to_variable = { GER_el21_dvp = 2 } }	# 接受失败
+	if = { limit = { has_country_flag = GER_factory_council_law_failed has_country_flag = GER_fc_law_used_movement } add_to_variable = { GER_el21_spd = -4 } add_to_variable = { GER_el21_dvp = 3 } add_to_variable = { GER_el21_ddp = 1 } }	# 社会运动失败
+	if = { limit = { has_country_flag = GER_fc_dzp_loyal } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }	# 忠实的盟友
+	if = { limit = { has_country_flag = GER_fc_dzp_traitor } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } }	# 可耻的叛徒
+	if = { limit = { has_country_flag = GER_factory_council_law_passed NOT = { has_country_flag = GER_fc_conceded_right } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 没有向右让步
+	# 巴伐利亚危机
+	if = { limit = { check_variable = { GER_region_bavaria_result = 1 } } add_to_variable = { GER_el21_spd = 5 } add_to_variable = { GER_el21_other = -3 } add_to_variable = { GER_el21_dnvp = -2 } }	# 社会民主党的再一次胜利
+	if = { limit = { check_variable = { GER_region_bavaria_result = 2 } } add_to_variable = { GER_el21_spd = 4 } add_to_variable = { GER_el21_other = -2 } add_to_variable = { GER_el21_dnvp = -2 } }	# 冲突和平落幕
+	if = { limit = { check_variable = { GER_region_bavaria_result = 3 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_other = 1 } }	# 苦涩的和平
+	if = { limit = { check_variable = { GER_region_bavaria_result = 4 } } add_to_variable = { GER_el21_spd = -5 } add_to_variable = { GER_el21_other = 3 } add_to_variable = { GER_el21_dnvp = 2 } }	# 全面溃败
+	if = { limit = { has_country_flag = GER_bavaria_paris_letter } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_other = -1 } }	# 巴伐利亚-巴黎通信
+	if = { limit = { check_variable = { GER_region_bavaria_result = 4 } has_country_flag = GER_bavaria_revolution_knock } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_other = 1 } }	# 革命的敲门声
+	# 党改革
+	if = { limit = { has_country_flag = GER_party_reform_result_full } add_to_variable = { GER_el21_spd = 3 } add_to_variable = { GER_el21_dzp = -1 } add_to_variable = { GER_el21_ddp = -1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 拥抱革命
+	if = { limit = { has_country_flag = GER_party_reform_result_partial } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 稳步前进
+	if = { limit = { has_country_flag = GER_party_reform_result_fail } add_to_variable = { GER_el21_spd = -3 } add_to_variable = { GER_el21_dzp = 1 } add_to_variable = { GER_el21_ddp = 1 } add_to_variable = { GER_el21_dnvp = 1 } }	# 坚守传统
+	set_temp_variable = { el_n = 0 }	# 五个群众国策：非社会主义工人、妇女组织、失业者、脑体力劳动者、农民
+	if = { limit = { has_country_flag = GER_prf_done_F14 } add_to_temp_variable = { el_n = 1 } }
+	if = { limit = { has_country_flag = GER_prf_done_F15 } add_to_temp_variable = { el_n = 1 } }
+	if = { limit = { has_country_flag = GER_prf_done_F17 } add_to_temp_variable = { el_n = 1 } }
+	if = { limit = { has_country_flag = GER_prf_done_F19 } add_to_temp_variable = { el_n = 1 } }
+	if = { limit = { has_country_flag = GER_prf_done_F20 } add_to_temp_variable = { el_n = 1 } }
+	if = { limit = { check_variable = { el_n > 4 } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_other = -1 } }
+	if = { limit = { has_country_flag = GER_party_reform_congress_done check_variable = { el_n < 3 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_other = 1 } }
+	if = { limit = { has_country_flag = GER_prf_done_F08 } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 共同作为台柱
+	if = { limit = { has_country_flag = GER_prf_done_F10 } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_ddp = -1 } }	# 小心维持
+	# 国防法危机
+	if = { limit = { has_country_flag = GER_dl_workers_army } add_to_variable = { GER_el21_spd = 4 } add_to_variable = { GER_el21_dnvp = -4 } }	# 军队使命重新定义
+	if = { limit = { has_country_flag = GER_dl_seeckt_leads_ministry NOT = { has_country_flag = GER_dl_army_lost_control } NOT = { has_country_flag = GER_dl_army_rightward_shift } } add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dvp = -1 } add_to_variable = { GER_el21_ddp = -1 } }	# 修正案通过
+	if = { limit = { has_country_flag = GER_dl_army_rightward_shift } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } }	# 引发普遍不满
+	if = { limit = { has_country_flag = GER_dl_army_lost_control } add_to_variable = { GER_el21_spd = -4 } add_to_variable = { GER_el21_dnvp = 4 } }	# 柏林孤岛
+	if = { limit = { has_country_flag = GER_dl_mediated } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }	# 柏林械斗：社民党调停
+	if = { limit = { has_country_flag = GER_dl_settled NOT = { has_country_flag = GER_dl_mediated } NOT = { has_country_flag = GER_dl_workers_win } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } }	# 柏林械斗：右翼退伍军人胜利
+	# 《社会化法案修正案》
+	if = { limit = { has_country_flag = GER_socialization_amendment_passed NOT = { has_country_flag = GER_sa_used_movement } } add_to_variable = { GER_el21_spd = 3 } add_to_variable = { GER_el21_dvp = -3 } }	# 议会通过
+	if = { limit = { has_country_flag = GER_socialization_amendment_passed has_country_flag = GER_sa_used_movement } add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dvp = -2 } }	# 社会运动通过
+	if = { limit = { has_country_flag = GER_socialization_amendment_failed NOT = { has_country_flag = GER_sa_used_movement } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } }	# 接受失败
+	if = { limit = { has_country_flag = GER_socialization_amendment_failed has_country_flag = GER_sa_used_movement } add_to_variable = { GER_el21_spd = -3 } add_to_variable = { GER_el21_dvp = 3 } }	# 社会运动失败
+	if = { limit = { NOT = { has_country_flag = GER_socialization_amendment_passed } NOT = { has_country_flag = GER_socialization_amendment_failed } } add_to_variable = { GER_el21_spd = -2 } add_to_variable = { GER_el21_dvp = 2 } }	# 大选前没有结果
+	if = { limit = { OR = { has_country_flag = GER_socialization_amendment_passed has_country_flag = GER_socialization_amendment_failed } has_country_flag = GER_sa_dzp_loyal } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }	# 忠实的盟友
+	if = { limit = { OR = { has_country_flag = GER_socialization_amendment_passed has_country_flag = GER_socialization_amendment_failed } NOT = { has_country_flag = GER_sa_dzp_loyal } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } }	# 可耻的叛徒
+	if = { limit = { has_country_flag = GER_socialization_amendment_passed check_variable = { GER_soc_amend_exempt_metalworking < 1 } check_variable = { GER_soc_amend_exempt_chemicals < 1 } check_variable = { GER_soc_amend_exempt_electrical < 1 } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }	# 三个行业都没有豁免
+	# 第二次西里西亚危机
+	if = { limit = { check_variable = { GER_silesia2_result = 4 } } add_to_variable = { GER_el21_spd = 5 } add_to_variable = { GER_el21_dnvp = -3 } add_to_variable = { GER_el21_dzp = -2 } }	# 自治
+	if = { limit = { check_variable = { GER_silesia2_result = 3 } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 英国方案
+	if = { limit = { check_variable = { GER_silesia2_result = 2 } } add_to_variable = { GER_el21_spd = -2 } add_to_variable = { GER_el21_dnvp = 2 } }	# 法国方案
+	if = { limit = { check_variable = { GER_silesia2_result = 1 } } add_to_variable = { GER_el21_spd = -6 } add_to_variable = { GER_el21_dnvp = 4 } add_to_variable = { GER_el21_dvp = 2 } }	# 波兰胜利
+	if = { limit = { has_country_flag = GER_silesia2_hofer_success } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 霍费尔调停成功
+	if = { limit = { has_country_flag = GER_silesia2_braun_failed } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } }	# 布劳恩调停失败
+	if = { limit = { has_country_flag = GER_silesia2_secret NOT = { has_country_flag = GER_silesia2_allowed } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 不允许其他军团参加
+}
+
+# 二、地区博弈：八个地区按当天支持度，60 以上 +1，45—59 是 +1 或 0，30—44 是 0 或 -1，30 以下 -1。地区还没开放就按开局支持度算
+GER_el21_add_regions = {
+	# 大柏林
+	set_temp_variable = { el_sup = 60 }
+	if = { limit = { check_variable = { GER_region_R16_open = 1 } } set_temp_variable = { el_sup = GER_region_R16_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } }
+	# 黑森
+	set_temp_variable = { el_sup = 46 }
+	if = { limit = { check_variable = { GER_region_R11_open = 1 } } set_temp_variable = { el_sup = GER_region_R11_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } }
+	# 威悉-埃姆斯
+	set_temp_variable = { el_sup = 43 }
+	if = { limit = { check_variable = { GER_region_R01_open = 1 } } set_temp_variable = { el_sup = GER_region_R01_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } }
+	# 勃兰登堡
+	set_temp_variable = { el_sup = 51 }
+	if = { limit = { check_variable = { GER_region_R06_open = 1 } } set_temp_variable = { el_sup = GER_region_R06_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } }
+	# 梅克伦堡
+	set_temp_variable = { el_sup = 45 }
+	if = { limit = { check_variable = { GER_region_R04_open = 1 } } set_temp_variable = { el_sup = GER_region_R04_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dnvp = 1 } }
+	# 威斯特法伦
+	set_temp_variable = { el_sup = 39 }
+	if = { limit = { check_variable = { GER_region_R15_open = 1 } } set_temp_variable = { el_sup = GER_region_R15_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } }
+	# 莱茵兰
+	set_temp_variable = { el_sup = 25 }
+	if = { limit = { check_variable = { GER_region_R12_open = 1 } } set_temp_variable = { el_sup = GER_region_R12_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } }
+	# 巴登-符腾堡
+	set_temp_variable = { el_sup = 25 }
+	if = { limit = { check_variable = { GER_region_R10_open = 1 } } set_temp_variable = { el_sup = GER_region_R10_support } }
+	if = { limit = { NOT = { check_variable = { el_sup < 60 } } } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }
+	if = { limit = { check_variable = { el_sup < 60 } NOT = { check_variable = { el_sup < 45 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 45—59
+	if = { limit = { check_variable = { el_sup < 45 } NOT = { check_variable = { el_sup < 30 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 30—44
+	if = { limit = { check_variable = { el_sup < 30 } } add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } }
+}
+
+# 社会化成功的行业数，输出 el_ind
+GER_el21_count_industries = {
+	set_temp_variable = { el_ind = 0 }
+	if = { limit = { has_country_flag = GER_socialization_reward_railway } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_mining } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_power } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_banking } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_armaments } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_metalworking } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_chemicals } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_electrical } add_to_temp_variable = { el_ind = 1 } }
+	if = { limit = { has_country_flag = GER_socialization_reward_shipbuilding } add_to_temp_variable = { el_ind = 1 } }
+}
+
+# 三、社会化、团结度与凝聚力：每档两种结果各占一半
+GER_el21_add_state = {
+	GER_el21_count_industries = yes
+	# 社会化成功的行业
+	if = { limit = { NOT = { check_variable = { el_ind < 7 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } } 1 = { add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dvp = -2 } } } }	# 7 以上
+	if = { limit = { check_variable = { el_ind < 7 } NOT = { check_variable = { el_ind < 5 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 5—6
+	if = { limit = { check_variable = { el_ind < 5 } NOT = { check_variable = { el_ind < 3 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 3—4
+	if = { limit = { check_variable = { el_ind < 3 } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dvp = 1 } } 1 = { add_to_variable = { GER_el21_spd = -2 } add_to_variable = { GER_el21_dvp = 2 } } } }	# 3 以下
+	# 党内团结度
+	if = { limit = { NOT = { check_variable = { GER_SPD_unity < 70 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_ddp = -1 } } 1 = { add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_ddp = -2 } } } }	# 70 以上
+	if = { limit = { check_variable = { GER_SPD_unity < 70 } NOT = { check_variable = { GER_SPD_unity < 50 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_ddp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 50—69
+	if = { limit = { check_variable = { GER_SPD_unity < 50 } NOT = { check_variable = { GER_SPD_unity < 35 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_ddp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 35—49
+	if = { limit = { check_variable = { GER_SPD_unity < 35 } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_ddp = 1 } } 1 = { add_to_variable = { GER_el21_spd = -2 } add_to_variable = { GER_el21_ddp = 2 } } } }	# 35 以下
+	# 联盟凝聚力
+	if = { limit = { NOT = { check_variable = { GER_yihui_cohesion < 80 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } } 1 = { add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dnvp = -2 } } } }	# 80 以上
+	if = { limit = { check_variable = { GER_yihui_cohesion < 80 } NOT = { check_variable = { GER_yihui_cohesion < 60 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 60—79
+	if = { limit = { check_variable = { GER_yihui_cohesion < 60 } NOT = { check_variable = { GER_yihui_cohesion < 35 } } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } } 1 = { set_temp_variable = { el_noop = 0 } } } }	# 35—59
+	if = { limit = { check_variable = { GER_yihui_cohesion < 35 } } random_list = { 1 = { add_to_variable = { GER_el21_spd = -1 } add_to_variable = { GER_el21_dzp = 1 } } 1 = { add_to_variable = { GER_el21_spd = -2 } add_to_variable = { GER_el21_dzp = 2 } } } }	# 35 以下
+}
+
+# 四、可做可不做的小事，五、《到群众中去》争取谁
+GER_el21_add_small = {
+	if = { limit = { has_country_flag = GER_yihui_agenda_14_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 确立工人与革命法定假日
+	if = { limit = { has_country_flag = GER_yihui_agenda_1_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 改善农业雇工待遇
+	if = { limit = { has_country_flag = GER_yihui_agenda_4_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_other = -1 } }	# 推动农村定居
+	if = { limit = { has_country_flag = GER_yihui_agenda_2_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 统一军人抚恤
+	if = { limit = { has_country_flag = GER_yihui_agenda_11_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_other = -1 } }	# 农业复苏计划
+	if = { limit = { has_country_flag = GER_yihui_agenda_7_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_other = -1 } }	# 共和国市政救济计划
+	if = { limit = { has_country_flag = GER_yihui_agenda_6_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_ddp = -1 } }	# 经济民主化听证
+	if = { limit = { has_country_flag = GER_yihui_agenda_8_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dvp = -1 } }	# 对外商约与关税协定
+	if = { limit = { has_country_flag = GER_yihui_agenda_9_done } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dnvp = -1 } }	# 清算旧军国主义残余
+	if = { limit = { has_country_flag = GER_soc_workers_school } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_dzp = -1 } }	# 创办工人学校
+	if = { limit = { has_country_flag = GER_prf_dec_tour_used } add_to_variable = { GER_el21_spd = 1 } add_to_variable = { GER_el21_other = -1 } }	# 组建巡游宣传队
+	if = { limit = { check_variable = { GER_el21_target = 1 } check_variable = { GER_el21_target_ok = 1 } } add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dzp = -2 } }	# 走进工厂
+	if = { limit = { check_variable = { GER_el21_target = 2 } check_variable = { GER_el21_target_ok = 1 } } add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_dnvp = -2 } }	# 走进乡村
+	if = { limit = { check_variable = { GER_el21_target = 3 } check_variable = { GER_el21_target_ok = 1 } } add_to_variable = { GER_el21_spd = 2 } add_to_variable = { GER_el21_ddp = -2 } }	# 走进办公室和店铺
+}
+
+# 社民党不超过 300 席、不低于 231 席：多出的席位还给失去最多的党，缺的席位从得到最多的党里拿
+GER_el21_clamp = {
+	while_loop_effect = {
+		limit = { check_variable = { GER_el21_spd > 300 } }
+		set_temp_variable = { el_best = 999 }
+		set_temp_variable = { el_pick = 0 }
+		set_temp_variable = { el_diff = GER_el21_dzp }
+		subtract_from_temp_variable = { el_diff = 63 }
+		if = { limit = { check_variable = { el_diff < el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 1 } }
+		set_temp_variable = { el_diff = GER_el21_ddp }
+		subtract_from_temp_variable = { el_diff = 16 }
+		if = { limit = { check_variable = { el_diff < el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 2 } }
+		set_temp_variable = { el_diff = GER_el21_dvp }
+		subtract_from_temp_variable = { el_diff = 42 }
+		if = { limit = { check_variable = { el_diff < el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 3 } }
+		set_temp_variable = { el_diff = GER_el21_dnvp }
+		subtract_from_temp_variable = { el_diff = 51 }
+		if = { limit = { check_variable = { el_diff < el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 4 } }
+		set_temp_variable = { el_diff = GER_el21_other }
+		subtract_from_temp_variable = { el_diff = 28 }
+		if = { limit = { check_variable = { el_diff < el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 5 } }
+		add_to_variable = { GER_el21_spd = -1 }
+		if = { limit = { check_variable = { el_pick = 1 } } add_to_variable = { GER_el21_dzp = 1 } }
+		if = { limit = { check_variable = { el_pick = 2 } } add_to_variable = { GER_el21_ddp = 1 } }
+		if = { limit = { check_variable = { el_pick = 3 } } add_to_variable = { GER_el21_dvp = 1 } }
+		if = { limit = { check_variable = { el_pick = 4 } } add_to_variable = { GER_el21_dnvp = 1 } }
+		if = { limit = { check_variable = { el_pick = 5 } } add_to_variable = { GER_el21_other = 1 } }
+	}
+	while_loop_effect = {
+		limit = { check_variable = { GER_el21_spd < 231 } }
+		set_temp_variable = { el_best = -999 }
+		set_temp_variable = { el_pick = 0 }
+		set_temp_variable = { el_diff = GER_el21_dzp }
+		subtract_from_temp_variable = { el_diff = 63 }
+		if = { limit = { check_variable = { el_diff > el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 1 } }
+		set_temp_variable = { el_diff = GER_el21_ddp }
+		subtract_from_temp_variable = { el_diff = 16 }
+		if = { limit = { check_variable = { el_diff > el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 2 } }
+		set_temp_variable = { el_diff = GER_el21_dvp }
+		subtract_from_temp_variable = { el_diff = 42 }
+		if = { limit = { check_variable = { el_diff > el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 3 } }
+		set_temp_variable = { el_diff = GER_el21_dnvp }
+		subtract_from_temp_variable = { el_diff = 51 }
+		if = { limit = { check_variable = { el_diff > el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 4 } }
+		set_temp_variable = { el_diff = GER_el21_other }
+		subtract_from_temp_variable = { el_diff = 28 }
+		if = { limit = { check_variable = { el_diff > el_best } } set_temp_variable = { el_best = el_diff } set_temp_variable = { el_pick = 5 } }
+		add_to_variable = { GER_el21_spd = 1 }
+		if = { limit = { check_variable = { el_pick = 1 } } add_to_variable = { GER_el21_dzp = -1 } }
+		if = { limit = { check_variable = { el_pick = 2 } } add_to_variable = { GER_el21_ddp = -1 } }
+		if = { limit = { check_variable = { el_pick = 3 } } add_to_variable = { GER_el21_dvp = -1 } }
+		if = { limit = { check_variable = { el_pick = 4 } } add_to_variable = { GER_el21_dnvp = -1 } }
+		if = { limit = { check_variable = { el_pick = 5 } } add_to_variable = { GER_el21_other = -1 } }
+	}
+}
+
+# 六、党内三派的积分
+GER_el21_faction_points = {
+	set_variable = { GER_el21_left = 50 }
+	set_variable = { GER_el21_center = 70 }
+	set_variable = { GER_el21_right = 30 }
+	# 工会选举
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories > 2 } } add_to_variable = { GER_el21_left = 5 } }	# 米勒
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories > 0 } check_variable = { GER_union_focus_victories < 3 } } add_to_variable = { GER_el21_center = 5 } }	# 迪斯曼
+	if = { limit = { has_country_flag = AOR_GER_union_leader_elected check_variable = { GER_union_focus_victories < 1 } } add_to_variable = { GER_el21_right = 5 } }	# 莱帕特
+	# 《工厂委员会法》
+	if = { limit = { has_country_flag = GER_factory_council_law_passed NOT = { has_country_flag = GER_fc_law_used_movement } } add_to_variable = { GER_el21_center = 4 } }	# 议会通过
+	if = { limit = { has_country_flag = GER_factory_council_law_passed has_country_flag = GER_fc_law_used_movement } add_to_variable = { GER_el21_left = 6 } add_to_variable = { GER_el21_right = -3 } }	# 社会运动通过
+	if = { limit = { has_country_flag = GER_factory_council_law_failed NOT = { has_country_flag = GER_fc_law_used_movement } } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_right = -2 } }	# 接受失败
+	if = { limit = { has_country_flag = GER_factory_council_law_failed has_country_flag = GER_fc_law_used_movement } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_center = -3 } }	# 社会运动失败
+	# 《社会化法案修正案》
+	if = { limit = { has_country_flag = GER_socialization_amendment_passed NOT = { has_country_flag = GER_sa_used_movement } } add_to_variable = { GER_el21_center = 4 } }	# 议会通过
+	if = { limit = { has_country_flag = GER_socialization_amendment_passed has_country_flag = GER_sa_used_movement } add_to_variable = { GER_el21_left = 6 } add_to_variable = { GER_el21_right = -3 } }	# 社会运动通过
+	if = { limit = { has_country_flag = GER_socialization_amendment_failed NOT = { has_country_flag = GER_sa_used_movement } } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_right = -2 } }	# 接受失败
+	if = { limit = { has_country_flag = GER_socialization_amendment_failed has_country_flag = GER_sa_used_movement } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_center = -3 } }	# 社会运动失败
+	# 党改革
+	if = { limit = { has_country_flag = GER_party_reform_result_full } add_to_variable = { GER_el21_left = 5 } add_to_variable = { GER_el21_right = -3 } }
+	if = { limit = { has_country_flag = GER_party_reform_result_partial } add_to_variable = { GER_el21_center = 4 } add_to_variable = { GER_el21_right = -2 } }
+	if = { limit = { has_country_flag = GER_party_reform_result_fail } add_to_variable = { GER_el21_right = 6 } }
+	if = { limit = { has_country_flag = GER_prf_done_F05 } add_to_variable = { GER_el21_left = 2 } }	# 采用集中制
+	if = { limit = { has_country_flag = GER_prf_done_F09 } add_to_variable = { GER_el21_left = 2 } }	# 党是革命的核心
+	if = { limit = { has_country_flag = GER_prf_done_F11 } add_to_variable = { GER_el21_left = 2 } }	# 不能畏畏缩缩
+	if = { limit = { has_country_flag = GER_prf_done_F06 } add_to_variable = { GER_el21_center = 2 } }	# 采用联邦制
+	if = { limit = { has_country_flag = GER_prf_done_F08 } add_to_variable = { GER_el21_center = 2 } }	# 共同作为台柱
+	if = { limit = { has_country_flag = GER_prf_done_F10 } add_to_variable = { GER_el21_center = 2 } }	# 小心维持
+	# 巴伐利亚危机
+	if = { limit = { check_variable = { GER_region_bavaria_result = 1 } } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_center = 2 } }
+	if = { limit = { check_variable = { GER_region_bavaria_result = 2 } } add_to_variable = { GER_el21_center = 3 } }
+	if = { limit = { check_variable = { GER_region_bavaria_result = 3 } } add_to_variable = { GER_el21_right = 2 } }
+	if = { limit = { check_variable = { GER_region_bavaria_result = 4 } } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_center = -3 } }
+	# 国防法危机
+	if = { limit = { has_country_flag = GER_dl_workers_army } add_to_variable = { GER_el21_left = 4 } add_to_variable = { GER_el21_right = -2 } }
+	if = { limit = { has_country_flag = GER_dl_seeckt_leads_ministry NOT = { has_country_flag = GER_dl_army_lost_control } NOT = { has_country_flag = GER_dl_army_rightward_shift } } add_to_variable = { GER_el21_center = 3 } }
+	if = { limit = { has_country_flag = GER_dl_army_rightward_shift } add_to_variable = { GER_el21_right = 2 } }
+	if = { limit = { has_country_flag = GER_dl_army_lost_control } add_to_variable = { GER_el21_right = 4 } }
+	if = { limit = { has_country_flag = GER_dl_workers_win } add_to_variable = { GER_el21_left = 2 } }
+	if = { limit = { has_country_flag = GER_dl_mediated } add_to_variable = { GER_el21_center = 2 } }
+	if = { limit = { has_country_flag = GER_dl_settled NOT = { has_country_flag = GER_dl_mediated } NOT = { has_country_flag = GER_dl_workers_win } } add_to_variable = { GER_el21_right = 2 } }
+	# 第二次西里西亚危机
+	if = { limit = { check_variable = { GER_silesia2_result = 4 } } add_to_variable = { GER_el21_center = 3 } }
+	if = { limit = { check_variable = { GER_silesia2_result = 1 } } add_to_variable = { GER_el21_left = 2 } add_to_variable = { GER_el21_center = -2 } }
+	if = { limit = { has_country_flag = GER_silesia2_peace } add_to_variable = { GER_el21_left = 2 } }
+	if = { limit = { has_country_flag = GER_silesia2_secret } add_to_variable = { GER_el21_right = 2 } }
+	# 社会化成功的行业
+	GER_el21_count_industries = yes
+	if = { limit = { check_variable = { el_ind > 6 } } add_to_variable = { GER_el21_left = 4 } }
+	if = { limit = { check_variable = { el_ind > 4 } check_variable = { el_ind < 7 } } add_to_variable = { GER_el21_left = 2 } }
+	if = { limit = { check_variable = { el_ind < 3 } } add_to_variable = { GER_el21_right = 2 } }
+	# 小事
+	if = { limit = { has_country_flag = GER_yihui_agenda_9_done } add_to_variable = { GER_el21_left = 1 } }
+	if = { limit = { has_country_flag = GER_yihui_agenda_14_done } add_to_variable = { GER_el21_left = 1 } }
+	if = { limit = { has_country_flag = GER_soc_workers_school } add_to_variable = { GER_el21_left = 1 } }
+	if = { limit = { has_country_flag = GER_yihui_agenda_6_done } add_to_variable = { GER_el21_right = 1 } }
+	if = { limit = { has_country_flag = GER_yihui_agenda_2_done } add_to_variable = { GER_el21_right = 1 } }
+	if = { limit = { has_country_flag = GER_yihui_agenda_8_done } add_to_variable = { GER_el21_right = 1 } }
+}
+
+# 三派席位 = 社民党总席位 × 该派积分 ÷ 积分之和，零头归中派；再加减集会的席位；左派、右派最多各占一半，多出的归中派
+GER_el21_split_factions = {
+	set_temp_variable = { el_sum = GER_el21_left }
+	add_to_temp_variable = { el_sum = GER_el21_center }
+	add_to_temp_variable = { el_sum = GER_el21_right }
+	multiply_variable = { GER_el21_left = GER_el21_spd }
+	divide_variable = { GER_el21_left = el_sum }
+	round_variable = GER_el21_left
+	multiply_variable = { GER_el21_right = GER_el21_spd }
+	divide_variable = { GER_el21_right = el_sum }
+	round_variable = GER_el21_right
+	if = { limit = { check_variable = { GER_el21_rally = 1 } check_variable = { GER_el21_rally_ok = 1 } } add_to_variable = { GER_el21_left = 8 } add_to_variable = { GER_el21_right = -4 } }
+	else_if = { limit = { check_variable = { GER_el21_rally = 1 } } add_to_variable = { GER_el21_left = 4 } add_to_variable = { GER_el21_right = -2 } }
+	if = { limit = { check_variable = { GER_el21_rally = 3 } check_variable = { GER_el21_rally_ok = 1 } } add_to_variable = { GER_el21_right = 8 } add_to_variable = { GER_el21_left = -4 } }
+	else_if = { limit = { check_variable = { GER_el21_rally = 3 } } add_to_variable = { GER_el21_right = 4 } add_to_variable = { GER_el21_left = -2 } }
+	if = { limit = { check_variable = { GER_el21_rally = 2 } check_variable = { GER_el21_rally_ok = 1 } } add_to_variable = { GER_el21_left = -4 } add_to_variable = { GER_el21_right = -4 } }
+	else_if = { limit = { check_variable = { GER_el21_rally = 2 } } add_to_variable = { GER_el21_left = -2 } add_to_variable = { GER_el21_right = -2 } }
+	set_temp_variable = { el_half = GER_el21_spd }
+	subtract_from_temp_variable = { el_half = 1 }
+	divide_temp_variable = { el_half = 2 }
+	round_temp_variable = el_half
+	if = { limit = { check_variable = { GER_el21_left > el_half } } set_variable = { GER_el21_left = el_half } }
+	if = { limit = { check_variable = { GER_el21_right > el_half } } set_variable = { GER_el21_right = el_half } }
+	set_variable = { GER_el21_center = GER_el21_spd }
+	subtract_from_variable = { GER_el21_center = GER_el21_left }
+	subtract_from_variable = { GER_el21_center = GER_el21_right }
+}
+
+# 《胜利进军》（9.2）：按三派席位算党内影响力。左派、中派占社民党席位每 10% 就 +2%，加的部分全从右派扣；右派不够扣，就把右派剩下的按左派、中派的席位分掉
+#   GER_el21_left_gain / center_gain / right_loss   只在这里算好，点按钮才生效
+GER_el21_march_calculate = {
+	if = { limit = { check_variable = { GER_el21_spd < 1 } } GER_el21_calculate = yes }	# 控制台单独弹这个事件时才会用到
+	set_variable = { GER_el21_left_gain = GER_el21_left }
+	multiply_variable = { GER_el21_left_gain = 20 }
+	divide_variable = { GER_el21_left_gain = GER_el21_spd }
+	round_variable = GER_el21_left_gain
+	set_variable = { GER_el21_center_gain = GER_el21_center }
+	multiply_variable = { GER_el21_center_gain = 20 }
+	divide_variable = { GER_el21_center_gain = GER_el21_spd }
+	round_variable = GER_el21_center_gain
+	set_variable = { GER_el21_right_loss = GER_el21_left_gain }
+	add_to_variable = { GER_el21_right_loss = GER_el21_center_gain }
+	if = {
+		limit = { check_variable = { GER_el21_right_loss > GER_SPD_right_support } }
+		set_variable = { GER_el21_right_loss = GER_SPD_right_support }
+		set_temp_variable = { el_lc = GER_el21_left }
+		add_to_temp_variable = { el_lc = GER_el21_center }
+		set_variable = { GER_el21_left_gain = GER_el21_right_loss }
+		multiply_variable = { GER_el21_left_gain = GER_el21_left }
+		divide_variable = { GER_el21_left_gain = el_lc }
+		round_variable = GER_el21_left_gain
+		set_variable = { GER_el21_center_gain = GER_el21_right_loss }
+		subtract_from_variable = { GER_el21_center_gain = GER_el21_left_gain }
+	}
+}
+
+GER_el21_march_apply = {
+	add_to_variable = { GER_SPD_left_support = GER_el21_left_gain }
+	add_to_variable = { GER_SPD_center_support = GER_el21_center_gain }
+	subtract_from_variable = { GER_SPD_right_support = GER_el21_right_loss }
+	GER_SPD_refresh_support_effect = yes
+}
+
+# 议会换成新席位（8.30 选举结果的按钮调用）
+GER_el21_apply = {
+	GER_Reichstag_initialize = yes
+	set_variable = { GER_reichstag_spd_left_seats = GER_el21_left }
+	set_variable = { GER_reichstag_spd_center_left_seats = GER_el21_center }
+	set_variable = { GER_reichstag_spd_right_seats = GER_el21_right }
+	set_variable = { GER_reichstag_dzp_seats = GER_el21_dzp }
+	set_variable = { GER_reichstag_ddp_seats = GER_el21_ddp }
+	set_variable = { GER_reichstag_dvp_seats = GER_el21_dvp }
+	set_variable = { GER_reichstag_dnvp_seats = GER_el21_dnvp }
+	# 其他党派里巴伐利亚人民党最多 17 席
+	set_variable = { GER_reichstag_bvp_seats = GER_el21_other }
+	clamp_variable = { var = GER_reichstag_bvp_seats min = 0 max = 17 }
+	set_variable = { GER_reichstag_other_seats = GER_el21_other }
+	subtract_from_variable = { GER_reichstag_other_seats = GER_reichstag_bvp_seats }
+	GER_Reichstag_refresh = yes
+	GER_yihui_sync = yes
+	set_country_flag = GER_reichstag_election_1921_done	# 国策《社会化法案修正案》看这个旗标解锁
+}

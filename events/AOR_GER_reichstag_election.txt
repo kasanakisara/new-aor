@@ -1,0 +1,199 @@
+add_namespace = AOR_GER_reichstag_election
+
+# 1921 年 8 月 28 日国会大选（席位计算：common/scripted_effects/GER_reichstag_election_1921.txt）
+# 8.7 到群众中去（争取谁）→ 同一天 集会讲什么 → 8.28 投票日 → 8.30 选举结果 → 9.2 胜利进军
+# 日期从 8.7 起连着排：每个事件在 immediate 里排下一个，玩家晚点按钮也不会推迟。正文和配图待补，现在借用魏玛代表大会的图
+
+# 1. 1921.8.7 《到群众中去》：争取谁
+country_event = {
+	id = AOR_GER_reichstag_election.1
+	title = AOR_GER_reichstag_election.1.t
+	desc = AOR_GER_reichstag_election.1.desc
+	picture = GFX_AOR_GER_weimar_congress_3
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			country_event = { id = AOR_GER_reichstag_election.3 days = 21 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.1.a
+		if = {
+			limit = { has_country_flag = GER_factory_council_law_passed }
+			custom_effect_tooltip = AOR_GER_reichstag_election.1.a_tt
+			hidden_effect = { set_variable = { GER_el21_target = 1 } set_variable = { GER_el21_target_ok = 1 } }
+		}
+		else = {
+			custom_effect_tooltip = AOR_GER_reichstag_election.1.a_no_tt
+			hidden_effect = { set_variable = { GER_el21_target = 1 } set_variable = { GER_el21_target_ok = 0 } }
+		}
+		hidden_effect = { country_event = { id = AOR_GER_reichstag_election.2 } }
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.1.b
+		if = {
+			limit = { has_country_flag = GER_yihui_agenda_1_done }
+			custom_effect_tooltip = AOR_GER_reichstag_election.1.b_tt
+			hidden_effect = { set_variable = { GER_el21_target = 2 } set_variable = { GER_el21_target_ok = 1 } }
+		}
+		else = {
+			custom_effect_tooltip = AOR_GER_reichstag_election.1.b_no_tt
+			hidden_effect = { set_variable = { GER_el21_target = 2 } set_variable = { GER_el21_target_ok = 0 } }
+		}
+		hidden_effect = { country_event = { id = AOR_GER_reichstag_election.2 } }
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.1.c
+		if = {
+			limit = { NOT = { check_variable = { GER_SPD_unity < 50 } } }
+			custom_effect_tooltip = AOR_GER_reichstag_election.1.c_tt
+			hidden_effect = { set_variable = { GER_el21_target = 3 } set_variable = { GER_el21_target_ok = 1 } }
+		}
+		else = {
+			custom_effect_tooltip = AOR_GER_reichstag_election.1.c_no_tt
+			hidden_effect = { set_variable = { GER_el21_target = 3 } set_variable = { GER_el21_target_ok = 0 } }
+		}
+		hidden_effect = { country_event = { id = AOR_GER_reichstag_election.2 } }
+	}
+}
+
+# 2. 1921.8.7 集会讲什么（只在党内三派之间换席位）
+country_event = {
+	id = AOR_GER_reichstag_election.2
+	title = AOR_GER_reichstag_election.2.t
+	desc = AOR_GER_reichstag_election.2.desc
+	picture = GFX_AOR_GER_weimar_congress_2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			GER_el21_count_industries = yes
+			set_variable = { GER_el21_industries = el_ind }
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.2.a
+		if = {
+			limit = { check_variable = { GER_el21_industries > 4 } }
+			custom_effect_tooltip = AOR_GER_reichstag_election.2.a_tt
+			hidden_effect = { set_variable = { GER_el21_rally = 1 } set_variable = { GER_el21_rally_ok = 1 } }
+		}
+		else = {
+			custom_effect_tooltip = AOR_GER_reichstag_election.2.a_no_tt
+			hidden_effect = { set_variable = { GER_el21_rally = 1 } set_variable = { GER_el21_rally_ok = 0 } }
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.2.b
+		if = {
+			limit = { OR = { check_variable = { GER_region_bavaria_result = 1 } check_variable = { GER_region_bavaria_result = 2 } } }
+			custom_effect_tooltip = AOR_GER_reichstag_election.2.b_tt
+			hidden_effect = { set_variable = { GER_el21_rally = 2 } set_variable = { GER_el21_rally_ok = 1 } }
+		}
+		else = {
+			custom_effect_tooltip = AOR_GER_reichstag_election.2.b_no_tt
+			hidden_effect = { set_variable = { GER_el21_rally = 2 } set_variable = { GER_el21_rally_ok = 0 } }
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.2.c
+		if = {
+			limit = { has_country_flag = GER_yihui_agenda_14_done }
+			custom_effect_tooltip = AOR_GER_reichstag_election.2.c_tt
+			hidden_effect = { set_variable = { GER_el21_rally = 3 } set_variable = { GER_el21_rally_ok = 1 } }
+		}
+		else = {
+			custom_effect_tooltip = AOR_GER_reichstag_election.2.c_no_tt
+			hidden_effect = { set_variable = { GER_el21_rally = 3 } set_variable = { GER_el21_rally_ok = 0 } }
+		}
+	}
+}
+
+# 3. 1921.8.28 投票日
+country_event = {
+	id = AOR_GER_reichstag_election.3
+	title = AOR_GER_reichstag_election.3.t
+	desc = AOR_GER_reichstag_election.3.desc
+	picture = GFX_AOR_GER_weimar_congress_1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			country_event = { id = AOR_GER_reichstag_election.4 days = 2 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.3.a
+	}
+}
+
+# 4. 1921.8.30 选举结果：先算好新席位（按钮说明里显示），点按钮后议会换成新席位
+country_event = {
+	id = AOR_GER_reichstag_election.4
+	title = AOR_GER_reichstag_election.4.t
+	desc = AOR_GER_reichstag_election.4.desc
+	picture = GFX_AOR_GER_weimar_congress_1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			GER_el21_calculate = yes
+			country_event = { id = AOR_GER_reichstag_election.5 days = 3 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.4.a
+		custom_effect_tooltip = AOR_GER_reichstag_election.4.a_tt
+		hidden_effect = {
+			GER_el21_apply = yes
+		}
+	}
+}
+
+# 5. 1921.9.2 《胜利进军》：稳定度按社民党席位分三档（231—254 / 255—279 / 280 以上），党内影响力按三派席位比例算
+country_event = {
+	id = AOR_GER_reichstag_election.5
+	title = AOR_GER_reichstag_election.5.t
+	desc = AOR_GER_reichstag_election.5.desc
+	picture = GFX_AOR_GER_weimar_congress_3
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			GER_el21_march_calculate = yes
+		}
+	}
+
+	option = {
+		name = AOR_GER_reichstag_election.5.a
+		if = {
+			limit = { check_variable = { GER_el21_spd > 279 } }
+			add_stability = 0.05
+		}
+		else_if = {
+			limit = { check_variable = { GER_el21_spd > 254 } }
+			add_stability = 0.03
+		}
+		else = {
+			add_stability = 0.02
+		}
+		custom_effect_tooltip = AOR_GER_reichstag_election.5.a_tt
+		hidden_effect = {
+			GER_el21_march_apply = yes
+		}
+	}
+}

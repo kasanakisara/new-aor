@@ -2499,6 +2499,7 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			add_to_variable = { GER_silesia2_score = -1 }
+			set_country_flag = GER_silesia2_braun_failed	# 1921 年大选算席位用
 		}
 	}
 
@@ -2524,6 +2525,7 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			add_to_variable = { GER_silesia2_score = 2 }
+			set_country_flag = GER_silesia2_hofer_success	# 1921 年大选算席位用
 		}
 	}
 
@@ -3357,6 +3359,7 @@ country_event = {
 		name = AOR_GER_factory_council.7.c
 		add_political_power = -10
 		hidden_effect = {
+			set_country_flag = GER_fc_conceded_right	# 1921 年大选算席位用
 			country_event = { id = AOR_GER_factory_council.12 days = 10 }
 		}
 	}
@@ -3589,6 +3592,7 @@ country_event = {
 		name = AOR_GER_factory_council.15.b
 		custom_effect_tooltip = AOR_GER_factory_council.15.b_tt
 		hidden_effect = {
+			set_country_flag = GER_fc_conceded_right	# 1921 年大选算席位用
 			add_to_variable = { GER_SPD_right_support = 3 }
 			GER_SPD_refresh_support_effect = yes
 			random_list = {
@@ -3680,6 +3684,7 @@ country_event = {
 		add_political_power = 10
 		custom_effect_tooltip = AOR_GER_factory_council.18.a_tt
 		hidden_effect = {
+			set_country_flag = GER_fc_dzp_loyal	# 1921 年大选算席位用
 			random_list = {
 				1 = { set_temp_variable = { yh_fc_dy = 25 } GER_fc_shift_dzp_odds = yes }
 				1 = { set_temp_variable = { yh_fc_dy = 32 } GER_fc_shift_dzp_odds = yes }
@@ -3706,6 +3711,7 @@ country_event = {
 		add_political_power = -20
 		custom_effect_tooltip = AOR_GER_factory_council.19.a_tt
 		hidden_effect = {
+			set_country_flag = GER_fc_dzp_traitor	# 1921 年大选算席位用
 			random_list = {
 				1 = { set_temp_variable = { yh_fc_dy = -25 } GER_fc_shift_dzp_odds = yes }
 				1 = { set_temp_variable = { yh_fc_dy = -30 } GER_fc_shift_dzp_odds = yes }
@@ -4067,12 +4073,6 @@ country_event = {
 			add_to_variable = { GER_SPD_left_support = 5 }
 			subtract_from_variable = { GER_SPD_right_support = 5 }
 			GER_SPD_refresh_support_effect = yes
-			if = {
-				limit = { check_variable = { GER_reichstag_dnvp_seats > 4 } }
-				subtract_from_variable = { GER_reichstag_dnvp_seats = 5 }
-				add_to_variable = { GER_reichstag_spd_left_seats = 5 }
-				GER_Reichstag_refresh = yes
-			}
 		}
 	}
 
@@ -4092,12 +4092,6 @@ country_event = {
 			add_to_variable = { GER_SPD_left_support = 3 }
 			subtract_from_variable = { GER_SPD_right_support = 3 }
 			GER_SPD_refresh_support_effect = yes
-			if = {
-				limit = { check_variable = { GER_reichstag_dnvp_seats > 1 } }
-				subtract_from_variable = { GER_reichstag_dnvp_seats = 2 }
-				add_to_variable = { GER_reichstag_spd_left_seats = 2 }
-				GER_Reichstag_refresh = yes
-			}
 		}
 	}
 
@@ -4665,13 +4659,13 @@ country_event = {
 	picture = GFX_AOR_GER_socialization_amendment_4
 	is_triggered_only = yes
 
-	# 妥协：金属加工与机器制造点数降幅 -350 → -100（+250 豁免），成果保留 -5%，法案接受度 +5%
+	# 妥协：金属加工与机器制造点数降幅 -250 → -100（+150 豁免），成果保留 -5%，法案接受度 +5%
 	option = {
 		name = AOR_GER_socialization_amendment.5.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.5.a_tt
 		hidden_effect = {
 			GER_sa_bill_pull = yes
-			set_variable = { GER_soc_amend_exempt_metalworking = 250 }
+			set_variable = { GER_soc_amend_exempt_metalworking = 150 }
 			subtract_from_variable = { GER_sa_integrity = 5 }
 			add_to_variable = { GER_sa_acceptance = 5 }
 			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
@@ -4708,7 +4702,7 @@ country_event = {
 	picture = GFX_AOR_GER_socialization_amendment_5
 	is_triggered_only = yes
 
-	# 妥协：化工行业点数降幅 -200 → -50（+150 豁免），成果保留 -7.5%，法案接受度 +5%
+	# 妥协：化工行业点数降幅 -250 → -100（+150 豁免），成果保留 -7.5%，法案接受度 +5%
 	option = {
 		name = AOR_GER_socialization_amendment.6.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.6.a_tt
@@ -4751,13 +4745,13 @@ country_event = {
 	picture = GFX_AOR_GER_socialization_amendment_6
 	is_triggered_only = yes
 
-	# 妥协：电气行业点数降幅 -300 → -50（+250 豁免），成果保留 -10%，法案接受度 +7%
+	# 妥协：电气行业点数降幅 -250 → -100（+150 豁免），成果保留 -10%，法案接受度 +7%
 	option = {
 		name = AOR_GER_socialization_amendment.7.a
 		custom_effect_tooltip = AOR_GER_socialization_amendment.7.a_tt
 		hidden_effect = {
 			GER_sa_bill_pull = yes
-			set_variable = { GER_soc_amend_exempt_electrical = 250 }
+			set_variable = { GER_soc_amend_exempt_electrical = 150 }
 			subtract_from_variable = { GER_sa_integrity = 10 }
 			add_to_variable = { GER_sa_acceptance = 7 }
 			clamp_variable = { var = GER_sa_integrity min = 0 max = 100 }
@@ -4974,6 +4968,7 @@ country_event = {
 		name = AOR_GER_socialization_amendment.16.a
 		add_political_power = 100
 		custom_effect_tooltip = AOR_GER_socialization_amendment.16.a_tt
+		GER_sa_passed_tooltip = yes
 		hidden_effect = {
 			add_to_variable = { GER_SPD_center_support = 10 }
 			GER_SPD_refresh_support_effect = yes
@@ -4981,9 +4976,7 @@ country_event = {
 			GER_SPD_refresh_unity_effect = yes
 			set_temp_variable = { yh_fc_rad = 30 }
 			GER_fc_add_radicalism = yes
-			set_country_flag = GER_socialization_amendment_passed
-			clr_country_flag = GER_socialization_amendment_failed
-			GER_socialization_refresh_targets = yes
+			GER_sa_apply_passed = yes
 			GER_socialization_refresh_bars = yes
 		}
 	}
@@ -5026,6 +5019,7 @@ country_event = {
 		name = AOR_GER_socialization_amendment.18.a
 		add_political_power = 100
 		custom_effect_tooltip = AOR_GER_socialization_amendment.18.a_tt
+		GER_sa_passed_tooltip = yes
 		hidden_effect = {
 			add_to_variable = { GER_SPD_left_support = 10 }
 			subtract_from_variable = { GER_SPD_center_support = 3 }
@@ -5035,9 +5029,7 @@ country_event = {
 			GER_SPD_refresh_unity_effect = yes
 			set_temp_variable = { yh_fc_rad = 40 }
 			GER_fc_add_radicalism = yes
-			set_country_flag = GER_socialization_amendment_passed
-			clr_country_flag = GER_socialization_amendment_failed
-			GER_socialization_refresh_targets = yes
+			GER_sa_apply_passed = yes
 			GER_socialization_refresh_bars = yes
 		}
 	}

@@ -113,6 +113,16 @@ on_actions = {
 				set_country_flag = AOR_GER_socialization_law_started
 				country_event = { id = AOR_GER_socialization_law.1 }
 			}
+			# ---------- 1921.08.07 国会大选：《到群众中去》→ 8.28 投票日 → 8.30 选举结果 → 9.2 胜利进军 ----------
+			if = {
+				limit = {
+					date > 1921.8.6
+					date < 1921.8.28
+					NOT = { has_country_flag = AOR_GER_reichstag_election_started }
+				}
+				set_country_flag = AOR_GER_reichstag_election_started
+				country_event = { id = AOR_GER_reichstag_election.1 }
+			}
 			# ---------- 1922.01.03 1922 危机开端：《散散步》→ 1.4 哈勒代表大会 ----------
 			if = {
 				limit = {

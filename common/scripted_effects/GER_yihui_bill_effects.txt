@@ -584,6 +584,11 @@ GER_yihui_bill_daily = {
 			limit = { check_variable = { GER_yihui_bill_delib_days > 0 } }
 			subtract_from_variable = { GER_yihui_bill_delib_days = 1 }
 		}
+		# 法案窗口只在 dirty 变动时重画，开着的时候每天刷新一次“审议截止”的天数
+		if = {
+			limit = { has_country_flag = GER_yihui_bill_open }
+			GER_yihui_bill_refresh = yes
+		}
 		if = {
 			limit = {
 				check_variable = { GER_yihui_bill_delib_days < 1 }

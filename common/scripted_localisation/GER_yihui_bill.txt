@@ -141,12 +141,11 @@ defined_text = {
 	text = { localization_key = GER_yihui_empty }
 }
 
-# 侧栏第一行：审议截止
+# 投票条上方：审议截止，只在审议期间显示
 defined_text = {
-	name = GER_yihui_bill_deadline_val_text
-	text = { trigger = { check_variable = { GER_yihui_bill_stage = 1 } } localization_key = GER_yihui_bill_deadline_days }
-	text = { trigger = { check_variable = { GER_yihui_bill_stage = 2 } } localization_key = GER_yihui_bill_deadline_voted }
-	text = { localization_key = GER_yihui_bill_val_dash }
+	name = GER_yihui_bill_deadline_text
+	text = { trigger = { check_variable = { GER_yihui_bill_stage = 1 } check_variable = { GER_yihui_bill_delib_days > 0 } } localization_key = GER_yihui_bill_deadline_days }
+	text = { localization_key = GER_yihui_empty }
 }
 
 # 《工厂委员会法》另有成果保留率门槛，勾叉与 AOR_GER_factory_council.21 的判定一致

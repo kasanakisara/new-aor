@@ -66,7 +66,7 @@ defined_text = {
 defined_text = {
     name = GER_socialization_railway_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 0 } } localization_key = GER_socialization_status_active }
-    text = { trigger = { check_variable = { GER_socialization_active_industry > 0 } check_variable = { GER_socialization_railway_points = 180 } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 0 } check_variable = { GER_socialization_railway_points = GER_soc_target_railway } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 0 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -74,7 +74,7 @@ defined_text = {
 defined_text = {
     name = GER_socialization_mining_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 1 } } localization_key = GER_socialization_status_active }
-    text = { trigger = { check_variable = { GER_socialization_active_industry > 1 } check_variable = { GER_socialization_mining_points = 240 } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 1 } check_variable = { GER_socialization_mining_points = GER_soc_target_mining } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 1 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -82,7 +82,7 @@ defined_text = {
 defined_text = {
     name = GER_socialization_power_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 2 } } localization_key = GER_socialization_status_active }
-    text = { trigger = { check_variable = { GER_socialization_active_industry > 2 } check_variable = { GER_socialization_power_points = 300 } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 2 } check_variable = { GER_socialization_power_points = GER_soc_target_power } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 2 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -90,7 +90,7 @@ defined_text = {
 defined_text = {
     name = GER_socialization_banking_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 3 } } localization_key = GER_socialization_status_active }
-    text = { trigger = { check_variable = { GER_socialization_active_industry > 3 } check_variable = { GER_socialization_banking_points = 130 } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 3 } check_variable = { GER_socialization_banking_points = GER_soc_target_banking } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 3 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -98,7 +98,7 @@ defined_text = {
 defined_text = {
     name = GER_socialization_armaments_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 4 } } localization_key = GER_socialization_status_active }
-    text = { trigger = { check_variable = { GER_socialization_active_industry > 4 } check_variable = { GER_socialization_armaments_points = 130 } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 4 } check_variable = { GER_socialization_armaments_points = GER_soc_target_armaments } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 4 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -107,6 +107,7 @@ defined_text = {
     name = GER_socialization_metalworking_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 5 } } localization_key = GER_socialization_status_active }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 5 } check_variable = { GER_socialization_metalworking_points = GER_soc_target_metalworking } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 5 } has_country_flag = GER_socialization_amendment_passed NOT = { has_country_flag = AOR_GER_civil_war_started } } localization_key = GER_sa_status_filling_metalworking }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 5 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -115,6 +116,7 @@ defined_text = {
     name = GER_socialization_chemicals_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 6 } } localization_key = GER_socialization_status_active }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 6 } check_variable = { GER_socialization_chemicals_points = GER_soc_target_chemicals } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 6 } has_country_flag = GER_socialization_amendment_passed NOT = { has_country_flag = AOR_GER_civil_war_started } } localization_key = GER_sa_status_filling_chemicals }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 6 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -123,6 +125,7 @@ defined_text = {
     name = GER_socialization_electrical_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 7 } } localization_key = GER_socialization_status_active }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 7 } check_variable = { GER_socialization_electrical_points = GER_soc_target_electrical } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 7 } has_country_flag = GER_socialization_amendment_passed NOT = { has_country_flag = AOR_GER_civil_war_started } } localization_key = GER_sa_status_filling_electrical }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 7 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }
@@ -130,7 +133,7 @@ defined_text = {
 defined_text = {
     name = GER_socialization_shipbuilding_status_text
     text = { trigger = { check_variable = { GER_socialization_active_industry = 8 } } localization_key = GER_socialization_status_active }
-    text = { trigger = { check_variable = { GER_socialization_active_industry > 8 } check_variable = { GER_socialization_shipbuilding_points = 220 } } localization_key = GER_socialization_status_completed }
+    text = { trigger = { check_variable = { GER_socialization_active_industry > 8 } check_variable = { GER_socialization_shipbuilding_points = GER_soc_target_shipbuilding } } localization_key = GER_socialization_status_completed }
     text = { trigger = { check_variable = { GER_socialization_active_industry > 8 } } localization_key = GER_socialization_status_failed }
     text = { localization_key = GER_socialization_status_locked }
 }

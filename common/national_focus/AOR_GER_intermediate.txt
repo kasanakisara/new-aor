@@ -726,6 +726,28 @@ focus_tree = {
 		prerequisite = { focus = GER_social_security_act }
 		prerequisite = { focus = GER_watch_far_right }
 		available = {
+			# 国会选举前 8 周（7.3）起不能开始，8.30 选举结果出来、议会换成新席位（GER_el21_apply）后恢复；7.3 前已经开始的可以走完
+			# 过了 8.28 选举却没启动过（比如直接从更晚的日期开局），就不再拦
+			if = {
+				limit = {
+					date > 1921.7.2
+					NOT = { has_country_flag = GER_reichstag_election_1921_done }
+					OR = {
+						date < 1921.8.28
+						has_country_flag = AOR_GER_reichstag_election_started
+					}
+					NOT = {
+						AND = {
+							date < 1921.7.26
+							focus_progress = { focus = GER_socialization_amendment progress > 0 }
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = GER_sa_req_election_done
+					has_country_flag = GER_reichstag_election_1921_done
+				}
+			}
 			custom_trigger_tooltip = {
 				tooltip = GER_yihui_no_bill_in_deliberation_tt
 				NOT = { check_variable = { GER_yihui_bill_stage = 1 } }

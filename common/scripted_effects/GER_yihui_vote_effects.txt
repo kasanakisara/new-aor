@@ -67,7 +67,7 @@ GER_yihui_vote_major = {
 	GER_yihui_vote_check_passed = yes
 }
 
-# 法案 #6《社会主义宪法》：要三分之二议席赞成才通过（SPD + 中央党全票也不够），没通过才有 1922 危机
+# 法案 #6《社会主义宪法》：要三分之二议席赞成才通过，绝不能通过，没通过才有 1922 危机。1921 年大选后 SPD 最多 300 席（三分之二是 306 席），再加末尾的兜底
 # 各党团倾向见 GER_yihui_bill_constitution_set_odds；审议期的行动会抬高赞成率，表决前压回去：中央党偶尔两三票、民主党偶尔一票赞成，右边一票都没有，多出来的赞成算弃权
 GER_yihui_vote_constitution = {
 	set_variable = { GER_yihui_bill_py^4 = 2 }
@@ -80,8 +80,23 @@ GER_yihui_vote_constitution = {
 	multiply_temp_variable = { yh_need = 2 }
 	set_temp_variable = { yh_got = GER_yihui_vote_yes }
 	multiply_temp_variable = { yh_got = 3 }
+	# 兜底：够三分之二了，就把赞成票从最后一席（右边各党）往前逐张改成弃权，直到不够
+	set_temp_variable = { yh_i = GER_yihui_vote^num }
+	while_loop_effect = {
+		limit = {
+			NOT = { check_variable = { yh_got < yh_need } }
+			check_variable = { yh_i > 0 }
+		}
+		subtract_from_temp_variable = { yh_i = 1 }
+		if = {
+			limit = { check_variable = { GER_yihui_vote^yh_i = 1 } }
+			set_variable = { GER_yihui_vote^yh_i = 3 }
+			subtract_from_variable = { GER_yihui_vote_yes = 1 }
+			add_to_variable = { GER_yihui_vote_abst = 1 }
+			subtract_from_temp_variable = { yh_got = 3 }
+		}
+	}
 	set_variable = { GER_yihui_vote_passed = 0 }
-	if = { limit = { NOT = { check_variable = { yh_got < yh_need } } } set_variable = { GER_yihui_vote_passed = 1 } }
 }
 
 GER_yihui_vote_check_passed = {
@@ -409,6 +424,13 @@ GER_yihui_bill_recalc_est = {
 		if = {
 			limit = { check_variable = { yh_chk < yh_need } }
 			add_to_variable = { GER_yihui_bill_majority = 1 }
+		}
+		# 通不过，预计赞成也不显示到三分之二
+		set_temp_variable = { yh_cap = GER_yihui_bill_majority }
+		subtract_from_temp_variable = { yh_cap = 1 }
+		if = {
+			limit = { check_variable = { GER_yihui_bill_est_yes > yh_cap } }
+			set_variable = { GER_yihui_bill_est_yes = yh_cap }
 		}
 	}
 	# 立法成功率（0..100%）：以过半线为 50%，每偏离 1 席变化 2%
