@@ -2593,8 +2593,8 @@ focus_tree = {
 		icon = GFX_AOR_Eric_new_002
 		cost = 1
 		allow_branch = { AOR_GER_civil_war_visible = yes }
-		x = 42
-		y = 7
+		x = 45
+		y = 5
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 100
@@ -2931,7 +2931,7 @@ focus_tree = {
 #   shared_focus = GER_mil_preparations
 #   shared_focus = GER_mil_fast_preparations
 # 两套由 allow_branch 的 AOR_GER_military_prep_visible / AOR_GER_military_prep_fast 二选一显示。
-# 坐标仍是绝对 x 48~57 / y 0~10，落在主树右侧军事区。
+# 坐标 x 53~65 / y 0~10（原 x 48~60 整体右移 5 格），落在主树右侧军事区。
 # completion_reward 仍为空占位，待补效果。
 # =========================================================================
 # 军事准备
@@ -2939,7 +2939,7 @@ shared_focus = {
 	id = GER_mil_preparations
 	allow_branch = { AOR_GER_military_prep_visible = yes AOR_GER_military_prep_fast = no }
 	cost = 2
-	x = 54
+	x = 59
 	y = 0
 	completion_reward = { }
 }
@@ -2948,7 +2948,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_arm_republic
 	cost = 2
-	x = 51
+	x = 56
 	y = 1
 	prerequisite = { focus = GER_mil_preparations }
 	completion_reward = { }
@@ -2958,7 +2958,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_organization
 	cost = 2
-	x = 57
+	x = 62
 	y = 1
 	prerequisite = { focus = GER_mil_preparations }
 	completion_reward = { }
@@ -2968,7 +2968,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_drills
 	cost = 3
-	x = 48
+	x = 53
 	y = 2
 	prerequisite = { focus = GER_mil_arm_republic }
 	completion_reward = { }
@@ -2978,7 +2978,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_education
 	cost = 3
-	x = 50
+	x = 55
 	y = 2
 	prerequisite = { focus = GER_mil_arm_republic }
 	completion_reward = { }
@@ -2988,7 +2988,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_supplies
 	cost = 3
-	x = 52
+	x = 57
 	y = 2
 	prerequisite = { focus = GER_mil_arm_republic }
 	completion_reward = { }
@@ -2998,7 +2998,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_sailors
 	cost = 3
-	x = 56
+	x = 61
 	y = 2
 	prerequisite = { focus = GER_mil_organization }
 	completion_reward = { }
@@ -3008,7 +3008,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_guards
 	cost = 3
-	x = 58
+	x = 63
 	y = 2
 	prerequisite = { focus = GER_mil_organization }
 	completion_reward = { }
@@ -3018,7 +3018,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_police
 	cost = 3
-	x = 60
+	x = 65
 	y = 2
 	prerequisite = { focus = GER_mil_organization }
 	completion_reward = {
@@ -3033,7 +3033,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_plans
 	cost = 3
-	x = 49
+	x = 54
 	y = 3
 	prerequisite = { focus = GER_mil_drills focus = GER_mil_education }
 	completion_reward = { }
@@ -3043,7 +3043,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_training
 	cost = 3
-	x = 51
+	x = 56
 	y = 3
 	prerequisite = { focus = GER_mil_education focus = GER_mil_supplies }
 	completion_reward = { }
@@ -3053,7 +3053,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_guerrillas
 	cost = 3
-	x = 57
+	x = 62
 	y = 3
 	prerequisite = { focus = GER_mil_sailors focus = GER_mil_guards }
 	completion_reward = { }
@@ -3063,7 +3063,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_border
 	cost = 3
-	x = 59
+	x = 64
 	y = 3
 	prerequisite = { focus = GER_mil_guards focus = GER_mil_police }
 	completion_reward = { }
@@ -3073,7 +3073,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_resources
 	cost = 3
-	x = 54
+	x = 59
 	y = 4
 	prerequisite = { focus = GER_mil_plans focus = GER_mil_training focus = GER_mil_guerrillas focus = GER_mil_border }
 	completion_reward = { }
@@ -3084,7 +3084,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_red_army
 	cost = 3
-	x = 54
+	x = 59
 	y = 5
 	prerequisite = { focus = GER_mil_resources }
 	available = { has_country_flag = AOR_GER_civil_war_started }
@@ -3095,7 +3095,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_districts
 	cost = 3
-	x = 54
+	x = 59
 	y = 6
 	prerequisite = { focus = GER_mil_red_army }
 	completion_reward = { }
@@ -3105,7 +3105,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_production
 	cost = 3
-	x = 52
+	x = 57
 	y = 7
 	prerequisite = { focus = GER_mil_districts }
 	completion_reward = { }
@@ -3115,7 +3115,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_command
 	cost = 3
-	x = 54
+	x = 59
 	y = 7
 	prerequisite = { focus = GER_mil_districts }
 	completion_reward = { }
@@ -3125,7 +3125,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_logistics
 	cost = 3
-	x = 56
+	x = 61
 	y = 7
 	prerequisite = { focus = GER_mil_districts }
 	completion_reward = { }
@@ -3135,7 +3135,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_weapons
 	cost = 3
-	x = 52
+	x = 57
 	y = 8
 	prerequisite = { focus = GER_mil_production }
 	completion_reward = { }
@@ -3145,7 +3145,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_reform
 	cost = 3
-	x = 54
+	x = 59
 	y = 8
 	prerequisite = { focus = GER_mil_command }
 	completion_reward = { }
@@ -3155,7 +3155,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_schools
 	cost = 3
-	x = 56
+	x = 61
 	y = 8
 	prerequisite = { focus = GER_mil_logistics }
 	completion_reward = { }
@@ -3165,7 +3165,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_discipline
 	cost = 3
-	x = 53
+	x = 58
 	y = 9
 	prerequisite = { focus = GER_mil_weapons }
 	prerequisite = { focus = GER_mil_reform }
@@ -3176,7 +3176,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_chain
 	cost = 3
-	x = 55
+	x = 60
 	y = 9
 	prerequisite = { focus = GER_mil_reform }
 	prerequisite = { focus = GER_mil_schools }
@@ -3187,7 +3187,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_defenders
 	cost = 3
-	x = 54
+	x = 59
 	y = 10
 	prerequisite = { focus = GER_mil_discipline }
 	prerequisite = { focus = GER_mil_chain }
@@ -3199,7 +3199,7 @@ shared_focus = {
 	id = GER_mil_fast_preparations
 	allow_branch = { AOR_GER_military_prep_visible = yes AOR_GER_military_prep_fast = yes }
 	cost = 1
-	x = 54
+	x = 59
 	y = 0
 	completion_reward = { }
 }
@@ -3208,7 +3208,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_arm_republic
 	cost = 1
-	x = 51
+	x = 56
 	y = 1
 	prerequisite = { focus = GER_mil_fast_preparations }
 	completion_reward = { }
@@ -3218,7 +3218,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_organization
 	cost = 1
-	x = 57
+	x = 62
 	y = 1
 	prerequisite = { focus = GER_mil_fast_preparations }
 	completion_reward = { }
@@ -3228,7 +3228,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_drills
 	cost = 2
-	x = 48
+	x = 53
 	y = 2
 	prerequisite = { focus = GER_mil_fast_arm_republic }
 	completion_reward = { }
@@ -3238,7 +3238,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_education
 	cost = 2
-	x = 50
+	x = 55
 	y = 2
 	prerequisite = { focus = GER_mil_fast_arm_republic }
 	completion_reward = { }
@@ -3248,7 +3248,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_supplies
 	cost = 2
-	x = 52
+	x = 57
 	y = 2
 	prerequisite = { focus = GER_mil_fast_arm_republic }
 	completion_reward = { }
@@ -3258,7 +3258,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_sailors
 	cost = 2
-	x = 56
+	x = 61
 	y = 2
 	prerequisite = { focus = GER_mil_fast_organization }
 	completion_reward = { }
@@ -3268,7 +3268,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_guards
 	cost = 2
-	x = 58
+	x = 63
 	y = 2
 	prerequisite = { focus = GER_mil_fast_organization }
 	completion_reward = { }
@@ -3278,7 +3278,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_police
 	cost = 2
-	x = 60
+	x = 65
 	y = 2
 	prerequisite = { focus = GER_mil_fast_organization }
 	completion_reward = {
@@ -3293,7 +3293,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_plans
 	cost = 2
-	x = 49
+	x = 54
 	y = 3
 	prerequisite = { focus = GER_mil_fast_drills focus = GER_mil_fast_education }
 	completion_reward = { }
@@ -3303,7 +3303,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_training
 	cost = 2
-	x = 51
+	x = 56
 	y = 3
 	prerequisite = { focus = GER_mil_fast_education focus = GER_mil_fast_supplies }
 	completion_reward = { }
@@ -3313,7 +3313,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_guerrillas
 	cost = 2
-	x = 57
+	x = 62
 	y = 3
 	prerequisite = { focus = GER_mil_fast_sailors focus = GER_mil_fast_guards }
 	completion_reward = { }
@@ -3323,7 +3323,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_border
 	cost = 2
-	x = 59
+	x = 64
 	y = 3
 	prerequisite = { focus = GER_mil_fast_guards focus = GER_mil_fast_police }
 	completion_reward = { }
@@ -3333,7 +3333,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_resources
 	cost = 2
-	x = 54
+	x = 59
 	y = 4
 	prerequisite = { focus = GER_mil_fast_plans focus = GER_mil_fast_training focus = GER_mil_fast_guerrillas focus = GER_mil_fast_border }
 	completion_reward = { }
@@ -3344,7 +3344,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_red_army
 	cost = 2
-	x = 54
+	x = 59
 	y = 5
 	prerequisite = { focus = GER_mil_fast_resources }
 	available = { has_country_flag = AOR_GER_civil_war_started }
@@ -3355,7 +3355,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_districts
 	cost = 2
-	x = 54
+	x = 59
 	y = 6
 	prerequisite = { focus = GER_mil_fast_red_army }
 	completion_reward = { }
@@ -3365,7 +3365,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_production
 	cost = 2
-	x = 52
+	x = 57
 	y = 7
 	prerequisite = { focus = GER_mil_fast_districts }
 	completion_reward = { }
@@ -3375,7 +3375,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_command
 	cost = 2
-	x = 54
+	x = 59
 	y = 7
 	prerequisite = { focus = GER_mil_fast_districts }
 	completion_reward = { }
@@ -3385,7 +3385,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_logistics
 	cost = 2
-	x = 56
+	x = 61
 	y = 7
 	prerequisite = { focus = GER_mil_fast_districts }
 	completion_reward = { }
@@ -3395,7 +3395,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_weapons
 	cost = 2
-	x = 52
+	x = 57
 	y = 8
 	prerequisite = { focus = GER_mil_fast_production }
 	completion_reward = { }
@@ -3405,7 +3405,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_reform
 	cost = 2
-	x = 54
+	x = 59
 	y = 8
 	prerequisite = { focus = GER_mil_fast_command }
 	completion_reward = { }
@@ -3415,7 +3415,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_schools
 	cost = 2
-	x = 56
+	x = 61
 	y = 8
 	prerequisite = { focus = GER_mil_fast_logistics }
 	completion_reward = { }
@@ -3425,7 +3425,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_discipline
 	cost = 2
-	x = 53
+	x = 58
 	y = 9
 	prerequisite = { focus = GER_mil_fast_weapons }
 	prerequisite = { focus = GER_mil_fast_reform }
@@ -3436,7 +3436,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_chain
 	cost = 2
-	x = 55
+	x = 60
 	y = 9
 	prerequisite = { focus = GER_mil_fast_reform }
 	prerequisite = { focus = GER_mil_fast_schools }
@@ -3447,7 +3447,7 @@ shared_focus = {
 shared_focus = {
 	id = GER_mil_fast_defenders
 	cost = 2
-	x = 54
+	x = 59
 	y = 10
 	prerequisite = { focus = GER_mil_fast_discipline }
 	prerequisite = { focus = GER_mil_fast_chain }
