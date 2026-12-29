@@ -38,6 +38,22 @@ guiTypes = {
 		increaseButton = { name = "Increase" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = -17 y = -4 } }
 	}
 
+	# 行政焦点列表用的隐形滚动条：滚轮照常可用，不显示滑块（列表底部露出半张图提示还有）
+	extendedScrollbarType = {
+		name = "GER_yihui_hidden_scrollbar"
+		position = { x = 5 y = 0 }
+		size = { width = 18 height = 18 }
+		startValue = 0
+		orientation = upper_right
+		origo = upper_right
+		smooth_scrolling = 0.25
+		background = { name = "Background" quadTextureSprite = "GFX_GER_yihui_scroll_track" }
+		slider = { name = "Slider" quadTextureSprite = "GFX_GER_yihui_scroll_thumb_hidden" position = { x = 0 y = 0 } }
+		track = { name = "Track" quadTextureSprite = "GFX_tiled_window_transparent" position = { x = 3 y = 0 } alwaystransparent = yes }
+		decreaseButton = { name = "Decrease" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = 1 y = 0 } }
+		increaseButton = { name = "Increase" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = -17 y = -4 } }
+	}
+
 	containerWindowType = {
 		name = "GER_yihui_entry_bg"
 		# 挂在原版地图模式面板下（scripted_gui 里 parent_window_name）：只在地图界面显示；贴屏幕右边竖排（TNO 同法），从上到下：军区总览 / 军区 / 地区博弈 / 议会
@@ -55,7 +71,9 @@ guiTypes = {
 		position = { x = 0 y = 0 }
 		Orientation = center
 		Origo = center
-		size = { width = 970 height = 695 }
+		size = { width = 970 height = 687 }
+		# 标题条和容量斜格探出窗口上沿，不能裁掉
+		clipping = no
 		# 不可拖动：议会由 4 个独立窗口拼成，法案页靠"同基准覆盖"实现翻页，
 		# 一旦本窗口被拖走，法案页仍停在原位，两层就会露在一起（实测）
 		moveable = no
@@ -63,53 +81,90 @@ guiTypes = {
 		background = { name = "GER_yihui_lined_overlay_bg" quadTextureSprite = "GFX_tiled_plain_bg_lined" position = { x = 0 y = 0 } }
 
 		# 四周留 16 边。框体素材的金线内缩 4px，所以相邻两框之间看起来隔 8px
-		# 顶部：名言 + 问号（只悬停），同一条中线；问号右沿对齐议程框金线
-		containerWindowType = {
-			name = "GER_yihui_quote_box"
-			position = { x = 16 y = 16 }
-			size = { width = 898 height = 44 }
-			background = { name = "GER_yihui_quote_box_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
-			instantTextboxType = { name = "GER_yihui_quote_text" position = { x = 4 y = 15 } font = "hoi_16mbs" text = "GER_yihui_quote" maxWidth = 890 maxHeight = 22 format = centre alwaystransparent = yes }
-		}
-		iconType = { name = "GER_yihui_help" spriteType = "GFX_GER_yihui_help" position = { x = 918 y = 22 } pdx_tooltip = "GER_yihui_help_tt" }
+		# 顶栏左：标题条探出窗口左上角，后面跟行政容量斜格（金 = 处理中，空框 = 空闲，灰 = 点击扩充）；最多画 12 格，准确数字在悬停提示里
+		iconType = { name = "GER_yihui_cap_shadow_1" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 251 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_2" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 288 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_3" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 325 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_4" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 362 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_5" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 399 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_6" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 436 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_7" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 473 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_8" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 510 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_9" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 547 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_10" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 584 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_11" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 621 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_12" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 658 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_shadow_13" spriteType = "GFX_GER_yihui_cap_shadow" position = { x = 695 y = -22 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_title_ribbon" spriteType = "GFX_GER_yihui_title_ribbon" position = { x = -24 y = -22 } alwaystransparent = yes }
+		instantTextboxType = { name = "GER_yihui_top_title" position = { x = 17 y = -4 } font = "hoi_24header" text = "GER_yihui_top_title" maxWidth = 236 maxHeight = 28 format = left alwaystransparent = yes }
+		iconType = { name = "GER_yihui_cap_empty_1" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 259 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_2" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 296 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_3" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 333 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_4" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 370 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_5" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 407 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_6" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 444 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_7" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 481 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_8" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 518 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_9" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 555 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_10" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 592 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_11" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 629 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_empty_12" spriteType = "GFX_GER_yihui_cap_empty" position = { x = 666 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_1" spriteType = "GFX_GER_yihui_cap_full" position = { x = 259 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_2" spriteType = "GFX_GER_yihui_cap_full" position = { x = 296 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_3" spriteType = "GFX_GER_yihui_cap_full" position = { x = 333 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_4" spriteType = "GFX_GER_yihui_cap_full" position = { x = 370 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_5" spriteType = "GFX_GER_yihui_cap_full" position = { x = 407 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_6" spriteType = "GFX_GER_yihui_cap_full" position = { x = 444 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_7" spriteType = "GFX_GER_yihui_cap_full" position = { x = 481 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_8" spriteType = "GFX_GER_yihui_cap_full" position = { x = 518 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_9" spriteType = "GFX_GER_yihui_cap_full" position = { x = 555 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_10" spriteType = "GFX_GER_yihui_cap_full" position = { x = 592 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_11" spriteType = "GFX_GER_yihui_cap_full" position = { x = 629 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		iconType = { name = "GER_yihui_cap_full_12" spriteType = "GFX_GER_yihui_cap_full" position = { x = 666 y = -14 } pdx_tooltip = "GER_yihui_capacity_tt" }
+		# 扩充：横坐标 = GER_yihui_cap_add_x，在 GER_yihui_sync 里随容量更新
+		buttonType = { name = "GER_yihui_capacity_plus" quadTextureSprite = "GFX_GER_yihui_cap_add" position = { x = 333 y = -14 } pdx_tooltip = "GER_yihui_capacity_plus_tt" clicksound = click_default }
+		# 顶栏右：重大立法 / 已完成焦点 / 说明（只悬停）/ 关闭，间距 6，右沿对齐右栏金线
+		buttonType = { name = "GER_yihui_bill_entry" quadTextureSprite = "GFX_GER_yihui_top_bill" position = { x = 780 y = 11 } pdx_tooltip = "GER_yihui_bill_entry_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_laws_open" quadTextureSprite = "GFX_GER_yihui_top_laws" position = { x = 824 y = 11 } pdx_tooltip = "GER_yihui_laws_open_tt" clicksound = click_default }
+		buttonType = { name = "GER_yihui_laws_close" quadTextureSprite = "GFX_GER_yihui_top_laws" position = { x = 824 y = 11 } pdx_tooltip = "GER_yihui_laws_close_tt" clicksound = click_default }
+		iconType = { name = "GER_yihui_help" spriteType = "GFX_GER_yihui_top_help" position = { x = 868 y = 11 } pdx_tooltip = "GER_yihui_help_tt" }
+		buttonType = { name = "GER_yihui_close_btn" quadTextureSprite = "GFX_GER_yihui_top_close" position = { x = 912 y = 11 } clicksound = click_default }
 
 		# 左列：议席 + 委派党团共用一个框（这个空容器只画框，下面两块都不带底）
 		containerWindowType = {
 			name = "GER_yihui_left_box"
-			position = { x = 16 y = 60 }
+			position = { x = 16 y = 52 }
 			size = { width = 610 height = 619 }
 			background = { name = "GER_yihui_left_box_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
 		}
 		# 左列 1：议席（座位坐标在 GER_Reichstag_prepare_seats，扇形 546 宽，在面板里居中；左上角是政局三行）
 		containerWindowType = {
 			name = "GER_yihui_seat_panel"
-			position = { x = 16 y = 60 }
+			position = { x = 16 y = 52 }
 			size = { width = 610 height = 351 }
 		}
 		gridboxtype = {
 			name = "GER_Reichstag_seat_grid"
-			position = { x = 48 y = 111 }
+			position = { x = 48 y = 103 }
 			size = { width = 550 height = 285 }
 			format = "UPPER_LEFT"
 			slotsize = { width = 100%% height = 0 }
 			max_slots_horizontal = 1
 			add_horizontal = no
 		}
-		# 左栏左上角：重大立法弹窗的开关（离框边 18px；弹窗里同一位置也有一个）
-		buttonType = { name = "GER_yihui_bill_entry" quadTextureSprite = "GFX_GER_yihui_bill_entry" position = { x = 34 y = 78 } pdx_tooltip = "GER_yihui_bill_entry_tt" clicksound = click_default }
 		# ESC 关闭议会：全透明按钮，只用来接快捷键，放在左上角留边里
 		buttonType = { name = "GER_yihui_esc_close" quadTextureSprite = "GFX_GER_yihui_scroll_cap" position = { x = 0 y = 0 } shortcut = "ESCAPE" clicksound = click_default }
 
 		# 左列 2：委派党团 + 交付
 		containerWindowType = {
 			name = "GER_yihui_party_box"
-			position = { x = 16 y = 411 }
+			position = { x = 16 y = 403 }
 			size = { width = 610 height = 268 }
 			# 党派竖牌（一行八个）：每格 = GER_yihui_party_entry，内容来自数组 GER_yihui_party_list（党派编号）；换党派只改数组
 			containerWindowType = {
 				name = "GER_yihui_party_list_area"
-				position = { x = 20 y = 12 }
-				size = { width = 590 height = 172 }
+				position = { x = 20 y = 2 }
+				size = { width = 590 height = 182 }
 				verticalScrollbar = "right_vertical_slider"
 				scroll_wheel_factor = 72
 				smooth_scrolling = yes
@@ -118,25 +173,25 @@ guiTypes = {
 					name = "GER_yihui_party_list"
 					position = { x = 0 y = 0 }
 					size = { width = 576 height = 100%% }
-					slotsize = { width = 72 height = 172 }
+					slotsize = { width = 72 height = 174 }
 					format = "UPPER_LEFT"
 					max_slots_horizontal = 8
 				}
 			}
 			# 交付区：选中可处理的议程时显示预计耗时和交付按钮；选中处理中的议程时显示剩余时间（不再画进度条）
 			instantTextboxType = { name = "GER_yihui_send_cap1" position = { x = 20 y = 212 } font = "hoi_16mbs" text = "GER_yihui_send_cap1" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
-			instantTextboxType = { name = "GER_yihui_send_cap2" position = { x = 118 y = 212 } font = "hoi_16mbs" text = "GER_yihui_send_cap2" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
-			instantTextboxType = { name = "GER_yihui_send_cap3" position = { x = 216 y = 212 } font = "hoi_16mbs" text = "GER_yihui_send_cap3" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
+			instantTextboxType = { name = "GER_yihui_send_cap2" position = { x = 216 y = 212 } font = "hoi_16mbs" text = "GER_yihui_send_cap2" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
+			instantTextboxType = { name = "GER_yihui_send_cap3" position = { x = 118 y = 212 } font = "hoi_16mbs" text = "GER_yihui_send_cap3" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
 			instantTextboxType = { name = "GER_yihui_send_val1" position = { x = 20 y = 234 } font = "hoi_18mbs" text = "GER_yihui_send_val1" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
-			instantTextboxType = { name = "GER_yihui_send_val2" position = { x = 118 y = 234 } font = "hoi_18mbs" text = "GER_yihui_send_val2" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
-			instantTextboxType = { name = "GER_yihui_send_val3" position = { x = 216 y = 234 } font = "hoi_18mbs" text = "GER_yihui_send_val3" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
-			buttonType = { name = "GER_yihui_send_button" quadTextureSprite = "GFX_button_148x34" position = { x = 442 y = 216 } buttonText = "GER_yihui_send_text" buttonFont = "hoi_18mbs" pdx_tooltip = "GER_yihui_send_tt" clicksound = click_default }
+			instantTextboxType = { name = "GER_yihui_send_val2" position = { x = 216 y = 234 } font = "hoi_18mbs" text = "GER_yihui_send_val2" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
+			instantTextboxType = { name = "GER_yihui_send_val3" position = { x = 118 y = 234 } font = "hoi_18mbs" text = "GER_yihui_send_val3" maxWidth = 96 maxHeight = 24 format = left alwaystransparent = yes }
+			buttonType = { name = "GER_yihui_send_button" quadTextureSprite = "GFX_button_94x31" position = { x = 494 y = 218 } buttonText = "GER_yihui_send_text" buttonFont = "hoi_16mbs" pdx_tooltip = "GER_yihui_send_tt" clicksound = click_default }
 		}
 
 		# 右列上：议会概况（独立金框，无标题）；重大立法右栏的概况框在同一位置
 		containerWindowType = {
 			name = "GER_yihui_overview_box"
-			position = { x = 626 y = 60 }
+			position = { x = 626 y = 52 }
 			size = { width = 328 height = 128 }
 			background = { name = "GER_yihui_overview_box_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
 			instantTextboxType = { name = "GER_yihui_pol_seats_cap" position = { x = 20 y = 19 } font = "hoi_16mbs" text = "GER_yihui_pol_seats_cap" maxWidth = 100 maxHeight = 20 format = left pdx_tooltip = "GER_yihui_pol_seats_tt" }
@@ -151,15 +206,15 @@ guiTypes = {
 		# 右列下：行政焦点
 		containerWindowType = {
 			name = "GER_yihui_agenda_box"
-			position = { x = 626 y = 196 }
+			position = { x = 626 y = 188 }
 			size = { width = 328 height = 483 }
 			background = { name = "GER_yihui_agenda_box_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
-			# 行政焦点：每张 = GER_yihui_agenda_entry，内容来自数组 GER_yihui_agenda_list（议程编号）；超出用细滚动条
+			# 行政焦点：每张 = GER_yihui_agenda_entry，内容来自数组 GER_yihui_agenda_list（议程编号）；超出用滚轮，底部露半张图
 			containerWindowType = {
 				name = "GER_yihui_agenda_list_area"
 				position = { x = 18 y = 18 }
-				size = { width = 302 height = 408 }
-				verticalScrollbar = "GER_yihui_slim_scrollbar"
+				size = { width = 302 height = 455 }
+				verticalScrollbar = "GER_yihui_hidden_scrollbar"
 				scroll_wheel_factor = 102
 				smooth_scrolling = yes
 				background = { name = "GER_yihui_agenda_list_area_bg" quadTextureSprite = "GFX_tiled_window_transparent" }
@@ -172,11 +227,6 @@ guiTypes = {
 					max_slots_horizontal = 1
 				}
 			}
-			# 底边一行：左 = 扩充行政容量按钮 + 处理中 / 容量；右 = 打开 / 收起已完成焦点侧栏
-			buttonType = { name = "GER_yihui_capacity_plus" quadTextureSprite = "GFX_GER_yihui_capacity_plus" position = { x = 18 y = 441 } pdx_tooltip = "GER_yihui_capacity_plus_tt" clicksound = click_default }
-			instantTextboxType = { name = "GER_yihui_capacity_text" position = { x = 50 y = 443 } font = "hoi_16mbs" text = "GER_yihui_capacity_text" maxWidth = 150 maxHeight = 24 format = left pdx_tooltip = "GER_yihui_capacity_tt" }
-			buttonType = { name = "GER_yihui_laws_open" quadTextureSprite = "GFX_GER_yihui_laws_open" position = { x = 286 y = 441 } pdx_tooltip = "GER_yihui_laws_open_tt" clicksound = click_default }
-			buttonType = { name = "GER_yihui_laws_close" quadTextureSprite = "GFX_GER_yihui_laws_close" position = { x = 286 y = 441 } pdx_tooltip = "GER_yihui_laws_close_tt" clicksound = click_default }
 		}
 	}
 
@@ -185,22 +235,20 @@ guiTypes = {
 		# 挂到 top_bar：绘制顺序在新闻/事件弹窗之下。
 		# 注意：不能用 parent_window_name 挂主窗口——引擎对 scripted GUI 窗口不认这个父窗口，坐标会失效
 		parent_window_token = top_bar
-		# 主窗口 970x695 居中；侧栏贴在它右边 2px 处，打开时直接出现（无动画）
-		position = { x = 621 y = 22 }
+		# 和主窗口里的行政焦点框（626,188，328x483）完全重合，打开时盖住它
+		position = { x = 305 y = 86 }
 		Orientation = center
 		Origo = center
-		size = { width = 268 height = 620 }
-		# 同主窗口，锁死位置（否则主窗口关闭时侧栏不会跟着走，会单独留在屏幕上）
+		size = { width = 328 height = 483 }
+		# 同主窗口，锁死位置（否则会和行政焦点框错开）
 		moveable = no
-		# 透明底只用来接住鼠标；真正的底板（底色 + 金线）是下面的静态图，必须在文字前面（画在下层）
-		background = { name = "GER_yihui_laws_bg" quadTextureSprite = "GFX_tiled_window_transparent" }
-		iconType = { name = "GER_yihui_laws_plate" spriteType = "GFX_GER_yihui_laws_plate" position = { x = 0 y = 0 } alwaystransparent = yes }
+		background = { name = "GER_yihui_laws_bg" quadTextureSprite = "GFX_GER_region_game_frame" }
 		instantTextboxType = { name = "GER_yihui_laws_title" position = { x = 20 y = 20 } font = "hoi_18mbs" text = "GER_yihui_laws_title" maxWidth = 150 maxHeight = 26 format = left alwaystransparent = yes }
 		# 每条 = GER_yihui_law_entry，内容来自数组 GER_yihui_passed_list
 		containerWindowType = {
 			name = "GER_yihui_laws_list_area"
-			position = { x = 20 y = 54 }
-			size = { width = 240 height = 546 }
+			position = { x = 18 y = 54 }
+			size = { width = 302 height = 411 }
 			verticalScrollbar = "GER_yihui_slim_scrollbar"
 			scroll_wheel_factor = 32
 			smooth_scrolling = yes
@@ -208,8 +256,8 @@ guiTypes = {
 			gridboxType = {
 				name = "GER_yihui_laws_list"
 				position = { x = 0 y = 0 }
-				size = { width = 228 height = 100%% }
-				slotsize = { width = 228 height = 32 }
+				size = { width = 292 height = 100%% }
+				slotsize = { width = 292 height = 32 }
 				format = "UPPER_LEFT"
 				max_slots_horizontal = 1
 			}
@@ -257,20 +305,24 @@ guiTypes = {
 	containerWindowType = {
 		name = "GER_yihui_party_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 64 height = 164 }
-		buttonType = { name = "GER_yihui_party_entry_button" quadTextureSprite = "GFX_GER_yihui_party_tile" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_party_entry_tt" clicksound = click_default }
-		# 选中：盖方块第 3 帧（黄）；不可委派：盖斜线板
-		iconType = { name = "GER_yihui_party_entry_selected" spriteType = "GFX_GER_yihui_party_tile" position = { x = 0 y = 0 } frame = 3 alwaystransparent = yes }
-		iconType = { name = "GER_yihui_party_entry_locked" spriteType = "GFX_GER_yihui_party_tile_locked" position = { x = 0 y = 0 } alwaystransparent = yes }
-		iconType = { name = "GER_yihui_party_entry_dot" spriteType = "GFX_GER_yihui_party_dot" position = { x = 26 y = 14 } alwaystransparent = yes }
-		instantTextboxType = { name = "GER_yihui_party_entry_name" position = { x = 4 y = 34 } font = "hoi_16mbs" text = "GER_yihui_party_entry_name" maxWidth = 56 maxHeight = 124 format = centre alwaystransparent = yes }
+		size = { width = 64 height = 174 }
+		buttonType = { name = "GER_yihui_party_entry_button" quadTextureSprite = "GFX_GER_yihui_party_tile" position = { x = 0 y = 10 } pdx_tooltip = "GER_yihui_party_entry_tt" clicksound = click_default }
+		# 不可委派：盖一块冷灰边的暗板，边框和能点的一样细（能点的是金边）；有党团被选中时，没选的压暗；选中的平着上移 10px（纯平面，不填色、不画厚度）
+		iconType = { name = "GER_yihui_party_entry_locked" spriteType = "GFX_GER_yihui_party_tile_locked" position = { x = 0 y = 10 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_party_entry_dot" spriteType = "GFX_GER_yihui_party_dot" position = { x = 26 y = 24 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_party_entry_dim" spriteType = "GFX_GER_yihui_party_tile_dim" position = { x = 0 y = 10 } alwaystransparent = yes }
+		instantTextboxType = { name = "GER_yihui_party_entry_name" position = { x = 4 y = 44 } font = "hoi_16mbs" text = "GER_yihui_party_entry_name" maxWidth = 56 maxHeight = 124 format = centre alwaystransparent = yes }
+		instantTextboxType = { name = "GER_yihui_party_entry_name_dim" position = { x = 4 y = 44 } font = "hoi_16mbs" text = "GER_yihui_party_entry_name_dim" maxWidth = 56 maxHeight = 124 format = centre alwaystransparent = yes }
+		iconType = { name = "GER_yihui_party_entry_selected" spriteType = "GFX_GER_yihui_party_tile_raised" position = { x = 0 y = 0 } alwaystransparent = yes }
+		iconType = { name = "GER_yihui_party_entry_dot_up" spriteType = "GFX_GER_yihui_party_dot" position = { x = 26 y = 14 } alwaystransparent = yes }
+		instantTextboxType = { name = "GER_yihui_party_entry_name_up" position = { x = 4 y = 34 } font = "hoi_16mbs" text = "GER_yihui_party_entry_name" maxWidth = 56 maxHeight = 124 format = centre alwaystransparent = yes }
 	}
 	containerWindowType = {
 		name = "GER_yihui_law_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 228 height = 32 }
+		size = { width = 292 height = 32 }
 		iconType = { name = "GER_yihui_law_entry_seal" spriteType = "GFX_GER_yihui_law_seal" position = { x = 0 y = 0 } pdx_tooltip = "GER_yihui_law_entry_tt" }
-		instantTextboxType = { name = "GER_yihui_law_entry_name" position = { x = 28 y = 2 } font = "hoi_16mbs" text = "GER_yihui_law_entry_name" maxWidth = 196 maxHeight = 24 format = left pdx_tooltip = "GER_yihui_law_entry_tt" }
+		instantTextboxType = { name = "GER_yihui_law_entry_name" position = { x = 28 y = 2 } font = "hoi_16mbs" text = "GER_yihui_law_entry_name" maxWidth = 256 maxHeight = 24 format = left pdx_tooltip = "GER_yihui_law_entry_tt" }
 	}
 	containerWindowType = {
 		name = "GER_Reichstag_seat_entry"

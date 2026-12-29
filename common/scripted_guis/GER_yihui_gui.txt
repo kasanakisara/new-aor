@@ -89,8 +89,11 @@ scripted_gui = {
 			}
 			# 议程条：进度（按议程编号下标，每日计时更新）
 			GER_yihui_agenda_entry_prog = { frame = GER_yihui_agenda_prog^v }
+			# 扩充容量的灰格跟在最后一格后面
+			GER_yihui_capacity_plus = { x = GER_yihui_cap_add_x }
 			# 党派色点：帧 = 党派编号
 			GER_yihui_party_entry_dot = { frame = GER_yihui_party_list^i }
+			GER_yihui_party_entry_dot_up = { frame = GER_yihui_party_list^i }
 		}
 		triggers = {
 			# 议程条（v = 议程编号）
@@ -141,6 +144,12 @@ scripted_gui = {
 			GER_yihui_agenda_entry_prog_visible = { check_variable = { GER_yihui_ag_state^v = 2 } }
 			# 党派方块（v = 党派编号）：选中 = 在 GER_yihui_view_picks 里；只有选中「可处理」的议程时能点
 			GER_yihui_party_entry_selected_visible = { is_in_array = { array = GER_yihui_view_picks value = v } }
+			GER_yihui_party_entry_dot_up_visible = { is_in_array = { array = GER_yihui_view_picks value = v } }
+			GER_yihui_party_entry_name_up_visible = { is_in_array = { array = GER_yihui_view_picks value = v } }
+			GER_yihui_party_entry_dot_visible = { NOT = { is_in_array = { array = GER_yihui_view_picks value = v } } }
+			GER_yihui_party_entry_name_visible = { NOT = { is_in_array = { array = GER_yihui_view_picks value = v } } OR = { check_variable = { v = 7 } check_variable = { GER_yihui_view_picks^num < 1 } } }
+			GER_yihui_party_entry_dim_visible = { check_variable = { GER_yihui_view_picks^num > 0 } NOT = { check_variable = { v = 7 } } NOT = { is_in_array = { array = GER_yihui_view_picks value = v } } }
+			GER_yihui_party_entry_name_dim_visible = { check_variable = { GER_yihui_view_picks^num > 0 } NOT = { check_variable = { v = 7 } } NOT = { is_in_array = { array = GER_yihui_view_picks value = v } } }
 			GER_yihui_party_entry_locked_visible = {
 				OR = {
 					check_variable = { v = 7 }
@@ -165,6 +174,44 @@ scripted_gui = {
 			# 已通过法案侧栏：打开 / 收起按钮二选一
 			GER_yihui_laws_open_visible = { NOT = { has_country_flag = GER_yihui_laws_open } }
 			GER_yihui_laws_close_visible = { has_country_flag = GER_yihui_laws_open }
+			# 行政容量斜格：第 n 格在容量 >= n 时出现，处理中的数量 >= n 时为金色；灰格也有投影，所以投影多一格
+			GER_yihui_cap_shadow_1_visible = { check_variable = { GER_yihui_focus_capacity > -0.5 } }
+			GER_yihui_cap_shadow_2_visible = { check_variable = { GER_yihui_focus_capacity > 0.5 } }
+			GER_yihui_cap_shadow_3_visible = { check_variable = { GER_yihui_focus_capacity > 1.5 } }
+			GER_yihui_cap_shadow_4_visible = { check_variable = { GER_yihui_focus_capacity > 2.5 } }
+			GER_yihui_cap_shadow_5_visible = { check_variable = { GER_yihui_focus_capacity > 3.5 } }
+			GER_yihui_cap_shadow_6_visible = { check_variable = { GER_yihui_focus_capacity > 4.5 } }
+			GER_yihui_cap_shadow_7_visible = { check_variable = { GER_yihui_focus_capacity > 5.5 } }
+			GER_yihui_cap_shadow_8_visible = { check_variable = { GER_yihui_focus_capacity > 6.5 } }
+			GER_yihui_cap_shadow_9_visible = { check_variable = { GER_yihui_focus_capacity > 7.5 } }
+			GER_yihui_cap_shadow_10_visible = { check_variable = { GER_yihui_focus_capacity > 8.5 } }
+			GER_yihui_cap_shadow_11_visible = { check_variable = { GER_yihui_focus_capacity > 9.5 } }
+			GER_yihui_cap_shadow_12_visible = { check_variable = { GER_yihui_focus_capacity > 10.5 } }
+			GER_yihui_cap_shadow_13_visible = { check_variable = { GER_yihui_focus_capacity > 11.5 } }
+			GER_yihui_cap_empty_1_visible = { check_variable = { GER_yihui_focus_capacity > 0.5 } }
+			GER_yihui_cap_full_1_visible = { check_variable = { GER_yihui_running_count > 0.5 } check_variable = { GER_yihui_focus_capacity > 0.5 } }
+			GER_yihui_cap_empty_2_visible = { check_variable = { GER_yihui_focus_capacity > 1.5 } }
+			GER_yihui_cap_full_2_visible = { check_variable = { GER_yihui_running_count > 1.5 } check_variable = { GER_yihui_focus_capacity > 1.5 } }
+			GER_yihui_cap_empty_3_visible = { check_variable = { GER_yihui_focus_capacity > 2.5 } }
+			GER_yihui_cap_full_3_visible = { check_variable = { GER_yihui_running_count > 2.5 } check_variable = { GER_yihui_focus_capacity > 2.5 } }
+			GER_yihui_cap_empty_4_visible = { check_variable = { GER_yihui_focus_capacity > 3.5 } }
+			GER_yihui_cap_full_4_visible = { check_variable = { GER_yihui_running_count > 3.5 } check_variable = { GER_yihui_focus_capacity > 3.5 } }
+			GER_yihui_cap_empty_5_visible = { check_variable = { GER_yihui_focus_capacity > 4.5 } }
+			GER_yihui_cap_full_5_visible = { check_variable = { GER_yihui_running_count > 4.5 } check_variable = { GER_yihui_focus_capacity > 4.5 } }
+			GER_yihui_cap_empty_6_visible = { check_variable = { GER_yihui_focus_capacity > 5.5 } }
+			GER_yihui_cap_full_6_visible = { check_variable = { GER_yihui_running_count > 5.5 } check_variable = { GER_yihui_focus_capacity > 5.5 } }
+			GER_yihui_cap_empty_7_visible = { check_variable = { GER_yihui_focus_capacity > 6.5 } }
+			GER_yihui_cap_full_7_visible = { check_variable = { GER_yihui_running_count > 6.5 } check_variable = { GER_yihui_focus_capacity > 6.5 } }
+			GER_yihui_cap_empty_8_visible = { check_variable = { GER_yihui_focus_capacity > 7.5 } }
+			GER_yihui_cap_full_8_visible = { check_variable = { GER_yihui_running_count > 7.5 } check_variable = { GER_yihui_focus_capacity > 7.5 } }
+			GER_yihui_cap_empty_9_visible = { check_variable = { GER_yihui_focus_capacity > 8.5 } }
+			GER_yihui_cap_full_9_visible = { check_variable = { GER_yihui_running_count > 8.5 } check_variable = { GER_yihui_focus_capacity > 8.5 } }
+			GER_yihui_cap_empty_10_visible = { check_variable = { GER_yihui_focus_capacity > 9.5 } }
+			GER_yihui_cap_full_10_visible = { check_variable = { GER_yihui_running_count > 9.5 } check_variable = { GER_yihui_focus_capacity > 9.5 } }
+			GER_yihui_cap_empty_11_visible = { check_variable = { GER_yihui_focus_capacity > 10.5 } }
+			GER_yihui_cap_full_11_visible = { check_variable = { GER_yihui_running_count > 10.5 } check_variable = { GER_yihui_focus_capacity > 10.5 } }
+			GER_yihui_cap_empty_12_visible = { check_variable = { GER_yihui_focus_capacity > 11.5 } }
+			GER_yihui_cap_full_12_visible = { check_variable = { GER_yihui_running_count > 11.5 } check_variable = { GER_yihui_focus_capacity > 11.5 } }
 			GER_yihui_capacity_plus_click_enabled = {
 				OR = {
 					check_variable = { GER_yihui_inertia > 29.99 }
@@ -181,13 +228,24 @@ scripted_gui = {
 		effects = {
 			# 已通过法案侧栏
 			GER_yihui_laws_open_click = {
+				# 和重大立法互斥：重大立法的右栏占着同一个位置
+				if = {
+					limit = { has_country_flag = GER_yihui_bill_open }
+					GER_yihui_bill_close = yes
+				}
 				set_country_flag = GER_yihui_laws_open
 			}
-			# 左下角：重大立法弹窗开关
+			# 顶栏：重大立法弹窗开关
 			GER_yihui_bill_entry_click = { GER_yihui_bill_toggle = yes }
 			GER_yihui_laws_close_click = { clr_country_flag = GER_yihui_laws_open }
 			# ESC 关闭议会：同入口按钮的关闭分支
 			GER_yihui_esc_close_click = {
+				clr_country_flag = GER_main_GUI_open
+				clr_country_flag = GER_yihui_laws_open
+				add_to_variable = { GER_yihui_bill_dirty = 1 }
+			}
+			# 顶栏右上角的关闭键：同 ESC
+			GER_yihui_close_btn_click = {
 				clr_country_flag = GER_main_GUI_open
 				clr_country_flag = GER_yihui_laws_open
 				add_to_variable = { GER_yihui_bill_dirty = 1 }
@@ -352,7 +410,7 @@ scripted_gui = {
 			}
 		}
 	}
-	# 已完成焦点侧栏：独立窗口，GER_yihui_laws_open 打开时原地直接出现
+	# 已完成焦点：独立窗口，GER_yihui_laws_open 打开时盖在行政焦点框上
 	GER_yihui_laws_gui = {
 		context_type = player_context
 		window_name = GER_yihui_laws_gui

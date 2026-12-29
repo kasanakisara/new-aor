@@ -298,6 +298,12 @@ GER_yihui_sort_agenda = {
 # 刷新界面用的显示变量（打开界面、点击、每日计时后都会调用）
 GER_yihui_sync = {
 	GER_yihui_sort_agenda = yes
+	# 顶栏扩充容量灰格的横坐标：每格 37px，最多画 12 格
+	set_temp_variable = { yh_cap_shown = GER_yihui_focus_capacity }
+	clamp_temp_variable = { var = yh_cap_shown min = 0 max = 12 }
+	multiply_temp_variable = { yh_cap_shown = 37 }
+	set_variable = { GER_yihui_cap_add_x = 259 }
+	add_to_variable = { GER_yihui_cap_add_x = yh_cap_shown }
 	set_variable = { GER_yihui_sel_state = -1 }
 	set_temp_variable = { yh_sid = GER_yihui_selected_agenda }
 	if = {

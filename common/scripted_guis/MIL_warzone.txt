@@ -5,7 +5,8 @@ scripted_gui = {
         window_name = "MIL_warzone_entry_bg"
         parent_window_name = "MapmodesInterface_Ingame"
         ai_enabled = { always = no }
-        visible = { has_country_flag = MIL_initialized }
+        # 内战爆发（1922.7.23）才出现，开局不显示
+        visible = { has_global_flag = AOR_GER_civil_war_started has_country_flag = MIL_initialized }
         effects = {
             MIL_warzone_button_click = {
                 if = {
@@ -28,6 +29,7 @@ scripted_gui = {
         ai_enabled = { always = no }
         visible = {
             tag = GER
+            has_global_flag = AOR_GER_civil_war_started
             has_country_flag = MIL_initialized
             has_country_flag = MIL_open
         }
@@ -159,6 +161,7 @@ scripted_gui = {
         ai_enabled = { always = no }
         visible = {
             tag = HAN
+            has_global_flag = AOR_GER_civil_war_started
             has_country_flag = MIL_initialized
             has_country_flag = MIL_open
         }
@@ -276,6 +279,7 @@ scripted_gui = {
         ai_enabled = { always = no }
         visible = {
             tag = RHI
+            has_global_flag = AOR_GER_civil_war_started
             has_country_flag = MIL_initialized
             has_country_flag = MIL_open
         }
@@ -379,6 +383,7 @@ scripted_gui = {
         ai_enabled = { always = no }
         visible = {
             tag = WUR
+            has_global_flag = AOR_GER_civil_war_started
             has_country_flag = MIL_initialized
             has_country_flag = MIL_open
         }
@@ -467,7 +472,7 @@ scripted_gui = {
         window_name = "MIL_overview_entry_bg"
         parent_window_name = "MapmodesInterface_Ingame"
         ai_enabled = { always = no }
-        visible = { tag = GER has_country_flag = MIL_initialized }
+        visible = { tag = GER has_global_flag = AOR_GER_civil_war_started has_country_flag = MIL_initialized }
         effects = {
             MIL_overview_button_click = {
                 if = {
@@ -488,6 +493,7 @@ scripted_gui = {
         ai_enabled = { always = no }
         visible = {
             tag = GER
+            has_global_flag = AOR_GER_civil_war_started
             has_country_flag = MIL_initialized
             has_country_flag = MIL_overview_open
         }

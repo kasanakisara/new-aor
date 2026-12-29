@@ -1,0 +1,58 @@
+scripted_gui = {
+	# 政治界面里的三个小入口。效果与各自原来的入口一致，改了原入口记得同步这里：
+	#   议会 = GER_yihui_gui.txt 的 GER_yihui_button_click
+	#   地区博弈 = GER_region_game.txt 的 GER_region_game_button_click
+	#   塔罗牌 = GER_SPD_newspaper.txt 的 GER_SPD_tarot_button_click
+	AOR_GER_pol_buttons = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "AOR_GER_pol_buttons_window"
+		ai_enabled = { always = no }
+		visible = { original_tag = GER }
+		triggers = {
+			GER_pol_yihui_button_visible = { NOT = { has_country_flag = GER_yihui_canceled_final } }
+			GER_pol_tarot_button_visible = { tag = GER }
+		}
+		effects = {
+			GER_pol_yihui_button_click = {
+				clr_country_flag = gui_alert_visible
+				GER_Reichstag_initialize = yes
+				if = {
+					limit = { NOT = { has_country_flag = GER_main_GUI_open } }
+					set_country_flag = GER_main_GUI_open
+				}
+				else = {
+					clr_country_flag = GER_main_GUI_open
+					clr_country_flag = GER_yihui_laws_open
+				}
+				# 重大立法弹窗只在 dirty 变化时刷新
+				add_to_variable = { GER_yihui_bill_dirty = 1 }
+			}
+			GER_pol_region_button_click = {
+				if = {
+					limit = { has_country_flag = GER_region_game_open }
+					clr_country_flag = GER_region_game_open
+				}
+				else = {
+					set_country_flag = GER_region_game_open
+					GER_region_game_sync_selected = yes
+					AOR_GER_clear_region_news_alert = yes
+				}
+			}
+			GER_pol_tarot_button_click = {
+				clr_country_flag = AOR_tarot_test_open
+				AOR_tarot_refresh_draw_state = yes
+				if = {
+					limit = { has_country_flag = AOR_tarot_flight_open }
+					clr_country_flag = AOR_tarot_flight_open
+				}
+				else = {
+					set_country_flag = AOR_tarot_flight_open
+					# 每次打开塔罗界面：回到牌桌，备选牌抽屉收起
+					clr_country_flag = AOR_tarot_album_open
+					clr_country_flag = AOR_tarot_suits_open
+				}
+			}
+		}
+	}
+}
