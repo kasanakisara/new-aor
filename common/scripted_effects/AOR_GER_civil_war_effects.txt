@@ -27,6 +27,42 @@ AOR_GER_civil_war_outbreak = {
 		AOR_GER_cw_declare_war = yes
 		GER_region_game_sync_frames = yes
 		mark_focus_tree_layout_dirty = yes
+		# 干部培养内战准备奖励结算（作用域 GER；只结算一次）
+		if = {
+			limit = { has_country_flag = GER_cadre_Leinert_hannover_debuff }
+			if = { limit = { country_exists = PRE } PRE = { add_timed_idea = { idea = GER_cadre_leinert_hannover_debuff days = 180 } } }
+		}
+		if = { limit = { has_country_flag = GER_cadre_Zeigner_army_xp } army_experience = 20 }
+		if = { limit = { has_country_flag = GER_cadre_Beerfelde_army_xp } army_experience = 20 }
+		if = { limit = { has_country_flag = GER_cadre_Golssenau_army_xp } army_experience = 20 }
+		if = {
+			limit = { has_country_flag = GER_cadre_Paasche_navy_bonus }
+			navy_experience = 15
+			every_unit_leader = {
+				limit = { is_navy_leader = yes }
+				add_attack = 1
+				add_defense = 1
+			}
+		}
+		if = { limit = { has_country_flag = GER_cadre_Beerfelde_army_leader_bonus } every_unit_leader = { limit = { is_army_leader = yes } add_attack = 1 add_defense = 1 } }
+		if = { limit = { has_country_flag = GER_cadre_Zaisser_army_leader_bonus } every_unit_leader = { limit = { is_army_leader = yes } add_attack = 1 add_defense = 1 } }
+		if = { limit = { has_country_flag = GER_cadre_Golssenau_army_leader_bonus } every_unit_leader = { limit = { is_army_leader = yes } add_attack = 1 add_defense = 1 } }
+		if = {
+			limit = { has_country_flag = GER_cadre_Zaisser_rhi_mp country_exists = RHI }
+			RHI = {
+				MIL_init = yes
+				add_to_variable = { MIL_mp = 5000 }
+				MIL_mp_sync = yes
+			}
+		}
+		if = {
+			limit = { has_character = GER_AF_Hermann_Schuetzinger }
+			set_nationality = { target_country = GER character = GER_AF_Hermann_Schuetzinger }
+		}
+		if = {
+			limit = { has_character = GER_AF_Hans_Georg_von_Beerfelde }
+			set_nationality = { target_country = GER character = GER_AF_Hans_Georg_von_Beerfelde }
+		}
 	}
 }
 

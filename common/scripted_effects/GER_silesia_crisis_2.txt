@@ -14,6 +14,12 @@ GER_silesia2_begin = {
         limit = { check_variable = { GER_region_silesia_result = 2 } }
         add_to_variable = { GER_silesia2_score = -1 }
     }
+    # 干部赫尔辛培养奖励：第二次西里西亚博弈胜利点数 +1（在清零后计入）
+    if = {
+        limit = { has_country_flag = GER_cadre_Hoersing_silesia2_pending }
+        add_to_variable = { GER_silesia2_score = 1 }
+        clr_country_flag = GER_cadre_Hoersing_silesia2_pending
+    }
 }
 
 # 5.3 暴动的按钮：打开国中之国并选中西里西亚。进行中的反革命行动先停掉，危机期间也不再出现

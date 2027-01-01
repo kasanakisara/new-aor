@@ -15,3 +15,575 @@ GER_Richard_Mueller_growth_tick = {
 		}
 	}
 }
+
+# ============================================================
+# 干部培养每日结算（追加在成长型内阁非将领人物脚本中，复用 on_daily_GER）
+# 规则：
+#  - 普通干部（16人）：满90天发一次性培养奖励并永久退出成长池（retire_character）
+#  - 科嫩：满90天升1次级，发一次性升级奖励，转正式政治顾问并永久退出成长池
+#  - 李卜克内西/卢森堡：每轮90天升1阶（上限3阶），每次升级立即左派支持度+1；
+#    升到2/3后自动退回候选池由玩家安排下次培养；升到3/3后毕业为正式顾问并退出成长池
+#  - 中途手动解雇：已升阶数保留，当前阶已计天数清零，再雇回来重计本轮90天
+# ============================================================
+GER_cadre_growth_tick = {
+
+	# 未开放地区暂存的支持度/控制度奖励，待地区开放后补发
+	if = {
+		limit = { has_country_flag = GER_cadre_Ludwig_r15_pending check_variable = { GER_region_R15_open = 1 } }
+		GER_cadre_Ludwig_region_reward = yes
+		clr_country_flag = GER_cadre_Ludwig_r15_pending
+	}
+	if = {
+		limit = { has_country_flag = GER_cadre_Sender_r11_pending check_variable = { GER_region_R11_open = 1 } }
+		GER_cadre_Sender_region_reward = yes
+		clr_country_flag = GER_cadre_Sender_r11_pending
+	}
+
+	# 科嫩（只升一次级，满90天直接毕业成正式顾问）
+	if = {
+		limit = { has_character = GER_GC_02_05_Wilhelm_Koenen GER_GC_02_05_Wilhelm_Koenen = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Koenen_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Koenen_days value = 90 compare = greater_than_or_equals } }
+			GER_Koenen_cadre_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_02_05_Wilhelm_Koenen has_variable = GER_cadre_Koenen_days check_variable = { var = GER_cadre_Koenen_days value > 0 } }
+		set_variable = { var = GER_cadre_Koenen_days value = 0 }
+	}
+
+	# Karl_Liebknecht（上限3阶）
+	if = {
+		limit = { has_character = GER_GC_02_01_Karl_Liebknecht GER_GC_02_01_Karl_Liebknecht = { is_hired_as_advisor = yes } }
+		if = { limit = { NOT = { has_variable = GER_cadre_Karl_Liebknecht_stage } } set_variable = { GER_cadre_Karl_Liebknecht_stage = 1 } }
+		add_to_variable = { var = GER_cadre_Karl_Liebknecht_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Karl_Liebknecht_days value = 90 compare = greater_than_or_equals } }
+			if = {
+				limit = { check_variable = { GER_cadre_Karl_Liebknecht_stage = 1 } }
+				# 1阶 -> 2阶：升级立即发左派支持度+1，随后退回候选池
+				remove_trait = { character = GER_GC_02_01_Karl_Liebknecht slot = growth_cabinet trait = GER_Karl_Liebknecht_growth_1 }
+				add_trait = { character = GER_GC_02_01_Karl_Liebknecht slot = growth_cabinet trait = GER_Karl_Liebknecht_growth_2 }
+				add_to_variable = { GER_SPD_left_support = 1 }
+				set_variable = { GER_cadre_Karl_Liebknecht_stage = 2 }
+				set_variable = { var = GER_cadre_Karl_Liebknecht_days value = 0 }
+				if = { limit = { GER_GC_02_01_Karl_Liebknecht = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_02_01_Karl_Liebknecht }
+			}
+			else_if = {
+				limit = { check_variable = { GER_cadre_Karl_Liebknecht_stage = 2 } }
+				# 2阶 -> 3阶：达到上限，升级立即发左派支持度+1，毕业成正式顾问并移出成长池
+				remove_trait = { character = GER_GC_02_01_Karl_Liebknecht slot = growth_cabinet trait = GER_Karl_Liebknecht_growth_2 }
+				add_trait = { character = GER_GC_02_01_Karl_Liebknecht slot = growth_cabinet trait = GER_Karl_Liebknecht_growth_3 }
+				add_to_variable = { GER_SPD_left_support = 1 }
+				set_variable = { GER_cadre_Karl_Liebknecht_stage = 3 }
+				set_variable = { var = GER_cadre_Karl_Liebknecht_days value = 0 }
+				set_country_flag = GER_Karl_Liebknecht_growth_graduated
+				if = { limit = { GER_GC_02_01_Karl_Liebknecht = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_02_01_Karl_Liebknecht }
+				retire_character = GER_GC_02_01_Karl_Liebknecht
+				if = { limit = { NOT = { has_character = GER_Karl_Liebknecht_regular_advisor } } recruit_character = GER_Karl_Liebknecht_regular_advisor }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_02_01_Karl_Liebknecht has_variable = GER_cadre_Karl_Liebknecht_days check_variable = { var = GER_cadre_Karl_Liebknecht_days value > 0 } }
+		set_variable = { var = GER_cadre_Karl_Liebknecht_days value = 0 }
+	}
+
+	# Rosa_Luxemburg（上限3阶）
+	if = {
+		limit = { has_character = GER_GC_02_02_Rosa_Luxemburg GER_GC_02_02_Rosa_Luxemburg = { is_hired_as_advisor = yes } }
+		if = { limit = { NOT = { has_variable = GER_cadre_Rosa_Luxemburg_stage } } set_variable = { GER_cadre_Rosa_Luxemburg_stage = 1 } }
+		add_to_variable = { var = GER_cadre_Rosa_Luxemburg_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Rosa_Luxemburg_days value = 90 compare = greater_than_or_equals } }
+			if = {
+				limit = { check_variable = { GER_cadre_Rosa_Luxemburg_stage = 1 } }
+				# 1阶 -> 2阶：升级立即发左派支持度+1，随后退回候选池
+				remove_trait = { character = GER_GC_02_02_Rosa_Luxemburg slot = growth_cabinet trait = GER_Rosa_Luxemburg_growth_1 }
+				add_trait = { character = GER_GC_02_02_Rosa_Luxemburg slot = growth_cabinet trait = GER_Rosa_Luxemburg_growth_2 }
+				add_to_variable = { GER_SPD_left_support = 1 }
+				set_variable = { GER_cadre_Rosa_Luxemburg_stage = 2 }
+				set_variable = { var = GER_cadre_Rosa_Luxemburg_days value = 0 }
+				if = { limit = { GER_GC_02_02_Rosa_Luxemburg = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_02_02_Rosa_Luxemburg }
+			}
+			else_if = {
+				limit = { check_variable = { GER_cadre_Rosa_Luxemburg_stage = 2 } }
+				# 2阶 -> 3阶：达到上限，升级立即发左派支持度+1，毕业成正式顾问并移出成长池
+				remove_trait = { character = GER_GC_02_02_Rosa_Luxemburg slot = growth_cabinet trait = GER_Rosa_Luxemburg_growth_2 }
+				add_trait = { character = GER_GC_02_02_Rosa_Luxemburg slot = growth_cabinet trait = GER_Rosa_Luxemburg_growth_3 }
+				add_to_variable = { GER_SPD_left_support = 1 }
+				set_variable = { GER_cadre_Rosa_Luxemburg_stage = 3 }
+				set_variable = { var = GER_cadre_Rosa_Luxemburg_days value = 0 }
+				set_country_flag = GER_Rosa_Luxemburg_growth_graduated
+				if = { limit = { GER_GC_02_02_Rosa_Luxemburg = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_02_02_Rosa_Luxemburg }
+				retire_character = GER_GC_02_02_Rosa_Luxemburg
+				if = { limit = { NOT = { has_character = GER_Rosa_Luxemburg_regular_advisor } } recruit_character = GER_Rosa_Luxemburg_regular_advisor }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_02_02_Rosa_Luxemburg has_variable = GER_cadre_Rosa_Luxemburg_days check_variable = { var = GER_cadre_Rosa_Luxemburg_days value > 0 } }
+		set_variable = { var = GER_cadre_Rosa_Luxemburg_days value = 0 }
+	}
+
+	# 奥托·赫尔辛
+	if = {
+		limit = { has_character = GER_GC_Otto_Hoersing GER_GC_Otto_Hoersing = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Otto_Hoersing_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Otto_Hoersing_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Otto_Hoersing_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Otto_Hoersing has_variable = GER_cadre_Otto_Hoersing_days check_variable = { var = GER_cadre_Otto_Hoersing_days value > 0 } }
+		set_variable = { var = GER_cadre_Otto_Hoersing_days value = 0 }
+	}
+
+	# 库尔特·海尼希
+	if = {
+		limit = { has_character = GER_GC_Kurt_Heinig GER_GC_Kurt_Heinig = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Kurt_Heinig_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Kurt_Heinig_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Kurt_Heinig_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Kurt_Heinig has_variable = GER_cadre_Kurt_Heinig_days check_variable = { var = GER_cadre_Kurt_Heinig_days value > 0 } }
+		set_variable = { var = GER_cadre_Kurt_Heinig_days value = 0 }
+	}
+
+	# 威廉·凯尔
+	if = {
+		limit = { has_character = GER_GC_Wilhelm_Keil GER_GC_Wilhelm_Keil = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Wilhelm_Keil_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Wilhelm_Keil_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Wilhelm_Keil_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Wilhelm_Keil has_variable = GER_cadre_Wilhelm_Keil_days check_variable = { var = GER_cadre_Wilhelm_Keil_days value > 0 } }
+		set_variable = { var = GER_cadre_Wilhelm_Keil_days value = 0 }
+	}
+
+	# 罗伯特·莱纳特
+	if = {
+		limit = { has_character = GER_GC_Robert_Leinert GER_GC_Robert_Leinert = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Robert_Leinert_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Robert_Leinert_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Robert_Leinert_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Robert_Leinert has_variable = GER_cadre_Robert_Leinert_days check_variable = { var = GER_cadre_Robert_Leinert_days value > 0 } }
+		set_variable = { var = GER_cadre_Robert_Leinert_days value = 0 }
+	}
+
+	# 赫尔曼·许青格尔
+	if = {
+		limit = { has_character = GER_GC_Hermann_Schuetzinger GER_GC_Hermann_Schuetzinger = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Hermann_Schuetzinger_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Hermann_Schuetzinger_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Hermann_Schuetzinger_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Hermann_Schuetzinger has_variable = GER_cadre_Hermann_Schuetzinger_days check_variable = { var = GER_cadre_Hermann_Schuetzinger_days value > 0 } }
+		set_variable = { var = GER_cadre_Hermann_Schuetzinger_days value = 0 }
+	}
+
+	# 理查德·利平斯基
+	if = {
+		limit = { has_character = GER_GC_Richard_Lipinski GER_GC_Richard_Lipinski = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Richard_Lipinski_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Richard_Lipinski_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Richard_Lipinski_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Richard_Lipinski has_variable = GER_cadre_Richard_Lipinski_days check_variable = { var = GER_cadre_Richard_Lipinski_days value > 0 } }
+		set_variable = { var = GER_cadre_Richard_Lipinski_days value = 0 }
+	}
+
+	# 康拉德·路德维希
+	if = {
+		limit = { has_character = GER_GC_Konrad_Ludwig GER_GC_Konrad_Ludwig = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Konrad_Ludwig_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Konrad_Ludwig_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Konrad_Ludwig_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Konrad_Ludwig has_variable = GER_cadre_Konrad_Ludwig_days check_variable = { var = GER_cadre_Konrad_Ludwig_days value > 0 } }
+		set_variable = { var = GER_cadre_Konrad_Ludwig_days value = 0 }
+	}
+
+	# 保罗·迪特曼
+	if = {
+		limit = { has_character = GER_GC_Paul_Dittmann GER_GC_Paul_Dittmann = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Paul_Dittmann_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Paul_Dittmann_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Paul_Dittmann_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Paul_Dittmann has_variable = GER_cadre_Paul_Dittmann_days check_variable = { var = GER_cadre_Paul_Dittmann_days value > 0 } }
+		set_variable = { var = GER_cadre_Paul_Dittmann_days value = 0 }
+	}
+
+	# 埃里希·蔡格纳
+	if = {
+		limit = { has_character = GER_GC_Erich_Zeigner GER_GC_Erich_Zeigner = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Erich_Zeigner_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Erich_Zeigner_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Erich_Zeigner_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Erich_Zeigner has_variable = GER_cadre_Erich_Zeigner_days check_variable = { var = GER_cadre_Erich_Zeigner_days value > 0 } }
+		set_variable = { var = GER_cadre_Erich_Zeigner_days value = 0 }
+	}
+
+	# 齐格弗里德·奥夫豪泽
+	if = {
+		limit = { has_character = GER_GC_Siegfried_Aufhaeuser GER_GC_Siegfried_Aufhaeuser = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Siegfried_Aufhaeuser_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Siegfried_Aufhaeuser_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Siegfried_Aufhaeuser_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Siegfried_Aufhaeuser has_variable = GER_cadre_Siegfried_Aufhaeuser_days check_variable = { var = GER_cadre_Siegfried_Aufhaeuser_days value > 0 } }
+		set_variable = { var = GER_cadre_Siegfried_Aufhaeuser_days value = 0 }
+	}
+
+	# 托尼·森德
+	if = {
+		limit = { has_character = GER_GC_Toni_Sender GER_GC_Toni_Sender = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Toni_Sender_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Toni_Sender_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Toni_Sender_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Toni_Sender has_variable = GER_cadre_Toni_Sender_days check_variable = { var = GER_cadre_Toni_Sender_days value > 0 } }
+		set_variable = { var = GER_cadre_Toni_Sender_days value = 0 }
+	}
+
+	# 汉斯·格奥尔格·冯·贝尔费尔德
+	if = {
+		limit = { has_character = GER_GC_Hans_Georg_von_Beerfelde GER_GC_Hans_Georg_von_Beerfelde = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Hans_Georg_von_Beerfelde_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Hans_Georg_von_Beerfelde_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Hans_Georg_von_Beerfelde_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Hans_Georg_von_Beerfelde has_variable = GER_cadre_Hans_Georg_von_Beerfelde_days check_variable = { var = GER_cadre_Hans_Georg_von_Beerfelde_days value > 0 } }
+		set_variable = { var = GER_cadre_Hans_Georg_von_Beerfelde_days value = 0 }
+	}
+
+	# 汉斯·帕舍
+	if = {
+		limit = { has_character = GER_GC_Hans_Paasche GER_GC_Hans_Paasche = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Hans_Paasche_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Hans_Paasche_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Hans_Paasche_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Hans_Paasche has_variable = GER_cadre_Hans_Paasche_days check_variable = { var = GER_cadre_Hans_Paasche_days value > 0 } }
+		set_variable = { var = GER_cadre_Hans_Paasche_days value = 0 }
+	}
+
+	# 埃米尔·艾希霍恩
+	if = {
+		limit = { has_character = GER_GC_Emil_Eichhorn GER_GC_Emil_Eichhorn = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Emil_Eichhorn_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Emil_Eichhorn_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Emil_Eichhorn_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Emil_Eichhorn has_variable = GER_cadre_Emil_Eichhorn_days check_variable = { var = GER_cadre_Emil_Eichhorn_days value > 0 } }
+		set_variable = { var = GER_cadre_Emil_Eichhorn_days value = 0 }
+	}
+
+	# 威廉·萨塞尔
+	if = {
+		limit = { has_character = GER_GC_Wilhelm_Zaisser GER_GC_Wilhelm_Zaisser = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Wilhelm_Zaisser_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Wilhelm_Zaisser_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Wilhelm_Zaisser_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Wilhelm_Zaisser has_variable = GER_cadre_Wilhelm_Zaisser_days check_variable = { var = GER_cadre_Wilhelm_Zaisser_days value > 0 } }
+		set_variable = { var = GER_cadre_Wilhelm_Zaisser_days value = 0 }
+	}
+
+	# 阿诺德·维特·冯·戈尔森瑙
+	if = {
+		limit = { has_character = GER_GC_Arnold_Vieth_von_Golssenau GER_GC_Arnold_Vieth_von_Golssenau = { is_hired_as_advisor = yes } }
+		add_to_variable = { var = GER_cadre_Arnold_Vieth_von_Golssenau_days value = 1 }
+		if = {
+			limit = { check_variable = { var = GER_cadre_Arnold_Vieth_von_Golssenau_days value = 90 compare = greater_than_or_equals } }
+			GER_cadre_Arnold_Vieth_von_Golssenau_complete = yes
+		}
+	}
+	else_if = {
+		limit = { has_character = GER_GC_Arnold_Vieth_von_Golssenau has_variable = GER_cadre_Arnold_Vieth_von_Golssenau_days check_variable = { var = GER_cadre_Arnold_Vieth_von_Golssenau_days value > 0 } }
+		set_variable = { var = GER_cadre_Arnold_Vieth_von_Golssenau_days value = 0 }
+	}
+
+}
+
+# 威斯特法伦（R15）支持度+5、控制度+5
+GER_cadre_Ludwig_region_reward = {
+	set_temp_variable = { GER_region_delta = 5 }
+	GER_region_R15_add_support = yes
+	GER_region_R15_add_control = yes
+	if = { limit = { has_country_flag = GER_region_game_open } GER_region_game_sync_frames = yes }
+}
+
+# 黑森（R11）支持度+5、控制度+5
+GER_cadre_Sender_region_reward = {
+	set_temp_variable = { GER_region_delta = 5 }
+	GER_region_R11_add_support = yes
+	GER_region_R11_add_control = yes
+	if = { limit = { has_country_flag = GER_region_game_open } GER_region_game_sync_frames = yes }
+}
+
+# 科嫩完成培养：一次性升级奖励 + 转正式政治顾问并移出成长池
+GER_Koenen_cadre_complete = {
+	add_to_variable = { GER_SPD_left_support = 1 }
+	if = { limit = { NOT = { has_variable = GER_socialization_organization } } set_variable = { GER_socialization_organization = 0 } }
+	add_to_variable = { GER_socialization_organization = 10 }
+	add_to_variable = { GER_socialization_points_pool = 40 }
+	GER_socialization_refresh_bars = yes
+	set_variable = { var = GER_cadre_Koenen_days value = 0 }
+	set_country_flag = GER_Wilhelm_Koenen_growth_graduated
+	if = { limit = { GER_GC_02_05_Wilhelm_Koenen = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_02_05_Wilhelm_Koenen }
+	retire_character = GER_GC_02_05_Wilhelm_Koenen
+	if = { limit = { NOT = { has_character = GER_Wilhelm_Koenen_regular_advisor } } recruit_character = GER_Wilhelm_Koenen_regular_advisor }
+}
+
+# 奥托·赫尔辛：完成培养一次性奖励并永久退出成长池
+GER_cadre_Otto_Hoersing_complete = {
+		add_to_variable = { GER_SPD_right_support = 1 }
+		# 第二次西里西亚博弈胜利点数 +1（进行中立即加；未开始存旗标到 GER_silesia2_begin 结算；已结束不补）
+		if = {
+			limit = {
+				has_country_flag = AOR_GER_silesia2_started
+				NOT = { has_country_flag = GER_silesia2_settled }
+			}
+			add_to_variable = { GER_silesia2_score = 1 }
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = AOR_GER_silesia2_started } }
+			set_country_flag = GER_cadre_Hoersing_silesia2_pending
+		}
+	set_variable = { var = GER_cadre_Otto_Hoersing_days value = 0 }
+	if = { limit = { GER_GC_Otto_Hoersing = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Otto_Hoersing }
+	retire_character = GER_GC_Otto_Hoersing
+}
+
+# 库尔特·海尼希：完成培养一次性奖励并永久退出成长池
+GER_cadre_Kurt_Heinig_complete = {
+		add_to_variable = { GER_SPD_right_support = 1 }
+		set_country_flag = GER_cadre_Heinig_royal_focus_flag
+		# TODO 没收王室财产的议会焦点效果上升：待议会焦点实装后再补充具体效果（当前仅占位旗标）
+	set_variable = { var = GER_cadre_Kurt_Heinig_days value = 0 }
+	if = { limit = { GER_GC_Kurt_Heinig = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Kurt_Heinig }
+	retire_character = GER_GC_Kurt_Heinig
+}
+
+# 威廉·凯尔：完成培养一次性奖励并永久退出成长池
+GER_cadre_Wilhelm_Keil_complete = {
+		add_to_variable = { GER_SPD_right_support = 1 }
+		set_country_flag = GER_cadre_Keil_southwest_score_flag
+		# TODO 西南共和政府博弈分数机制尚未实现：留旗标 GER_cadre_Keil_southwest_score_flag 占位
+	set_variable = { var = GER_cadre_Wilhelm_Keil_days value = 0 }
+	if = { limit = { GER_GC_Wilhelm_Keil = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Wilhelm_Keil }
+	retire_character = GER_GC_Wilhelm_Keil
+}
+
+# 罗伯特·莱纳特：完成培养一次性奖励并永久退出成长池
+GER_cadre_Robert_Leinert_complete = {
+		add_to_variable = { GER_SPD_right_support = 1 }
+		set_country_flag = GER_cadre_Leinert_hannover_debuff
+	set_variable = { var = GER_cadre_Robert_Leinert_days value = 0 }
+	if = { limit = { GER_GC_Robert_Leinert = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Robert_Leinert }
+	retire_character = GER_GC_Robert_Leinert
+}
+
+# 赫尔曼·许青格尔：完成培养一次性奖励并永久退出成长池
+GER_cadre_Hermann_Schuetzinger_complete = {
+		add_to_variable = { GER_SPD_right_support = 1 }
+		set_country_flag = GER_cadre_Schuetzinger_southwest_score_flag
+		# TODO 西南共和政府博弈分数 / 人民防卫队右派影响力机制尚未实现：留旗标占位
+		# 做成将领：招募为内战陆军将领，升阶四维加攻+1、防+1
+		if = { limit = { NOT = { has_character = GER_AF_Hermann_Schuetzinger } } recruit_character = GER_AF_Hermann_Schuetzinger }
+		if = {
+			limit = { has_character = GER_AF_Hermann_Schuetzinger }
+			GER_AF_Hermann_Schuetzinger = {
+				add_attack = 1
+				add_defense = 1
+			}
+		}
+	set_variable = { var = GER_cadre_Hermann_Schuetzinger_days value = 0 }
+	if = { limit = { GER_GC_Hermann_Schuetzinger = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Hermann_Schuetzinger }
+	retire_character = GER_GC_Hermann_Schuetzinger
+}
+
+# 理查德·利平斯基：完成培养一次性奖励并永久退出成长池
+GER_cadre_Richard_Lipinski_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		add_to_variable = { GER_yihui_cohesion = 2 }
+		clamp_variable = { var = GER_yihui_cohesion min = 0 max = 100 }
+		add_to_variable = { GER_yihui_inertia = 3 }
+		clamp_variable = { var = GER_yihui_inertia min = 0 max = 100 }
+	set_variable = { var = GER_cadre_Richard_Lipinski_days value = 0 }
+	if = { limit = { GER_GC_Richard_Lipinski = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Richard_Lipinski }
+	retire_character = GER_GC_Richard_Lipinski
+}
+
+# 康拉德·路德维希：完成培养一次性奖励并永久退出成长池
+GER_cadre_Konrad_Ludwig_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		# 威斯特法伦（R15）支持度+5、控制度+5：未开放时暂存旗标，开放后补发
+		if = {
+			limit = { check_variable = { GER_region_R15_open = 1 } }
+			GER_cadre_Ludwig_region_reward = yes
+		}
+		else = {
+			set_country_flag = GER_cadre_Ludwig_r15_pending
+		}
+	set_variable = { var = GER_cadre_Konrad_Ludwig_days value = 0 }
+	if = { limit = { GER_GC_Konrad_Ludwig = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Konrad_Ludwig }
+	retire_character = GER_GC_Konrad_Ludwig
+}
+
+# 保罗·迪特曼：完成培养一次性奖励并永久退出成长池
+GER_cadre_Paul_Dittmann_complete = {
+		add_to_variable = { GER_SPD_center_support = 2 }
+		add_to_variable = { GER_socialization_points_pool = 30 }
+		GER_socialization_refresh_bars = yes
+	set_variable = { var = GER_cadre_Paul_Dittmann_days value = 0 }
+	if = { limit = { GER_GC_Paul_Dittmann = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Paul_Dittmann }
+	retire_character = GER_GC_Paul_Dittmann
+}
+
+# 埃里希·蔡格纳：完成培养一次性奖励并永久退出成长池
+GER_cadre_Erich_Zeigner_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		add_to_variable = { GER_socialization_points_pool = 20 }
+		GER_socialization_refresh_bars = yes
+		# 中左派军事工作：内战开局陆军经验 +20（内战爆发时结算）
+		set_country_flag = GER_cadre_Zeigner_army_xp
+	set_variable = { var = GER_cadre_Erich_Zeigner_days value = 0 }
+	if = { limit = { GER_GC_Erich_Zeigner = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Erich_Zeigner }
+	retire_character = GER_GC_Erich_Zeigner
+}
+
+# 齐格弗里德·奥夫豪泽：完成培养一次性奖励并永久退出成长池
+GER_cadre_Siegfried_Aufhaeuser_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		add_to_variable = { GER_socialization_points_pool = 50 }
+		GER_socialization_refresh_bars = yes
+	set_variable = { var = GER_cadre_Siegfried_Aufhaeuser_days value = 0 }
+	if = { limit = { GER_GC_Siegfried_Aufhaeuser = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Siegfried_Aufhaeuser }
+	retire_character = GER_GC_Siegfried_Aufhaeuser
+}
+
+# 托尼·森德：完成培养一次性奖励并永久退出成长池
+GER_cadre_Toni_Sender_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		# 黑森（R11）支持度+5、控制度+5：未开放时暂存旗标，开放后补发
+		if = {
+			limit = { check_variable = { GER_region_R11_open = 1 } }
+			GER_cadre_Sender_region_reward = yes
+		}
+		else = {
+			set_country_flag = GER_cadre_Sender_r11_pending
+		}
+	set_variable = { var = GER_cadre_Toni_Sender_days value = 0 }
+	if = { limit = { GER_GC_Toni_Sender = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Toni_Sender }
+	retire_character = GER_GC_Toni_Sender
+}
+
+# 汉斯·格奥尔格·冯·贝尔费尔德：完成培养一次性奖励并永久退出成长池
+GER_cadre_Hans_Georg_von_Beerfelde_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		# 内战时陆军将领数值加成（在 AOR_GER_civil_war_outbreak 结算）+ 内战开局陆军经验 +20
+		set_country_flag = GER_cadre_Beerfelde_army_leader_bonus
+		set_country_flag = GER_cadre_Beerfelde_army_xp
+		# 做成将领：招募为内战陆军将领，升阶四维加攻+1、防+1
+		if = { limit = { NOT = { has_character = GER_AF_Hans_Georg_von_Beerfelde } } recruit_character = GER_AF_Hans_Georg_von_Beerfelde }
+		if = {
+			limit = { has_character = GER_AF_Hans_Georg_von_Beerfelde }
+			GER_AF_Hans_Georg_von_Beerfelde = {
+				add_attack = 1
+				add_defense = 1
+			}
+		}
+	set_variable = { var = GER_cadre_Hans_Georg_von_Beerfelde_days value = 0 }
+	if = { limit = { GER_GC_Hans_Georg_von_Beerfelde = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Hans_Georg_von_Beerfelde }
+	retire_character = GER_GC_Hans_Georg_von_Beerfelde
+}
+
+# 汉斯·帕舍：完成培养一次性奖励并永久退出成长池
+GER_cadre_Hans_Paasche_complete = {
+		add_to_variable = { GER_SPD_center_support = 1 }
+		# 内战时海军将领数值加成 + 内战开局海军经验 +15（内战爆发时结算）
+		set_country_flag = GER_cadre_Paasche_navy_bonus
+	set_variable = { var = GER_cadre_Hans_Paasche_days value = 0 }
+	if = { limit = { GER_GC_Hans_Paasche = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Hans_Paasche }
+	retire_character = GER_GC_Hans_Paasche
+}
+
+# 埃米尔·艾希霍恩：完成培养一次性奖励并永久退出成长池
+GER_cadre_Emil_Eichhorn_complete = {
+		add_to_variable = { GER_SPD_left_support = 1 }
+		add_political_power = 40
+	set_variable = { var = GER_cadre_Emil_Eichhorn_days value = 0 }
+	if = { limit = { GER_GC_Emil_Eichhorn = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Emil_Eichhorn }
+	retire_character = GER_GC_Emil_Eichhorn
+}
+
+# 威廉·萨塞尔：完成培养一次性奖励并永久退出成长池
+GER_cadre_Wilhelm_Zaisser_complete = {
+		add_to_variable = { GER_SPD_left_support = 1 }
+		# 内战时陆军将领数值加成 + 西部军区 RHI GUI 人力池 +5000（内战爆发时结算）
+		set_country_flag = GER_cadre_Zaisser_army_leader_bonus
+		set_country_flag = GER_cadre_Zaisser_rhi_mp
+	set_variable = { var = GER_cadre_Wilhelm_Zaisser_days value = 0 }
+	if = { limit = { GER_GC_Wilhelm_Zaisser = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Wilhelm_Zaisser }
+	retire_character = GER_GC_Wilhelm_Zaisser
+}
+
+# 阿诺德·维特·冯·戈尔森瑙：完成培养一次性奖励并永久退出成长池
+GER_cadre_Arnold_Vieth_von_Golssenau_complete = {
+		add_to_variable = { GER_SPD_left_support = 1 }
+		# 内战时陆军将领数值加成 + 内战开局陆军经验 +20（内战爆发时结算）
+		set_country_flag = GER_cadre_Golssenau_army_leader_bonus
+		set_country_flag = GER_cadre_Golssenau_army_xp
+	set_variable = { var = GER_cadre_Arnold_Vieth_von_Golssenau_days value = 0 }
+	if = { limit = { GER_GC_Arnold_Vieth_von_Golssenau = { is_hired_as_advisor = yes } } deactivate_advisor = GER_GC_Arnold_Vieth_von_Golssenau }
+	retire_character = GER_GC_Arnold_Vieth_von_Golssenau
+}
