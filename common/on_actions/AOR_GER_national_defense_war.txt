@@ -1,0 +1,17 @@
+on_actions = {
+	# 国防政府进入战争时启动两条阶段链。
+	# 是否属于国防政府由 AOR_GER_national_defense_government 标记；
+	# 该标记由成立国防政府的内容调用 AOR_GER_establish_national_defense_government 设置。
+	on_war = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GER
+					has_country_flag = AOR_GER_national_defense_government
+					NOT = { has_country_flag = AOR_GER_national_defense_war_started }
+				}
+				AOR_GER_national_defense_war_begin = yes
+			}
+		}
+	}
+}

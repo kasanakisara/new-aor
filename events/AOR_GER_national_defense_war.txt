@@ -1,0 +1,203 @@
+# 国防政府战时阶段与「战争棋局」的隐藏换阶事件。
+# 时间均为距上一阶段的天数，累计节点见各事件注释。
+add_namespace = AOR_GER_national_defense_war
+
+# 开战后第 30 天：激战正酣 → 稳步推进；下次为 +60 天（累计 90 天）。
+country_event = {
+	id = AOR_GER_national_defense_war.1
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_national_defense_war_fever }
+			swap_ideas = {
+				remove_idea = AOR_GER_national_defense_war_fever
+				add_idea = AOR_GER_national_defense_war_steady_advance
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_national_defense_war_steady_advance
+		}
+		hidden_effect = {
+			country_event = { id = AOR_GER_national_defense_war.2 days = 60 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}
+
+# 开战后第 90 天：稳步推进 → 意志至上；下次为 +90 天（累计 180 天）。
+country_event = {
+	id = AOR_GER_national_defense_war.2
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_national_defense_war_steady_advance }
+			swap_ideas = {
+				remove_idea = AOR_GER_national_defense_war_steady_advance
+				add_idea = AOR_GER_national_defense_war_will_supreme
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_national_defense_war_will_supreme
+		}
+		hidden_effect = {
+			country_event = { id = AOR_GER_national_defense_war.3 days = 90 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}
+
+# 开战后第 180 天：意志至上 → 人心思变；下次为 +60 天（累计 240 天）。
+country_event = {
+	id = AOR_GER_national_defense_war.3
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_national_defense_war_will_supreme }
+			swap_ideas = {
+				remove_idea = AOR_GER_national_defense_war_will_supreme
+				add_idea = AOR_GER_national_defense_war_hearts_waver
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_national_defense_war_hearts_waver
+		}
+		hidden_effect = {
+			country_event = { id = AOR_GER_national_defense_war.4 days = 60 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}
+
+# 开战后第 240 天：人心思变 → 为何而战？；下次为 +60 天（累计 300 天）。
+country_event = {
+	id = AOR_GER_national_defense_war.4
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_national_defense_war_hearts_waver }
+			swap_ideas = {
+				remove_idea = AOR_GER_national_defense_war_hearts_waver
+				add_idea = AOR_GER_national_defense_war_why_fight
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_national_defense_war_why_fight
+		}
+		hidden_effect = {
+			country_event = { id = AOR_GER_national_defense_war.5 days = 60 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}
+
+# 开战后第 300 天：为何而战？ → 为了德意志；施莱歇尔上台。
+# 当前仓库尚未定义施莱歇尔这一人物及其内阁/执政党安排，因此这里只设置
+# 供后续政权内容监听的标记，不擅自改动执政党或国家元首。
+country_event = {
+	id = AOR_GER_national_defense_war.5
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_national_defense_war_why_fight }
+			swap_ideas = {
+				remove_idea = AOR_GER_national_defense_war_why_fight
+				add_idea = AOR_GER_national_defense_war_for_germany
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_national_defense_war_for_germany
+		}
+		set_country_flag = AOR_GER_schleicher_in_power
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}
+
+# 「战争棋局」第 120 天：开局 → 中盘；下次为 +120 天（累计 240 天）。
+country_event = {
+	id = AOR_GER_national_defense_war.6
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_war_chessboard_opening }
+			swap_ideas = {
+				remove_idea = AOR_GER_war_chessboard_opening
+				add_idea = AOR_GER_war_chessboard_midgame
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_war_chessboard_midgame
+		}
+		hidden_effect = {
+			country_event = { id = AOR_GER_national_defense_war.7 days = 120 }
+		}
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}
+
+# 「战争棋局」第 240 天：中盘 → 收官，永久保留收官效果。
+country_event = {
+	id = AOR_GER_national_defense_war.7
+	title = AOR_GER_national_defense_war.hidden_title
+	desc = AOR_GER_national_defense_war.hidden_desc
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = AOR_GER_war_chessboard_midgame }
+			swap_ideas = {
+				remove_idea = AOR_GER_war_chessboard_midgame
+				add_idea = AOR_GER_war_chessboard_endgame
+			}
+		}
+		else = {
+			add_ideas = AOR_GER_war_chessboard_endgame
+		}
+	}
+
+	option = {
+		name = AOR_GER_national_defense_war.hidden_option
+	}
+}

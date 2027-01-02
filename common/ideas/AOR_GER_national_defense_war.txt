@@ -1,0 +1,125 @@
+# 国防政府战时国家精神与「战争棋局」国家精神。
+# 两条阶段链各自只会同时存在一个阶段，由 AOR_GER_national_defense_war.txt
+# 中的脚本按天数替换。
+
+ideas = {
+	country = {
+		# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+		# 国防政府战时阶段（0 → 300 天）
+		# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+		# 开战即获得（第 0～29 天）：+5% 陆军攻击、+5% 计划上限、+5% 计划速度
+		AOR_GER_national_defense_war_fever = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_europe_1
+			modifier = {
+				army_attack_factor = 0.05
+				max_planning = 0.05
+				planning_speed = 0.05
+			}
+		}
+
+		# 第 30 天：+5% 防御、+5% 组织度、+5% 计划上限
+		AOR_GER_national_defense_war_steady_advance = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_europe_2
+			modifier = {
+				army_defence_factor = 0.05
+				army_org_factor = 0.05
+				max_planning = 0.05
+			}
+		}
+
+		# 第 90 天：+5% 组织度
+		AOR_GER_national_defense_war_will_supreme = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_europe_3
+			modifier = {
+				army_org_factor = 0.05
+			}
+		}
+
+		# 第 180 天：-5% 防御
+		AOR_GER_national_defense_war_hearts_waver = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_europe_4
+			modifier = {
+				army_defence_factor = -0.05
+			}
+		}
+
+		# 第 240 天：-5% 防御、-5% 组织度恢复、-5% 增援率
+		AOR_GER_national_defense_war_why_fight = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_problems
+			modifier = {
+				army_defence_factor = -0.05
+				army_org_regain = -0.05
+				land_reinforce_rate = -0.05
+			}
+		}
+
+		# 第 300 天，施莱歇尔上台：+5% 组织度、+5% 防御
+		AOR_GER_national_defense_war_for_germany = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_europe_6
+			modifier = {
+				army_org_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+		# 战争棋局（0 → 240 天）
+		# ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+
+		# 开局（第 0～119 天）：+5% 进攻、-5% 组织度恢复
+		AOR_GER_war_chessboard_opening = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = chi_wargaming_division
+			modifier = {
+				army_attack_factor = 0.05
+				army_org_regain = -0.05
+			}
+		}
+
+		# 中盘（第 120～239 天）：+5% 组织度、+2.5% 防御
+		AOR_GER_war_chessboard_midgame = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = chi_wargaming_division
+			modifier = {
+				army_org_factor = 0.05
+				army_defence_factor = 0.025
+			}
+		}
+
+		# 收官（第 240 天起）：+10% 组织度、+5% 突破、-5% 部队宽度
+		AOR_GER_war_chessboard_endgame = {
+			allowed = { original_tag = GER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = chi_wargaming_division
+			modifier = {
+				army_org_factor = 0.10
+				breakthrough_factor = 0.05
+				combat_width_factor = -0.05
+			}
+		}
+	}
+}

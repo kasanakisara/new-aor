@@ -1,0 +1,49 @@
+# 国防政府战时阶段与「战争棋局」的入口、计时链。
+#
+# 接入方式：
+#   成立国防政府时，调用 AOR_GER_establish_national_defense_government = yes
+#   （或由政权脚本直接 set_country_flag = AOR_GER_national_defense_government）。
+#   此后国防政府进入战争时，由 AOR_GER_national_defense_war.txt 的 on_war 自动开始两条链；
+#   若成立政府时已经处于战争状态，入口效果会立即开始。
+#
+# 两条链各自只启动一次，阶段通过隐藏事件按天替换，不受存读档影响。
+
+# 成立国防政府。当前模组还没有成立国防政府的国策/事件，供后续内容调用。
+AOR_GER_establish_national_defense_government = {
+	set_country_flag = AOR_GER_national_defense_government
+	if = {
+		limit = { has_war = yes }
+		AOR_GER_national_defense_war_begin = yes
+	}
+}
+
+# 国防政府开战：开始六阶段战争精神链，同时开始「战争棋局」。
+AOR_GER_national_defense_war_begin = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = AOR_GER_national_defense_war_started }
+		}
+		set_country_flag = AOR_GER_national_defense_war_started
+		add_ideas = AOR_GER_national_defense_war_fever
+		hidden_effect = {
+			# 第 30 天：激战正酣 → 稳步推进
+			country_event = { id = AOR_GER_national_defense_war.1 days = 30 }
+		}
+		AOR_GER_war_chessboard_begin = yes
+	}
+}
+
+# 「战争棋局」也可以单独开始，供其他来源的 buff 使用。
+AOR_GER_war_chessboard_begin = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = AOR_GER_war_chessboard_started }
+		}
+		set_country_flag = AOR_GER_war_chessboard_started
+		add_ideas = AOR_GER_war_chessboard_opening
+		hidden_effect = {
+			# 第 120 天：开局 → 中盘
+			country_event = { id = AOR_GER_national_defense_war.6 days = 120 }
+		}
+	}
+}
